@@ -1,3 +1,3 @@
 #define VERSIONWORK "Version 3.0rc1"
-#define DATEBUILD "2026/11/22"
-#define GIT "819de79c0ed07bd115c326e1e7b346068f953314"
+#define DATEBUILD "2026/11/30"
+#define GIT "9f0c28b63bda880604d874f7d619a38f49420e39"

@@ -62,7 +62,7 @@ void ProcessorChord::displayLyrics()
 
     QRegularExpression regChord("([^[]*)\\[([^]]+)\\](.*)",QRegularExpression::CaseInsensitiveOption);
     QRegularExpressionMatch regChordMatch;
-
+    QRegularExpression reStyle("Style:\\s*(.*)$");
     m_posx=0;
     foreach ( QString line, m_BufLyrics)
     {
@@ -81,15 +81,12 @@ void ProcessorChord::displayLyrics()
             m_line-=m_h+m_vm;
             TextRotated(m_document,tr("SOLO"),m_uiconfig->spuHorizontalMargin->getPdfU()*2.5,m_line*0.96,m_uiconfig->toolButtonChordFont);
             m_line-=m_uiconfig->toolButtonChordFont->getFont().pointSize();
-        }
-        else if ( line==tr("Style:"))
-        {
-            SubBar2Bar();
-            m_posx=0;
-            m_line-=m_h+m_vm;
-            TextRotated(m_document,tr("STYLE"),m_uiconfig->spuHorizontalMargin->getPdfU()*2.5,m_line*0.87,m_uiconfig->toolButtonChordFont);
-            m_line-=m_uiconfig->toolButtonChordFont->getFont().pointSize();
-        }
+        }else if (line.startsWith("Style:"))
+            {
+            QString style = reStyle.match(line).captured(1).trimmed();
+            qDebug() <<"aat"<< style;
+            }
+
         else if ( m_posx>m_nbBeatPerBar )
         {
             m_posx=0;

@@ -251,6 +251,14 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
         QStringList lines =
             ui->textEditCho3File->document()->toPlainText().split('\n');
 
+
+        qDebug() << "Nombre de lignes :" << lines.size();
+
+        for (int i = 0; i < lines.size(); ++i) {
+            qDebug() << i << lines[i];
+        }
+
+
         QString directoryName =
             s.value("DestinationDirectoryMMAFiles").toString();
 
@@ -269,6 +277,8 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
         bool GrooveMade=false;
         bool TempoMade=false;
         bool TimeMade=false;
+        bool inSolo = false;
+        bool inChorus = false;
         
         // pre click
         
@@ -538,18 +548,21 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
             return result;
         };
 
-        auto flushCurrentVerse = [&]()
-        {
-            if (currentVerse.isEmpty())
-                return;
 
-            QString verseText = convertVerseToMMA(currentVerse);
 
-            fullSong += verseText;
-            currentVerse.clear();
-            blockCount++;
-        };
+    auto flushCurrentVerse = [&]()
+{
+    if (currentVerse.isEmpty())
+        return;
 
+    QString verseText = convertVerseToMMA(currentVerse);
+
+    fullSong += verseText;
+    currentVerse.clear();
+
+    if (!inSolo && !inChorus)
+        blockCount++;
+};
         auto flushSong = [&]()
         {
     
@@ -612,7 +625,26 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
         for (QString line : lines)
         {
             QString l = line.trimmed();
+            if (l == "{start_of_solo}" || l == "{start_of_chorus}")
+            {
+                flushCurrentVerse();
+                if (l == "{start_of_solo}")
+                    inSolo = true;
+                else
+                    inChorus = true;
+                continue;
+            }
 
+            if (l == "{end_of_solo}"|| l == "{end_of_chorus}" )
+            {
+                flushCurrentVerse();
+                if (l == "{end_of_solo}")
+                    inSolo = false;
+                else
+                    inChorus = false;
+
+                continue;
+            }
             // ligne vide = nouveau bloc
             if (l.isEmpty())
             {
@@ -643,6 +675,8 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
                     TimeMade=false;
                     TempoMade=false;
                     GrooveMade=false;
+                    inSolo = false;
+                    inChorus = false;
 
                     // Nouveau morceau :
                     // on efface le dernier accord du morceau précédent.

@@ -160,7 +160,7 @@ void Processor::run()
         }
         else if ( line.contains(StyleRex,&StyleREXMatch))
         {
-            setRytm(TimeREXMatch.captured(1));
+            setStyle(StyleREXMatch.captured(1));
         }
         
         else if ( line.contains(ComposerRex,&ComposerRexMatch))
