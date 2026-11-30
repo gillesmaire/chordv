@@ -173,6 +173,34 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
             return ra < rb;
         });
 
+        // auto writeVerseMix = [&](int verse)
+        // {
+        //     static const int chordLevels[] = {80, 100, 90};
+        //     static const int drumLevels[]  = {70, 100, 85};
+
+        //     int index = (verse - 1) % 3;
+
+        //     for (auto it = grooveBaseVolumes.cbegin();
+        //          it != grooveBaseVolumes.cend(); ++it)
+        //     {
+        //         int factor = 100;
+
+        //         if (verse > 0)
+        //         {
+        //             if (it.key().startsWith("CHORD"))
+        //                 factor = chordLevels[index];
+        //             else if (it.key().startsWith("DRUM"))
+        //                 factor = drumLevels[index];
+        //         }
+
+        //         int volume = it.value() * factor / 100;
+
+        //         out << it.key() << " Volume " << volume << "\n";
+        //     }
+
+        //     out << "\n";
+        // };
+
         static const QRegularExpression defGrooveRx(
             R"(^\s*DefGroove\s+([^\s/]+))",
             QRegularExpression::CaseInsensitiveOption);
@@ -284,9 +312,117 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
         
         
         QStringList currentVerse;
-
+        QStringList firstVersePattern;
         QString fullSong;
-        int blockCount = 0;
+
+        QMap<QString, int> grooveBaseVolumes;
+
+        // Génération du mix selon le numéro du couplet
+
+        // auto writeVerseMix = [&](int verse)
+        // {
+        //     static const int chordLevels[] = {80, 100, 90};
+        //     static const int drumLevels[]  = {70, 100, 85};
+
+        //     int index = (verse - 1) % 3;
+
+        //     for (auto it = grooveBaseVolumes.cbegin();
+        //          it != grooveBaseVolumes.cend(); ++it)
+        //     {
+        //         const QString track = it.key().toUpper();
+
+        //         int factor = 100;
+
+        //         if (track.startsWith("CHORD"))
+        //         {
+        //             factor = chordLevels[index];
+        //         }
+        //         else if (track.contains("CABASA"))
+        //         {
+        //             static const int levels[] = {0, 60, 100};
+        //             factor = levels[index];
+        //         }
+        //         else if (track.contains("TAMBOURINE"))
+        //         {
+        //             static const int levels[] = {0, 0, 70};
+        //             factor = levels[index];
+        //         }
+        //         else if (track.contains("CONGA"))
+        //         {
+        //             static const int levels[] = {0, 50, 100};
+        //             factor = levels[index];
+        //         }
+        //         else if (track.startsWith("DRUM"))
+        //         {
+        //             factor = drumLevels[index];
+        //         }
+
+        //         int volume = it.value() * factor / 100;
+
+        //         fullSong += it.key()
+        //                     + " Volume "
+        //                     + QString::number(volume)
+        //                     + "\n";
+        //     }
+
+        //     fullSong += "\n";
+        // };
+
+        auto writeVerseMix = [&](int verse)
+        {
+            static const int chordLevels[] = {80, 100, 90};
+            static const int drumLevels[]  = {70, 100, 85};
+
+            int index = (verse - 1) % 3;
+
+            for (auto it = grooveBaseVolumes.cbegin();
+                 it != grooveBaseVolumes.cend(); ++it)
+            {
+                const QString track = it.key().toUpper();
+
+                int factor = 100;
+
+                if (track.startsWith("CHORD"))
+                {
+                    factor = chordLevels[index];
+                }
+                else if (track.contains("TAMBOURINE"))
+                {
+                    static const int levels[] = {0, 0, 70};
+                    factor = levels[index];
+                }
+                else if (track.contains("CABASA"))
+                {
+                    static const int levels[] = {0, 60, 100};
+                    factor = levels[index];
+                }
+                else if (track.contains("CONGA"))
+                {
+                    static const int levels[] = {0, 50, 100};
+                    factor = levels[index];
+                }
+                else if (track.startsWith("DRUM"))
+                {
+                    factor = drumLevels[index];
+                }
+
+                int volume = it.value() * factor / 100;
+
+                fullSong += it.key()
+                            + " Volume "
+                            + QString::number(volume)
+                            + "\n";
+            }
+
+            fullSong += "\n";
+        };
+
+
+
+        ///// A virer int blockCount = 0;
+        int measureCounter = 1;
+        int verseNumber = 0;
+        bool firstSequence = true;
 
         // Dernier accord réellement traité dans toute la chanson
         QString lastChordOfSong;
@@ -382,6 +518,7 @@ auto writeGrooveVoices = [&](const QString &grooveName)
 
     QString currentTrack;
     QMap<QString, QString> voices;
+    QMap<QString, QString> instruments;
 
     static const QRegularExpression beginRx(
         R"(^\s*Begin\s+(\S+)\s*$)",
@@ -436,6 +573,21 @@ auto writeGrooveVoices = [&](const QString &grooveName)
     QMap<QString, QStringList> levels =
     getMmaMixLevels(grooveName);
 
+
+    grooveBaseVolumes.clear();
+
+    for (auto it = levels.cbegin(); it != levels.cend(); ++it)
+    {
+        if (it.value().isEmpty())
+            continue;
+
+        bool ok = false;
+        int volume = it.value().first().toInt(&ok);
+
+        if (ok)
+            grooveBaseVolumes.insert(it.key(), volume);
+    }
+
     // Écriture des volumes dans AllGrooves 
     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
     {
@@ -459,7 +611,7 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
             QString FileName;
             QString result;
             QString grov;
-            int counter = 1;
+
             
             QRegularExpression re("\\[(.*?)\\]");
             for (const QString &line : verse)
@@ -506,25 +658,25 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
                                 normalizeChord(nextParsed.captured(1));
 
                             result += QString("%1 %2 %3\n")
-                                          .arg(counter)
+                                          .arg(measureCounter)
                                           .arg(chord)
                                           .arg(nextChord);
 
                             // Le dernier accord réellement écrit est nextChord
                             lastChordOfSong = nextChord;
 
-                            counter++;
+                            measureCounter++;
                         }
                         else
                         {
                             // Sécurité : si le deuxième accord est invalide,
                             // on conserve le premier
                             result += QString("%1 %2\n")
-                                          .arg(counter)
+                                          .arg(measureCounter)
                                           .arg(chord);
 
                             lastChordOfSong = chord;
-                            counter++;
+                            measureCounter++;
                         }
                     }
                     else
@@ -532,14 +684,14 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
                         for (int i = 0; i < repeat; ++i)
                         {
                             result += QString("%1 %2\n")
-                                          .arg(counter)
+                                          .arg(measureCounter)
                                           .arg(chord);
 
                             // Cet accord est effectivement ajouté au MMA.
                             // Donc il devient le dernier accord connu.
                             lastChordOfSong = chord;
 
-                            counter++;
+                            measureCounter++;
                         }
                     }
                 }
@@ -548,22 +700,222 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
             return result;
         };
 
+/*
+auto flushCurrentVerse = [&]()
+{
+    if (currentVerse.isEmpty())
+        return;
+    QStringList firstVersePattern;
+    int measureCounter = 1;
+    int verseNumber = 0;
+    QString verseText = convertVerseToMMA(currentVerse);
 
+    // First sequence of the song
+    if (firstSequence)
+    {
+        if (!inSolo && !verseText.isEmpty())
+        {
+            static const QRegularExpression firstChordRx(
+                R"(^\s*\d+\s+(\S+))");
 
-    auto flushCurrentVerse = [&]()
+            const auto match = firstChordRx.match(verseText);
+
+            if (match.hasMatch())
+            {
+                const QString firstChord = match.captured(1);
+                fullSong += "MidiMark INTRO\n";
+                fullSong += "// INTRO\n";
+
+                fullSong += QString("%1 %2\n")
+                                .arg(measureCounter++)
+                                .arg(firstChord);
+
+                fullSong += QString("%1 %2\n\n")
+                                .arg(measureCounter++)
+                                .arg(firstChord);
+            }
+        }
+
+        firstSequence = false;
+    }
+
+    if (inSolo)
+    {
+        if (!verseText.isEmpty())
+        {
+            fullSong += "// SOLO\n";
+            fullSong += verseText + "\n";
+        }
+    }
+    else if (inChorus)
+    {
+        if (!verseText.isEmpty())
+        {
+            fullSong += "// CHORUS\n";
+            fullSong += verseText + "\n";
+        }
+    }
+    else
+    {
+        verseNumber++;
+        fullSong += QString("MidiMark VERSE_%1\n").arg(verseNumber);
+        fullSong += QString("// VERSE %1\n").arg(verseNumber);
+
+        if (!verseText.isEmpty())
+        {
+            // Save the first verse chord pattern
+            if (firstVersePattern.isEmpty())
+            {
+                for (const QString &line : verseText.split('\n',
+                                                           Qt::SkipEmptyParts))
+                {
+                    const int separator = line.indexOf(' ');
+
+                    if (separator >= 0)
+                        firstVersePattern << line.mid(separator + 1).trimmed();
+                }
+            }
+
+            fullSong += verseText;
+        }
+        else if (!firstVersePattern.isEmpty())
+        {
+            // Reuse the first verse chord pattern
+            for (const QString &chords : firstVersePattern)
+            {
+                fullSong += QString("%1 %2\n")
+                                .arg(measureCounter++)
+                                .arg(chords);
+
+                lastChordOfSong = chords.section(' ', -1);
+            }
+        }
+
+        fullSong += "\n";
+    }
+
+    currentVerse.clear();
+};
+*/
+
+auto flushCurrentVerse = [&]()
 {
     if (currentVerse.isEmpty())
         return;
 
-    QString verseText = convertVerseToMMA(currentVerse);
+    if (inSolo || inChorus)
+    {
+        QString verseText = convertVerseToMMA(currentVerse);
 
-    fullSong += verseText;
+        fullSong += inSolo ? "// SOLO\n" : "// CHORUS\n";
+        fullSong += verseText + "\n";
+    }
+    else
+    {
+        verseNumber++;
+
+        if (verseNumber == 1)
+        {
+            // Convertit le premier couplet pour obtenir la grille de référence.
+            // On réserve d'abord deux mesures pour l'intro.
+            QString verseText = convertVerseToMMA(currentVerse);
+
+            const QStringList measures =
+                verseText.split('\n', Qt::SkipEmptyParts);
+
+            if (firstSequence && !measures.isEmpty())
+            {
+                const int separator = measures.first().indexOf(' ');
+
+                if (separator >= 0)
+                {
+                    const QString firstChord =
+                        measures.first().mid(separator + 1)
+                            .section(' ', 0, 0);
+
+                    // Décale les numéros du premier couplet de deux mesures.
+                    QStringList shiftedMeasures;
+
+                    for (const QString &line : measures)
+                    {
+                        const int pos = line.indexOf(' ');
+
+                        if (pos >= 0)
+                        {
+                            const int number = line.left(pos).toInt();
+
+                            shiftedMeasures
+                                << QString("%1%2")
+                                       .arg(number + 2)
+                                       .arg(line.mid(pos));
+                        }
+                    }
+
+                    fullSong += "MidiMark INTRO\n";
+                    fullSong += "// INTRO\n";
+                    fullSong += QString("1 %1\n").arg(firstChord);
+                    fullSong += QString("2 %1\n\n").arg(firstChord);
+
+                    fullSong += "MidiMark VERSE_1\n";
+                    fullSong += "// VERSE 1\n";
+                    writeVerseMix(verseNumber);
+                    fullSong += shiftedMeasures.join('\n') + "\n";
+
+                    // Les couplets suivants commenceront après le premier.
+                    measureCounter += 2;
+                }
+                else
+                {
+                    fullSong += verseText;
+                    fullSong += "MidiMark VERSE_1\n";
+                    fullSong += "// VERSE 1\n";
+                    fullSong += verseText;
+                    writeVerseMix(verseNumber);
+                }
+            }
+            else
+            {
+                fullSong += "MidiMark VERSE_1\n";
+                fullSong += "// VERSE 1\n";
+                fullSong += verseText;
+            }
+
+            // Mémorise toutes les mesures, pont compris.
+            for (const QString &line : measures)
+            {
+                const int separator = line.indexOf(' ');
+
+                if (separator >= 0)
+                    firstVersePattern
+                        << line.mid(separator + 1).trimmed();
+            }
+
+            firstSequence = false;
+        }
+        else
+        {
+            // Tous les couplets suivants reprennent exactement
+            // la grille du premier couplet.
+            fullSong += QString("MidiMark VERSE_%1\n").arg(verseNumber);
+            fullSong += QString("// VERSE %1\n").arg(verseNumber);
+            writeVerseMix(verseNumber);
+            for (const QString &chords : firstVersePattern)
+            {
+                fullSong += QString("%1 %2\n")
+                                .arg(measureCounter++)
+                                .arg(chords);
+
+                lastChordOfSong = chords.section(' ', -1);
+            }
+
+            fullSong += "\n";
+        }
+    }
+
     currentVerse.clear();
-
-    if (!inSolo && !inChorus)
-        blockCount++;
 };
-        auto flushSong = [&]()
+
+auto flushSong = [&]()
         {
     
             QString grov = groove.isEmpty() ? Defaultgroove : groove;
@@ -595,9 +947,9 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
             if ( ! TempoMade ) out <<"Tempo " << tempo<<"\n";
             if ( ! TimeMade ) out <<"Time " << time<<"\n";
             
-            out << "Repeat\n";
+
             out << fullSong;
-            out << "RepeatEnd " << blockCount << "\n\n";
+            out << "\n";
 
             // Groove de fin
             if (!lastChordOfSong.isEmpty())
@@ -618,8 +970,10 @@ auto convertVerseToMMA = [&](const QStringList &verse) -> QString
             }
 
             fullSong.clear();
-            blockCount = 0;
-           
+            measureCounter = 1;
+            verseNumber = 0;
+            firstSequence = true;
+            firstVersePattern.clear();
         };
 
         for (QString line : lines)
