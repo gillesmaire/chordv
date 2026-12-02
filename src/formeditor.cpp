@@ -14,6 +14,9 @@
 #include <dialoginputdialog.h>
 #include <QSqlQuery>
 #include <QSqlError>
+#include <QMenu>
+#include <QSettings>
+#include <QDir>
 
 FormEditor::FormEditor(QWidget *parent) :
     QWidget(parent),
@@ -62,6 +65,9 @@ FormEditor::FormEditor(QWidget *parent) :
     connect (this,SIGNAL(Copy()),ui->textEdit,SLOT(copy()));
     connect (this,SIGNAL(Cut()),ui->textEdit,SLOT(cut()));
     connect (this,SIGNAL(Paste()),ui->textEdit,SLOT(paste()));
+    ui->tableWidgetToc->setContextMenuPolicy(Qt::CustomContextMenu);
+
+    connect(ui->tableWidgetToc,SIGNAL(customContextMenuRequested(QPoint)),this,SLOT(ActionOnSong(QPoint)));
 
 }
 
@@ -766,4 +772,54 @@ QString FormEditor::TransposeLineWithChord( QString line, int numberofchroma)
       }
       line.replace("&lt;","[").replace("&gt;","]");
       return line;
+}
+
+
+void FormEditor::ActionOnSong(QPoint  pos) 
+{
+
+    QModelIndex index = ui->tableWidgetToc->indexAt(pos);
+
+    if (!index.isValid())
+        return;
+
+    int row = index.row();
+
+    QMenu menu(this);
+    QAction *buildAction = menu.addAction(tr("MMA build this song"));
+    QAction *copyAction = menu.addAction(tr("MMA Make copy of this song"));
+
+    menu.addAction(buildAction);
+    menu.addAction(copyAction);
+     connect(buildAction, &QAction::triggered,
+            this, [this, row]()
+    {
+        BuildSong(row);
+    });
+
+    connect(copyAction, &QAction::triggered,
+            this, [this, row]()
+    {
+        CopySong(row);
+    }); 
+    menu.exec(ui->tableWidgetToc->viewport()->mapToGlobal(pos));
+
+}
+
+void FormEditor::CopySong ( int row)
+{
+  QString song=ui->tableWidgetToc->item(row,0)->text();
+  QSettings s;
+  QString file=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
+  QString filebackup=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".sav");
+  if ( QFile(file).exists() ) QFile::copy(file,filebackup);
+  qDebug()<<file<<filebackup;
+  
+}
+
+
+void FormEditor::BuildSong( int row)
+{
+ QString song=ui->tableWidgetToc->item(row,0)->text();
+ 
 }

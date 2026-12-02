@@ -115,6 +115,8 @@ private:
     QString TextSontMemorized;
     void MemorizeTextSelectedSong();
     QString getChord(TextEdit *edit);
+    void CopySong(int row);
+    void BuildSong(int row);
 private slots:
     void InsertTempo();
     void InsertTime();
@@ -167,6 +169,7 @@ private slots:
                     double tempo, int time1, int time2, DialogNewSong::Insertion i);
     void TransposeChord(int numberofchroma,  int range);
     void InsertVersion();
+    void ActionOnSong(QPoint );
 signals:
     void Toc(QStringList);
     void SongSelected(QString);
