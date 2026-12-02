@@ -823,6 +823,16 @@ auto flushCurrentVerse = [&]()
             const QStringList measures =
                 verseText.split('\n', Qt::SkipEmptyParts);
 
+            // Si le premier bloc ne contient aucun accord exploitable,
+            // ne crée pas un couplet vide et ne consomme pas le numéro 1.
+            // Le premier bloc réellement accordé deviendra VERSE_1.
+            if (firstSequence && measures.isEmpty())
+            {
+                --verseNumber;
+                currentVerse.clear();
+                return;
+            }
+
             if (firstSequence && !measures.isEmpty())
             {
                 const int separator = measures.first().indexOf(' ');
