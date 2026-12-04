@@ -23,6 +23,7 @@ class MainWindow;
 }
 
 struct MMAConversionContext;
+class QSettings;
 
 /// \mainpage General documentation for ChordV developpers
 /// \section Introduction Introduction
@@ -103,6 +104,7 @@ private:
     QString convertVerseToMMA(MMAConversionContext &ctx, const QStringList &verse);
     void flushCurrentVerse(MMAConversionContext &ctx);
     void flushSong(MMAConversionContext &ctx);
+    bool ConvertSongToMMA(const QStringList &lines, const QString &fileName, QSettings &settings);
 
 public slots:
     void ChangeLanguage(QString);
