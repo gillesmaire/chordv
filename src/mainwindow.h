@@ -22,6 +22,8 @@ namespace Ui {
 class MainWindow;
 }
 
+struct MMAConversionContext;
+
 /// \mainpage General documentation for ChordV developpers
 /// \section Introduction Introduction
 ///
@@ -48,8 +50,6 @@ class MainWindow;
 ///
 ///
 
-
-
 ///
 /// \brief The MainWindow class
 ///
@@ -57,91 +57,55 @@ class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
-    ///
-    /// Brief : Main window generated in first by Qt completed by needed tools
-    ///
-    ///
 public:
-    ///
-    /// \brief MainWindow classical constructor for the main Window
-    /// \param parent  the parent window
-    ///
     explicit MainWindow(QWidget *parent = 0);
     ~MainWindow();
-    ///
-    /// \brief setTranstator allow to keep the translator applied to
-    /// mainwindow to be able to remove it in case of retranslation
-    /// \param tr  : translator name
-    ///
+
     void setTranstator(QTranslator *tr) { m_translator= tr;}
+
 private:
     Ui::MainWindow *ui;
-    //QString m_currentprojectname;
-    //QString m_currentprojectfile;
-    //QString m_currentprojectdir;
     QMenu *m_lastmenu;
     QTranslator *m_translator;
     void setMenuLastProject();
     void InitProject();
-    ///
-    /// \brief openchoFile : open a chord file
-    /// \param filename : the name of file to open
-    ///
     void openchoFile(QString filename);
-    ///
-    /// \brief SaveFile : save the current project in a file name
-    /// \param filename
-    ///
     void SaveFile(QString filename);
-    ///
-    /// \brief getFileInArg allows  to retrieve the name of file to open if chordV is called
-    /// with a filename argument
-    /// \return return the first file in arguments of main, no starting with -
-    ///
-    QString  getFileInArg();
-    ///
-    /// \brief testMode test if chordV is called with -t or --test argument
-    /// \return true if there is -t or --test argument false else
-    ///
+    QString getFileInArg();
     bool testMode();
     QString getRelativeFilename(QString chofilename);
     void ActualizeProject(QString file);
     QString m_pdffilename;
     bool m_found;
     void setChecked(int i);
-    QString getPdfFileName(QString  text);
+    QString getPdfFileName(QString text);
     QList <QColor> m_listcolor;
     QString m_initialbuffer;
     bool m_modified;
     void InitDefault();
     void ProducePDF();
     bool m_demofile;
-
-
-    ///
-    /// \brief DisplayInfoFile display info files in status bar
-    /// \param filename filename
-    ///
     void DisplayInfoFile(QString filename);
-    ///
-    /// \brief RemoveInfoFile clear InfoFile in status bar
-    ///
     void ClearInfoFile();
     void SetMode(int mode);
     void MakeEndGrooves();
-    DialogChordDefinition  *mDialChordDefinition;
+    DialogChordDefinition *mDialChordDefinition;
     QList<QString> extractBracketWords(const QString &line);
     QString MakeChordsList(const QStringList &chords);
-    
+
     QMap<QString, QStringList> getMmaMixLevels(const QString &groove);
     bool addMmaMixLevels(const QString &fileName, const QString &groove);
     QHash<QString, QString> mEndGrooves;
-    
+
+    void writeVerseMix(MMAConversionContext &ctx, int verse);
+    static QString normalizeChord(QString chord);
+    void writeGrooveVoices(MMAConversionContext &ctx, const QString &grooveName);
+    QString convertVerseToMMA(MMAConversionContext &ctx, const QStringList &verse);
+    void flushCurrentVerse(MMAConversionContext &ctx);
+    void flushSong(MMAConversionContext &ctx);
+
 public slots:
-    ///
-    /// \brief ChangeLanguage retranslate all the child window and tha main window
-    ///
-    void ChangeLanguage(QString );
+    void ChangeLanguage(QString);
 
 private slots:
     void newProject(bool);
@@ -173,7 +137,6 @@ private slots:
     void ShowMemoryMode();
     void ShowChordMode();
     void ShowTextMode();
-
     void ShowEditor();
     void BuildTextPdf();
     void BuildLyricsPdf();
@@ -185,7 +148,6 @@ private slots:
     void ViewLyricsPdf();
     void ViewChordPdf();
     void ViewMemoryPdf();
-
     void ExportCho3File();
     void ShowStacked(int i);
     void BuildAndViewText();
@@ -219,7 +181,7 @@ private slots:
     void Display(QString str);
     void ConvertInMarkDown();
     void ConvertInJazzFiles();
-   
+
 public slots:
     void SetSynchroDisplay(bool val);
     void ConvertInMMAFiles();
