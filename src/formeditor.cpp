@@ -68,6 +68,7 @@ FormEditor::FormEditor(QWidget *parent) :
     ui->tableWidgetToc->setContextMenuPolicy(Qt::CustomContextMenu);
 
     connect(ui->tableWidgetToc,SIGNAL(customContextMenuRequested(QPoint)),this,SLOT(ActionOnSong(QPoint)));
+    
 
 }
 
@@ -794,7 +795,7 @@ void FormEditor::ActionOnSong(QPoint  pos)
      connect(buildAction, &QAction::triggered,
             this, [this, row]()
     {
-        BuildSong(row);
+        MakeOneSong(row);
     });
 
     connect(copyAction, &QAction::triggered,
@@ -813,13 +814,15 @@ void FormEditor::CopySong ( int row)
   QString file=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
   QString filebackup=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".sav");
   if ( QFile(file).exists() ) QFile::copy(file,filebackup);
-  qDebug()<<file<<filebackup;
   
 }
 
 
-void FormEditor::BuildSong( int row)
+void FormEditor::MakeOneSong (int row)
 {
- QString song=ui->tableWidgetToc->item(row,0)->text();
- 
+  QSettings s;
+  QString song=ui->tableWidgetToc->item(row,0)->text();
+  QString fileSong=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
+  emit ConvertOneMMASong(fileSong);
 }
+

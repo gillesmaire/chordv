@@ -105,7 +105,7 @@ private:
     void flushCurrentVerse(MMAConversionContext &ctx);
     void flushSong(MMAConversionContext &ctx);
     bool ConvertSongToMMA(const QStringList &lines, const QString &fileName, QSettings &settings);
-
+    QStringList ExtractSongLines(const QStringList &allLines, const QString &songTitle);
 public slots:
     void ChangeLanguage(QString);
 
@@ -183,6 +183,7 @@ private slots:
     void Display(QString str);
     void ConvertInMarkDown();
     void ConvertInJazzFiles();
+    void ConvertOneSongToMMA(QString song);
 
 public slots:
     void SetSynchroDisplay(bool val);

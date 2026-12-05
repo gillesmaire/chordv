@@ -116,7 +116,8 @@ private:
     void MemorizeTextSelectedSong();
     QString getChord(TextEdit *edit);
     void CopySong(int row);
-    void BuildSong(int row);
+
+   // void BuildSong(int row);
 private slots:
     void InsertTempo();
     void InsertTime();
@@ -154,7 +155,7 @@ private slots:
     void TocUpdate();
     void TocToText(QModelIndex);
     void InsertNewSong();
-
+    void MakeOneSong(int row);
     ///
     /// \brief InsertSong Insert so from dialogNewSong
     /// \param title : title of song
@@ -176,6 +177,7 @@ signals:
     void Copy();
     void Cut();
     void Paste();
+    void ConvertOneMMASong(QString);
 };
 
 #endif // FORMEDITOR_H

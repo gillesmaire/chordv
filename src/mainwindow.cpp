@@ -160,7 +160,8 @@ MainWindow::MainWindow(QWidget *parent) :
   //  connect (m_checkwin,SIGNAL(AskChord(QString,QString)),ui->textEditCho3File,SLOT(AskChord(QString,QString)));
     connect (mDialChordDefinition,SIGNAL(Error(QString)),this,SLOT(Log(QString)));
     connect(ui->actionSpelling_check,SIGNAL(triggered(bool)),this,SLOT(SpellControl()));
-
+    connect (ui->textEditCho3File,SIGNAL(ConvertOneMMASong(QString)),this,SLOT(ConvertOneSongToMMA(QString)));
+    
     ui->tableWidgetToc->setColumnCount(1);
     ui->tableWidgetToc->setColumnWidth(0,65532);
     ui->tableWidgetToc->setSelectionMode(QAbstractItemView::SingleSelection);

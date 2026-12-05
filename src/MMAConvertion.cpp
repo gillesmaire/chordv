@@ -700,6 +700,71 @@ void MainWindow::flushSong(MMAConversionContext &ctx)
             ctx.firstVersePattern.clear();
 }
 
+
+QStringList MainWindow::ExtractSongLines(const QStringList &allLines,
+                                         const QString &songTitle)
+{
+    QStringList songLines;
+    bool found = false;
+
+    QString wantedTitle = QFileInfo(songTitle.trimmed()).completeBaseName();
+
+    static const QRegularExpression rx(
+        R"(^\s*\{\s*title\s*:\s*([^}]*)\})",
+        QRegularExpression::CaseInsensitiveOption);
+
+    for (const QString &line : allLines)
+    {
+        QString trimmed = line.trimmed();
+
+        if (!found)
+        {
+            auto match = rx.match(trimmed);
+
+            if (!match.hasMatch())
+                continue;
+
+            QString title = match.captured(1).trimmed();
+            title.remove(QRegularExpression("^['\"]|['\"]$"));
+
+            if (title.compare(wantedTitle, Qt::CaseInsensitive) != 0)
+                continue;
+
+            found = true;
+        }
+
+        if (trimmed.compare("{new_song}", Qt::CaseInsensitive) == 0)
+            break;
+
+        songLines.append(line);
+    }
+
+    return songLines;
+}
+
+void MainWindow::ConvertOneSongToMMA(QString filename)
+{
+    QSettings s;
+
+    QString songname = QFileInfo(filename).completeBaseName();
+
+    QStringList allLines =
+        ui->textEditCho3File->document()->toPlainText().split('\n');
+
+    QStringList lines = ExtractSongLines(allLines, songname);
+
+    const QString directoryName =
+        s.value("DestinationDirectoryMMAFiles").toString();
+
+    QString fileName = QDir(directoryName).filePath(
+        songname + "/" + songname + ".mma");
+
+    QDir().mkpath(QFileInfo(fileName).absolutePath());
+
+    if (!ConvertSongToMMA(lines, fileName, s))
+        qWarning() << "Cannot convert song:" << songname;
+}
+
 bool MainWindow::ConvertSongToMMA(const QStringList &lines,
                                   const QString &fileName,
                                   QSettings &settings)
