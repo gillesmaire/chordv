@@ -1,10 +1,10 @@
 #include "formeditor.h"
 #include "ui_formeditor.h"
-
+#include "mainwindow.h"
 #include "dialogbar.h"
+#include "dialogeditmma.h"
 #include "language.h"
 #include "chord.h"
-
 
 #include <QInputDialog>
 #include <QDebug>
@@ -68,7 +68,7 @@ FormEditor::FormEditor(QWidget *parent) :
     ui->tableWidgetToc->setContextMenuPolicy(Qt::CustomContextMenu);
 
     connect(ui->tableWidgetToc,SIGNAL(customContextMenuRequested(QPoint)),this,SLOT(ActionOnSong(QPoint)));
-    
+
 
 }
 
@@ -789,10 +789,16 @@ void FormEditor::ActionOnSong(QPoint  pos)
     QMenu menu(this);
     QAction *buildAction = menu.addAction(tr("MMA build this song"));
     QAction *copyAction = menu.addAction(tr("MMA Make copy of this song"));
+    QAction *editAction = menu.addAction(tr("Edit the MMA file"));
+    QAction *playAction = menu.addAction(tr("Play/Stop the song"));
+    
 
     menu.addAction(buildAction);
     menu.addAction(copyAction);
-     connect(buildAction, &QAction::triggered,
+    menu.addAction(editAction);
+    menu.addAction(playAction);
+    
+    connect(buildAction, &QAction::triggered,
             this, [this, row]()
     {
         MakeOneSong(row);
@@ -803,14 +809,40 @@ void FormEditor::ActionOnSong(QPoint  pos)
     {
         CopySong(row);
     }); 
+   
+    connect(editAction, &QAction::triggered,
+            this, [this, row]()
+    {
+        EditSong(row);
+    }); 
+    
+    connect(playAction, &QAction::triggered,
+            this, [this, row]()
+    {
+        PlayStopSong(row);
+    }); 
     menu.exec(ui->tableWidgetToc->viewport()->mapToGlobal(pos));
-
+    
+    
 }
+
+
+void FormEditor::EditSong( int  )
+{
+    DialogEditMMA  dial(this);
+    QString song=ui->tableWidgetToc->currentItem()->data(0).toString();
+    dial.setFileName(song);
+    dial.exec();
+    
+}
+
+
 
 void FormEditor::CopySong ( int row)
 {
   QString song=ui->tableWidgetToc->item(row,0)->text();
   QSettings s;
+  song=MainWindow::makeSongFileName(song);
   QString file=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
   QString filebackup=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".sav");
   if ( QFile(file).exists() ) QFile::copy(file,filebackup);
@@ -822,7 +854,17 @@ void FormEditor::MakeOneSong (int row)
 {
   QSettings s;
   QString song=ui->tableWidgetToc->item(row,0)->text();
+   song=MainWindow::makeSongFileName(song);
   QString fileSong=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
   emit ConvertOneMMASong(fileSong);
 }
 
+void FormEditor::PlayStopSong( int row)
+{
+  QSettings s;
+  QString song=ui->tableWidgetToc->item(row,0)->text();
+  song=MainWindow::makeSongFileName(song);
+  QString fileSong=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
+  emit PlaySong(fileSong,true);
+  
+}

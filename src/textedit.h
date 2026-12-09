@@ -21,9 +21,9 @@ public:
     void SuppressChordInSelectedText();
     QString ChordUnderTheCursor();
 protected:
-   void wheelEvent(QWheelEvent *e);
-   void mouseDoubleClickEvent(QMouseEvent *e);
-
+   void wheelEvent(QWheelEvent *e) override ;
+   void mouseDoubleClickEvent(QMouseEvent *e) override;
+    void insertFromMimeData(const QMimeData *source) override;
 private slots:
    void ChordToInsert(QString chord);
    void ShowChordInclusionDial( QString chord=QString());

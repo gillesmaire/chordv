@@ -66,6 +66,7 @@ struct MMAConversionContext
 
     QStringList currentVerse;
     QStringList firstVersePattern;
+    QStringList chorusPattern;
     QString fullSong;
     QMap<QString, int> grooveBaseVolumes;
 
@@ -95,6 +96,15 @@ struct GrooveFileLess
     }
 };
 }
+
+QString MainWindow::makeSongFileName(const QString &title)
+{
+    QString name = title;
+    name.remove(' ');
+    name.remove('\'');
+    return name;
+}
+
 
 QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
 {
@@ -276,6 +286,97 @@ QString MainWindow::normalizeChord(QString chord)
             return chord.trimmed();
 }
 
+
+QString MainWindow::convertVerseToMMA(
+    MMAConversionContext &ctx,
+    const QStringList &verse)
+{
+    QString result;
+
+    QRegularExpression re("\\[(.*?)\\]");
+
+    for (const QString &line : verse)
+    {
+        QRegularExpressionMatchIterator it = re.globalMatch(line);
+
+        while (it.hasNext())
+        {
+            auto match = it.next();
+            QString token = match.captured(1);
+
+            token.remove(QRegularExpression("\\(.*?\\)"));
+
+            // Accord, durée éventuelle (:2) et répétition éventuelle (x2, x3...)
+            QRegularExpression tokenRe(
+                "^(.*?)(?::(\\d+))?(?:x(\\d+))?$");
+
+            auto m = tokenRe.match(token);
+
+            if (!m.hasMatch())
+                continue;
+
+            QString chord = normalizeChord(m.captured(1));
+
+            int duration = 4;
+            if (!m.captured(2).isEmpty())
+                duration = m.captured(2).toInt();
+
+            int repeat = 1;
+            if (!m.captured(3).isEmpty())
+                repeat = m.captured(3).toInt();
+
+            if (duration == 2 && it.hasNext())
+            {
+                // Accord suivant : deuxième moitié de la mesure
+                auto nextMatch = it.next();
+                QString nextToken = nextMatch.captured(1);
+
+                nextToken.remove(QRegularExpression("\\(.*?\\)"));
+
+                auto nextParsed = tokenRe.match(nextToken);
+
+                if (nextParsed.hasMatch())
+                {
+                    QString nextChord =
+                        normalizeChord(nextParsed.captured(1));
+
+                    result += QString("%1 %2 %3\n")
+                                  .arg(ctx.measureCounter)
+                                  .arg(chord)
+                                  .arg(nextChord);
+
+                    ctx.lastChordOfSong = nextChord;
+                    ctx.measureCounter++;
+                }
+                else
+                {
+                    result += QString("%1 %2\n")
+                                  .arg(ctx.measureCounter)
+                                  .arg(chord);
+
+                    ctx.lastChordOfSong = chord;
+                    ctx.measureCounter++;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < repeat; ++i)
+                {
+                    result += QString("%1 %2\n")
+                                  .arg(ctx.measureCounter)
+                                  .arg(chord);
+
+                    ctx.lastChordOfSong = chord;
+                    ctx.measureCounter++;
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
+
 void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &grooveName)
 {
     QString name = grooveName.trimmed();
@@ -320,7 +421,6 @@ void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &gro
         return;
     }
 
-
     QFile grooveFile(groovePath);
 
     if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -331,7 +431,7 @@ void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &gro
     QTextStream in(&grooveFile);
 
     QString currentTrack;
-    QMap<QString, QString> voices;
+    QList<QPair<QString, QString>> voices;
     QMap<QString, QString> instruments;
 
     static const QRegularExpression beginRx(
@@ -364,29 +464,48 @@ void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &gro
         const auto voiceMatch = voiceRx.match(line);
 
         if (voiceMatch.hasMatch() && !currentTrack.isEmpty())
-            voices.insert(currentTrack, voiceMatch.captured(1));
+            voices.append(qMakePair(currentTrack, voiceMatch.captured(1)));
     }
-
-    
 
     if (voices.isEmpty()) {
         qWarning() << "No Voice found in:" << groovePath;
         return;
     }
+
+    QSettings s;
+    QString defaultBass = s.value("DefaultBass").toString().trimmed();
+    QString defaultChord = s.value("DefaultChord").toString().trimmed();
     ctx.out << "// If you change this groove, the following lines will be recalculated.\n";
     ctx.out << "// Feel free to change the instrument names here without changing "
-    << grooveName << ".\n\n";
-    
-   ctx.out << "Begin AllGrooves\n";
+            << grooveName << ".\n\n";
 
-    for (auto it = voices.cbegin(); it != voices.cend(); ++it)
-    ctx.out << "    " << it.key()
-        << " Voice " << it.value() << "\n";
+    ctx.out << "Begin AllGrooves\n";
+
+    bool bassReplaced = false;
+    bool chordReplaced = false;
+
+   for (const auto &item : voices)
+{
+    QString track = item.first;
+    QString voice = item.second;
+
+    if (track.compare("Bass", Qt::CaseInsensitive) == 0 && !bassReplaced) {
+        voice = defaultBass;
+        bassReplaced = true;
+    }
+    else if (track.compare("Chord", Qt::CaseInsensitive) == 0 && !chordReplaced) {
+        voice = defaultChord;
+        chordReplaced = true;
+    }
+
+    
+    ctx.out << "    " << track
+            << " Voice " << voice << "\n";
+}
 
     // Récupération des volumes définis dans le groove
     QMap<QString, QStringList> levels =
-    getMmaMixLevels(grooveName);
-
+        getMmaMixLevels(grooveName);
 
     ctx.grooveBaseVolumes.clear();
 
@@ -402,116 +521,18 @@ void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &gro
             ctx.grooveBaseVolumes.insert(it.key(), volume);
     }
 
-    // Écriture des volumes dans AllGrooves 
+    // Écriture des volumes dans AllGrooves
     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
     {
-    if (it.value().isEmpty())
-        continue;
+        if (it.value().isEmpty())
+            continue;
 
-    ctx.out << "    " << it.key()
-        << " Volume " << it.value().first() << "\n";
+        ctx.out << "    " << it.key()
+                << " Volume " << it.value().first() << "\n";
     }
 
     ctx.out << "End\n\n";
-    
-   
-    
 }
-
-QString MainWindow::convertVerseToMMA(MMAConversionContext &ctx, const QStringList &verse)
-{
-            QString FileName;
-            QString result;
-            QString grov;
-
-            
-            QRegularExpression re("\\[(.*?)\\]");
-            for (const QString &line : verse)
-            {
-                QRegularExpressionMatchIterator it = re.globalMatch(line);
-
-                while (it.hasNext())
-                {
-                    auto match = it.next();
-                    QString token = match.captured(1);
-
-                    token.remove(QRegularExpression("\\(.*?\\)"));
-
-                    // Accord, durée éventuelle (:2) et répétition éventuelle (x2, x3...)
-                    QRegularExpression tokenRe("^(.*?)(?::(\\d+))?(?:x(\\d+))?$");
-                    auto m = tokenRe.match(token);
-
-                    if (!m.hasMatch())
-                        continue;
-
-                    QString chord = normalizeChord(m.captured(1));
-
-                    int duration = 4;
-                    if (!m.captured(2).isEmpty())
-                        duration = m.captured(2).toInt();
-
-                    int repeat = 1;
-                    if (!m.captured(3).isEmpty())
-                        repeat = m.captured(3).toInt();
-
-                    if (duration == 2 && it.hasNext())
-                    {
-                        // Accord suivant : deuxième moitié de la mesure
-                        auto nextMatch = it.next();
-                        QString nextToken = nextMatch.captured(1);
-
-                        nextToken.remove(QRegularExpression("\\(.*?\\)"));
-
-                        auto nextParsed = tokenRe.match(nextToken);
-
-                        if (nextParsed.hasMatch())
-                        {
-                            QString nextChord =
-                                normalizeChord(nextParsed.captured(1));
-
-                            result += QString("%1 %2 %3\n")
-                                          .arg(ctx.measureCounter)
-                                          .arg(chord)
-                                          .arg(nextChord);
-
-                            // Le dernier accord réellement écrit est nextChord
-                            ctx.lastChordOfSong = nextChord;
-
-                            ctx.measureCounter++;
-                        }
-                        else
-                        {
-                            // Sécurité : si le deuxième accord est invalide,
-                            // on conserve le premier
-                            result += QString("%1 %2\n")
-                                          .arg(ctx.measureCounter)
-                                          .arg(chord);
-
-                            ctx.lastChordOfSong = chord;
-                            ctx.measureCounter++;
-                        }
-                    }
-                    else
-                    {
-                        for (int i = 0; i < repeat; ++i)
-                        {
-                            result += QString("%1 %2\n")
-                                          .arg(ctx.measureCounter)
-                                          .arg(chord);
-
-                            // Cet accord est effectivement ajouté au MMA.
-                            // Donc il devient le dernier accord connu.
-                            ctx.lastChordOfSong = chord;
-
-                            ctx.measureCounter++;
-                        }
-                    }
-                }
-            }
-
-            return result;
-}
-
 void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
 {
     if (ctx.currentVerse.isEmpty())
@@ -519,10 +540,33 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
 
     if (ctx.inSolo || ctx.inChorus)
     {
-        QString verseText = convertVerseToMMA(ctx, ctx.currentVerse);
+        QString verseText =
+            convertVerseToMMA(ctx, ctx.currentVerse);
 
-        ctx.fullSong += ctx.inSolo ? "// SOLO\n" : "// CHORUS\n";
-        ctx.fullSong += verseText + "\n";
+        if (ctx.inChorus)
+        {
+            ctx.fullSong += "// CHORUS\n";
+            ctx.fullSong += verseText + "\n";
+
+            // Mémorise les mesures du refrain.
+            const QStringList measures =
+                verseText.split('\n', Qt::SkipEmptyParts);
+
+            for (const QString &line : measures)
+            {
+                const int separator = line.indexOf(' ');
+
+                if (separator >= 0)
+                    ctx.chorusPattern
+                        << line.mid(separator + 1).trimmed();
+            }
+            
+        }
+        else
+        {
+            ctx.fullSong += "// SOLO\n";
+            ctx.fullSong += verseText + "\n";
+        }
     }
     else
     {
@@ -532,14 +576,14 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
         {
             // Convertit le premier couplet pour obtenir la grille de référence.
             // On réserve d'abord deux mesures pour l'intro.
-            QString verseText = convertVerseToMMA(ctx, ctx.currentVerse);
+            QString verseText =
+                convertVerseToMMA(ctx, ctx.currentVerse);
 
             const QStringList measures =
                 verseText.split('\n', Qt::SkipEmptyParts);
 
             // Si le premier bloc ne contient aucun accord exploitable,
             // ne crée pas un couplet vide et ne consomme pas le numéro 1.
-            // Le premier bloc réellement accordé deviendra VERSE_1.
             if (ctx.firstSequence && measures.isEmpty())
             {
                 --ctx.verseNumber;
@@ -549,7 +593,8 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
 
             if (ctx.firstSequence && !measures.isEmpty())
             {
-                const int separator = measures.first().indexOf(' ');
+                const int separator =
+                    measures.first().indexOf(' ');
 
                 if (separator >= 0)
                 {
@@ -566,7 +611,8 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
 
                         if (pos >= 0)
                         {
-                            const int number = line.left(pos).toInt();
+                            const int number =
+                                line.left(pos).toInt();
 
                             shiftedMeasures
                                 << QString("%1%2")
@@ -582,8 +628,11 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
 
                     ctx.fullSong += "MidiMark VERSE_1\n";
                     ctx.fullSong += "// VERSE 1\n";
+
                     writeVerseMix(ctx, ctx.verseNumber);
-                    ctx.fullSong += shiftedMeasures.join('\n') + "\n";
+
+                    ctx.fullSong +=
+                        shiftedMeasures.join('\n') + "\n";
 
                     // Les couplets suivants commenceront après le premier.
                     ctx.measureCounter += 2;
@@ -594,6 +643,7 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
                     ctx.fullSong += "MidiMark VERSE_1\n";
                     ctx.fullSong += "// VERSE 1\n";
                     ctx.fullSong += verseText;
+
                     writeVerseMix(ctx, ctx.verseNumber);
                 }
             }
@@ -604,7 +654,7 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
                 ctx.fullSong += verseText;
             }
 
-            // Mémorise toutes les mesures, pont compris.
+            // Mémorise toutes les mesures du premier couplet.
             for (const QString &line : measures)
             {
                 const int separator = line.indexOf(' ');
@@ -618,21 +668,42 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
         }
         else
         {
-            // Tous les couplets suivants reprennent exactement
-            // la grille du premier couplet.
-            ctx.fullSong += QString("MidiMark VERSE_%1\n").arg(ctx.verseNumber);
-            ctx.fullSong += QString("// VERSE %1\n").arg(ctx.verseNumber);
+            // Reprend exactement la grille du premier couplet.
+            ctx.fullSong +=
+                QString("MidiMark VERSE_%1\n").arg(ctx.verseNumber);
+
+            ctx.fullSong +=
+                QString("// VERSE %1\n").arg(ctx.verseNumber);
+
             writeVerseMix(ctx, ctx.verseNumber);
+
             for (const QString &chords : ctx.firstVersePattern)
             {
                 ctx.fullSong += QString("%1 %2\n")
-                                .arg(ctx.measureCounter++)
-                                .arg(chords);
+                                    .arg(ctx.measureCounter++)
+                                    .arg(chords);
 
                 ctx.lastChordOfSong = chords.section(' ', -1);
             }
 
             ctx.fullSong += "\n";
+
+            // Réinjecte le refrain après chaque couplet.
+            if (!ctx.chorusPattern.isEmpty())
+            {
+                ctx.fullSong += "// CHORUS\n";
+
+                for (const QString &chords : ctx.chorusPattern)
+                {
+                    ctx.fullSong += QString("%1 %2\n")
+                                        .arg(ctx.measureCounter++)
+                                        .arg(chords);
+
+                    ctx.lastChordOfSong = chords.section(' ', -1);
+                }
+
+                ctx.fullSong += "\n";
+            }
         }
     }
 
@@ -671,7 +742,7 @@ void MainWindow::flushSong(MMAConversionContext &ctx)
              
             }
             ctx.out << "Tempo " << ctx.tempo << "\n";
-            ctx.out << "Time " << ctx.time << "\n";
+            ctx.out << "//Time " << ctx.time << "\n";
             ctx.out << ctx.fullSong;
             ctx.out << "\n";
 
@@ -700,76 +771,110 @@ void MainWindow::flushSong(MMAConversionContext &ctx)
             ctx.firstVersePattern.clear();
 }
 
-
 QStringList MainWindow::ExtractSongLines(const QStringList &allLines,
                                          const QString &songTitle)
 {
     QStringList songLines;
-    bool found = false;
 
-    QString wantedTitle = QFileInfo(songTitle.trimmed()).completeBaseName();
+    QString wantedTitle = QFileInfo(songTitle).completeBaseName();
 
-    static const QRegularExpression rx(
-        R"(^\s*\{\s*title\s*:\s*([^}]*)\})",
+    static const QRegularExpression titleRx(
+        R"(^\s*\{\s*title\s*:\s*([^}]*)\}\s*$)",
         QRegularExpression::CaseInsensitiveOption);
+
+    bool found = false;
 
     for (const QString &line : allLines)
     {
-        QString trimmed = line.trimmed();
+        const QString trimmed = line.trimmed();
 
-        if (!found)
+        if (trimmed.compare("{new_song}", Qt::CaseInsensitive) == 0)
         {
-            auto match = rx.match(trimmed);
+            if (found)
+                break;
 
-            if (!match.hasMatch())
-                continue;
+            continue;
+        }
 
+        const auto match = titleRx.match(trimmed);
+
+        if (match.hasMatch())
+        {
             QString title = match.captured(1).trimmed();
             title.remove(QRegularExpression("^['\"]|['\"]$"));
 
-            if (title.compare(wantedTitle, Qt::CaseInsensitive) != 0)
+            if (found)
+                break;
+
+//            if (title.compare(wantedTitle, Qt::CaseInsensitive) != 0)
+            if (makeSongFileName(title).compare(
+        wantedTitle, Qt::CaseInsensitive) != 0)
                 continue;
 
             found = true;
         }
 
-        if (trimmed.compare("{new_song}", Qt::CaseInsensitive) == 0)
-            break;
-
-        songLines.append(line);
+        if (found)
+            songLines.append(line);
     }
 
     return songLines;
 }
 
+
 void MainWindow::ConvertOneSongToMMA(QString filename)
 {
     QSettings s;
 
-    QString songname = QFileInfo(filename).completeBaseName();
+    const QString songname =
+        QFileInfo(filename).completeBaseName();
 
-    QStringList allLines =
-        ui->textEditCho3File->document()->toPlainText().split('\n');
+    const QStringList allLines =
+        ui->textEditCho3File->document()->toPlainText()
+            .split('\n');
 
-    QStringList lines = ExtractSongLines(allLines, songname);
+    const QStringList lines =
+        ExtractSongLines(allLines, songname);
+
+    if (lines.isEmpty())
+    {
+        qWarning() << "Song not found:" << songname;
+        return;
+    }
 
     const QString directoryName =
         s.value("DestinationDirectoryMMAFiles").toString();
 
-    QString fileName = QDir(directoryName).filePath(
-        songname + "/" + songname + ".mma");
+    if (directoryName.isEmpty())
+    {
+        qWarning() << "DestinationDirectoryMMAFiles is empty";
+        return;
+    }
 
-    QDir().mkpath(QFileInfo(fileName).absolutePath());
+    const QString fileName =
+        QDir(directoryName).filePath(
+            songname + "/" + songname + ".mma");
+
+    if (!QDir().mkpath(QFileInfo(fileName).absolutePath()))
+    {
+        qWarning() << "Cannot create directory:"
+                   << QFileInfo(fileName).absolutePath();
+        return;
+    }
 
     if (!ConvertSongToMMA(lines, fileName, s))
         qWarning() << "Cannot convert song:" << songname;
+    else
+        qDebug() << "Song converted:" << fileName;
 }
 
 bool MainWindow::ConvertSongToMMA(const QStringList &lines,
                                   const QString &fileName,
                                   QSettings &settings)
 {
-    static const QRegularExpression titleRe(R"(^\{title:(.*?) *\}$)");
+    static const QRegularExpression titleRe(
+    R"(^\s*\{\s*title\s*:\s*(.*?)\s*\}\s*$)",
+    QRegularExpression::CaseInsensitiveOption);
     static const QRegularExpression timeRe(R"(^\{time:(.*?) *\}$)");
     static const QRegularExpression tempoRe(R"(^\{tempo:(.*?) *\}$)");
     static const QRegularExpression grooveRe(R"(^\{style:(.*?) *\}$)");
@@ -777,13 +882,13 @@ bool MainWindow::ConvertSongToMMA(const QStringList &lines,
     if (lines.isEmpty())
         return false;
 
-    const QString title = titleRe.match(lines.first().trimmed()).captured(1).trimmed();
+    QString title =
+    titleRe.match(lines.first().trimmed()).captured(1).trimmed();
+    title.remove(QRegularExpression("^['\"]|['\"]$"));
     if (title.isEmpty())
         return false;
 
-    QString songname = title;
-    songname.remove(" ");
-    songname.remove("'");
+    QString songname = makeSongFileName(title);
 
     MMAConversionContext ctx;
     ctx.settings = &settings;
@@ -994,12 +1099,8 @@ bool MainWindow::ConvertSongToMMA(const QStringList &lines,
             ui->textEditCho3File->document()->toPlainText().split('\n');
 
 
-        qDebug() << "Nombre de lignes :" << lines.size();
 
-        for (int i = 0; i < lines.size(); ++i) {
-            qDebug() << i << lines[i];
-        }
-
+      
 
         // Découpe le document en morceaux, puis délègue chaque conversion.
         static const QRegularExpression titleRe("^\\{title:(.*?) *\\}$");
@@ -1015,10 +1116,8 @@ bool MainWindow::ConvertSongToMMA(const QStringList &lines,
                     && titleRe.match(songLines.first().trimmed()).hasMatch())
                 {
                     const QString title = titleRe.match(songLines.first().trimmed()).captured(1).trimmed();
-                    QString songname = title;
-                    songname.remove(" ");
-                    songname.remove("'");
-
+                    QString songname = makeSongFileName(title);
+                   
                     const QString fileName = directoryName + "/" + songname + "/" + songname + ".mma";
                     QDir().mkpath(directoryName + "/" + songname);
                     if (!ConvertSongToMMA(songLines, fileName, s))
@@ -1035,10 +1134,8 @@ bool MainWindow::ConvertSongToMMA(const QStringList &lines,
             && titleRe.match(songLines.first().trimmed()).hasMatch())
         {
             const QString title = titleRe.match(songLines.first().trimmed()).captured(1).trimmed();
-            QString songname = title;
-            songname.remove(" ");
-            songname.remove("'");
-
+            QString songname = makeSongFileName(title);
+            
             const QString fileName = directoryName + "/" + songname + "/" + songname + ".mma";
             QDir().mkpath(directoryName + "/" + songname);
             if (!ConvertSongToMMA(songLines, fileName, s))
@@ -1071,3 +1168,64 @@ bool MainWindow::ConvertSongToMMA(const QStringList &lines,
     }
      ui->stackedWidget->setCurrentIndex(menuindex);
     }
+
+void MainWindow::PlayMmaFile(const QString &fileName, bool stop)
+{
+    // Si TiMidity joue déjà, on arrête la lecture.
+    if (m_timidityProcess &&
+        m_timidityProcess->state() != QProcess::NotRunning)
+    {
+        m_timidityProcess->terminate();
+
+        if (!m_timidityProcess->waitForFinished(1000))
+        {
+            m_timidityProcess->kill();
+            m_timidityProcess->waitForFinished();
+        }
+
+        return;
+    }
+
+    QFileInfo info(fileName);
+
+    if (!info.exists())
+    {
+        qWarning() << "MMA file not found:" << fileName;
+        return;
+    }
+
+    const QString directory = info.absolutePath();
+
+    QProcess mma;
+    mma.setWorkingDirectory(directory);
+    mma.start("mma", QStringList() << info.fileName());
+
+    if (!mma.waitForStarted() || !mma.waitForFinished(-1) ||
+        mma.exitStatus() != QProcess::NormalExit ||
+        mma.exitCode() != 0)
+    {
+        qWarning() << "MMA error:" << mma.readAllStandardError();
+        return;
+    }
+
+    const QString midiFile =
+        QDir(directory).filePath(
+            info.completeBaseName() + ".mid");
+
+    if (!QFileInfo::exists(midiFile))
+    {
+        qWarning() << "MIDI file not generated:" << midiFile;
+        return;
+    }
+
+    if (!m_timidityProcess)
+        m_timidityProcess = new QProcess(this);
+
+    m_timidityProcess->setWorkingDirectory(directory);
+    m_timidityProcess->start("timidity",
+                             QStringList() << QFileInfo(midiFile).fileName());
+
+    if (!m_timidityProcess->waitForStarted())
+        qWarning() << "Cannot start TiMidity:"
+                   << m_timidityProcess->errorString();
+}

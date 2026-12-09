@@ -9,6 +9,7 @@
 #include <QShortcut>
 #include <QKeySequence>
 #include <QClipboard>
+#include <QMimeData>
 
 
 TextEdit::TextEdit(QWidget *parent ): QTextEdit(parent)
@@ -177,6 +178,10 @@ void TextEdit::mouseDoubleClickEvent(QMouseEvent *)
   ShowChordInclusionDial(ChordUnderTheCursor());
 }
 
+void TextEdit::insertFromMimeData(const QMimeData *source) {
+    if (source->hasText())
+        insertPlainText(source->text());
+}
 
 void TextEdit::ShowChordInclusionDial( QString chord)
 {

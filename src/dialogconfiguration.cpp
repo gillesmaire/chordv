@@ -146,6 +146,17 @@ QString DialogConfiguration::getDirectoryMarkDown()
    return s.value("DestinationDirectoryMarkDown",QDir::tempPath()).toString();
 }
 
+QString DialogConfiguration::getDefaultBassInstrument() 
+{
+    QSettings s;
+    return s.value("DefaultBassInstrument").toString();
+}
+
+QString DialogConfiguration::getDefaultChordIntrument() 
+{
+    QSettings s;
+    return s.value("DefaultChordInstrument").toString();
+}
 
 bool DialogConfiguration::getMMAShowDir()
 {
@@ -183,6 +194,18 @@ bool DialogConfiguration::getMarkDownShowDir() {
 QSettings s; 
 return s.value("ShowMarkDownDirectory").toBool();
 
+}
+
+void DialogConfiguration::setDefaultBassInstrument() 
+{
+    QSettings s;
+    s.setValue("DefaultBassInstrument",ui->lineEditDefaultBass->text());
+}
+
+void DialogConfiguration::setDefaultChordInstrument() 
+{
+    QSettings s;
+    s.setValue("DefaultChordInstrument",ui->lineEditDefaultChord->text());
 }
 
 void DialogConfiguration::setTranslator(QTranslator *translator)
@@ -339,6 +362,9 @@ void DialogConfiguration::InitSettings()
     ui->toolButtonTagsTextColor->setColor(s.value("TagsTextColor","#005000").toString());
     ui->lineEditGrooveDirectory->setText(s.value("GrooveDirectory","/usr/share/mma/lib").toString());
     ui->lineEditDefaultGroove->setText(s.value("DefaultGroove","swing").toString());
+    ui->lineEditDefaultBass->setText(s.value("DefaultBass","").toString());
+    ui->lineEditDefaultChord->setText(s.value("DefaultChord","").toString());
+    
     //ui->checkBoxInternalPDFReader->setChecked(s.value("InternalPDFReader",Qt::Checked).toInt());
     //InternalPDFStatus(s.value("InternalPDFReader",Qt::Checked).toInt());
 }
@@ -371,6 +397,9 @@ void DialogConfiguration::Save()
    s.setValue("ClickAtBegin",ui->checkBoxAddStartTempo->isChecked());
    s.setValue("DefaultGroove",ui->lineEditDefaultGroove->text());
    s.setValue("GrooveDirectory",ui->lineEditGrooveDirectory->text());
+   s.setValue("DefaultBass",ui->lineEditDefaultBass->text());
+   s.setValue("DefaultChord",ui->lineEditDefaultChord->text());
+   
    //s.setValue("")
    s.setValue("ChordTextColor",ui->toolButtonChordTextColor->getColor().name());
    s.setValue("TagsTextColor",ui->toolButtonTagsTextColor->getColor().name());

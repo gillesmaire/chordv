@@ -118,6 +118,8 @@ private:
     void CopySong(int row);
 
    // void BuildSong(int row);
+    void EditSong(int row);
+    bool IsMMAFileNewer(const QString &mmaFile, const QString &midFile);
 private slots:
     void InsertTempo();
     void InsertTime();
@@ -171,6 +173,7 @@ private slots:
     void TransposeChord(int numberofchroma,  int range);
     void InsertVersion();
     void ActionOnSong(QPoint );
+    void PlayStopSong(int row);
 signals:
     void Toc(QStringList);
     void SongSelected(QString);
@@ -178,6 +181,7 @@ signals:
     void Cut();
     void Paste();
     void ConvertOneMMASong(QString);
+    void PlaySong(QString song, bool stop);
 };
 
 #endif // FORMEDITOR_H

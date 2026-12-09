@@ -17,7 +17,7 @@
 #include <QPlainTextEdit>
 #include <QMap>
 #include <QStringList>
-
+#include <QHash>
 namespace Ui {
 class MainWindow;
 }
@@ -63,7 +63,7 @@ public:
     ~MainWindow();
 
     void setTranstator(QTranslator *tr) { m_translator= tr;}
-
+    static QString makeSongFileName(const QString &title);
 private:
     Ui::MainWindow *ui;
     QMenu *m_lastmenu;
@@ -90,6 +90,7 @@ private:
     void ClearInfoFile();
     void SetMode(int mode);
     void MakeEndGrooves();
+    QProcess *m_timidityProcess = nullptr;
     DialogChordDefinition *mDialChordDefinition;
     QList<QString> extractBracketWords(const QString &line);
     QString MakeChordsList(const QStringList &chords);
@@ -106,6 +107,7 @@ private:
     void flushSong(MMAConversionContext &ctx);
     bool ConvertSongToMMA(const QStringList &lines, const QString &fileName, QSettings &settings);
     QStringList ExtractSongLines(const QStringList &allLines, const QString &songTitle);
+    
 public slots:
     void ChangeLanguage(QString);
 
@@ -184,6 +186,7 @@ private slots:
     void ConvertInMarkDown();
     void ConvertInJazzFiles();
     void ConvertOneSongToMMA(QString song);
+    void PlayMmaFile(const QString &fileName, bool stop);
 
 public slots:
     void SetSynchroDisplay(bool val);

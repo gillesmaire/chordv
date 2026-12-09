@@ -26,6 +26,8 @@ public:
     static QString getDirectoryMMA();
     static QString getDirectoryGrooveMMA();
     static QString getDirectoryMarkDown();
+    static QString getDefaultBassInstrument();
+    static QString getDefaultChordIntrument();
 private slots:
     void Save();
     void SetPDFReader();
@@ -39,6 +41,9 @@ private slots:
     void setDirectoryWithMusicMarkDown();
     void setMarkDownShowDir();
     bool getMarkDownShowDir();
+    void setDefaultBassInstrument();
+    void setDefaultChordInstrument();
+    
     
     
     void setDirectoryJjazzLib();

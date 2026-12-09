@@ -16,9 +16,11 @@
     DEFINES+=OSNAME=0
     }
     SOURCES += src/main.cpp\
+    mmahighlighter.cpp \
     src/JazzLabConvertion.cpp \
     src/MMAConvertion.cpp \
     src/MarkDownConvertion.cpp \
+    src/dialogeditmma.cpp \
     src/dialogshowexported.cpp \
     src/formstatusbutton.cpp \
             src/mainwindow.cpp \
@@ -79,6 +81,8 @@
     src/dialogcorrection.cpp
 
     HEADERS  += src/mainwindow.h \
+    mmahighlighter.h \
+    src/dialogeditmma.h \
     src/dialogshowexported.h \
     src/formstatusbutton.h \
     src/constants.h \
@@ -140,6 +144,7 @@
     src/dialogcorrection.h
 
     FORMS    += src/mainwindow.ui \
+    src/dialogeditmma.ui \
     src/dialogshowexported.ui \
     src/formstatusbutton.ui \
         src/formconfig.ui \
