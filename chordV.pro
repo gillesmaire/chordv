@@ -16,7 +16,9 @@
     DEFINES+=OSNAME=0
     }
     SOURCES += src/main.cpp\
-    mmahighlighter.cpp \
+    grooveratingdelegate.cpp \
+    src/dialoggrooveselection.cpp \
+    src/mmahighlighter.cpp \
     src/JazzLabConvertion.cpp \
     src/MMAConvertion.cpp \
     src/MarkDownConvertion.cpp \
@@ -81,7 +83,9 @@
     src/dialogcorrection.cpp
 
     HEADERS  += src/mainwindow.h \
-    mmahighlighter.h \
+    grooveratingdelegate.h \
+    src/dialoggrooveselection.h \
+    src/mmahighlighter.h \
     src/dialogeditmma.h \
     src/dialogshowexported.h \
     src/formstatusbutton.h \
@@ -144,6 +148,7 @@
     src/dialogcorrection.h
 
     FORMS    += src/mainwindow.ui \
+    src/dialoggrooveselection.ui \
     src/dialogeditmma.ui \
     src/dialogshowexported.ui \
     src/formstatusbutton.ui \

@@ -16,12 +16,16 @@
 #include <QSqlError>
 
 
+
 ///
 /// \brief main the main program for ChordV
 /// \param argc
 /// \param argv
 /// \return
 ///
+/// 
+/// 
+/// 
 int main(int argc, char *argv[])
 {
 
@@ -55,8 +59,6 @@ int main(int argc, char *argv[])
         file.setPermissions(QFileDevice::ReadOwner|QFileDevice::WriteOwner|QFileDevice::ReadGroup| QFileDevice::WriteGroup);
     }
     databasefile=fi.absolutePath()+"/Chord.db";
-
-
 
     QTranslator *tr=nullptr;
 

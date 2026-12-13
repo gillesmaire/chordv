@@ -5,6 +5,7 @@
 #include "dialogeditmma.h"
 #include "language.h"
 #include "chord.h"
+#include "dialoggrooveselection.h"
 
 #include <QInputDialog>
 #include <QDebug>
@@ -245,6 +246,7 @@ FormEditor::~FormEditor()
 {
     delete ui;
 }
+
 void FormEditor::GenericInsert(QToolButton*w,QString token,QString label1, QString label2 , QString table)
 {
     QString selected=ui->textEdit->textCursor().selectedText();
@@ -342,7 +344,24 @@ void FormEditor::InsertComment()
 
 void FormEditor::InsertStyle()
 {
-    GenericInsert(ui->toolButtonStyle,ui->checkBoxLongShort->isChecked()?QString("{style:%1}"):QString("{s:%1}"),QObject::tr("Enter Style"),QObject::tr("Style"));
+    QTextCursor cursor = ui->textEdit->textCursor();
+    cursor.select(QTextCursor::LineUnderCursor);
+    cursor.removeSelectedText();
+    cursor.deleteChar();
+    ui->textEdit->setTextCursor(cursor);
+    DialogGrooveSelection mDialogGrooveSelection(this);
+    connect (&mDialogGrooveSelection,SIGNAL(GrooveName(QString)),this ,SLOT(setGroove(QString)));
+    mDialogGrooveSelection.exec();
+    
+ 
+}
+void FormEditor::setGroove(QString value)
+{
+    if (! value.isEmpty())
+    {
+        ui->textEdit->textCursor().removeSelectedText();
+        ui->textEdit->insertPlainText("{style:"+value+"}");
+    }
 }
 
 void FormEditor::InsertCommentItalic()

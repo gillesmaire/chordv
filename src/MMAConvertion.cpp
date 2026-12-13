@@ -1229,3 +1229,4 @@ void MainWindow::PlayMmaFile(const QString &fileName, bool stop)
         qWarning() << "Cannot start TiMidity:"
                    << m_timidityProcess->errorString();
 }
+

@@ -83,6 +83,7 @@ MainWindow::MainWindow(QWidget *parent) :
     setMenuLastProject();
     connect(m_lastmenu,SIGNAL(triggered(QAction*)),this,SLOT(LastProjectOpen(QAction*)));
     InitProject();
+    InitGrooveCategories();
     // Menus
     connect(ui->actionNew_Project,SIGNAL(triggered(bool)),this,SLOT(newProject(bool)));
     connect(ui->actionNew_Project_with_sample,SIGNAL(triggered(bool)),SLOT(newProjectWithSample()));
@@ -1138,6 +1139,180 @@ void MainWindow::Display(QString str)
     ui->textEditCho3File->find(str,flag);
 }
 
+void MainWindow::InitGrooveCategories()
+{
+    QSettings s;
+    if (s.childGroups().contains("GrooveCategories"))
+        return;
+    s.beginGroup("GrooveCategories");
+
+    // Déjà initialisé
+    if (!s.childKeys().isEmpty()) {
+        s.endGroup();
+        return;
+    }
+
+    s.setValue("Pop - Variete", QStringList{
+        "casio/8beat1", "casio/8beat2", "casio/8beat3",
+        "casio/16beat1", "casio/16beat2", "casio/16beat3",
+        "casio/8beatpop1", "casio/8beatpop2", "casio/8beatpop3",
+        "casio/60spop", "casio/80spop", "casio/electricpop",
+        "casio/worldpop", "casio/pop", "casio/poprock1",
+        "casio/poprock2", "casio/popshuffle1", "casio/popshuffle2",
+        "casio/soulpop", "casio/twist", "kara/twi",
+        "kara/2beatp", "kara/8beatmotown", "stdlib/8beat",
+        "stdlib/twist", "stdlib/boneym", "zoom/pop",
+        "zoom/beat8", "zoom/beat16"
+    });
+
+    s.setValue("Ballades", QStringList{
+        "casio/8beatballad1", "casio/8beatballad2",
+        "casio/8beatballad3", "casio/16beatballad1",
+        "casio/16beatballad2", "casio/16beatballad3",
+        "casio/68ballad", "casio/popballad", "casio/oldieballad",
+        "casio/slow16beat", "casio/slowrock", "casio/serenade",
+        "stdlib/rockballad", "stdlib/guitarballad",
+        "stdlib/ballad68", "stdlib/ballad128", "stdlib/ballad",
+        "stdlib/popballad", "stdlib/stringballad",
+        "stdlib/lullaby", "stdlib/pianoballad",
+        "stdlib/folkballad", "stdlib/rb-ballad",
+        "zoom/bald", "zoom/bald34"
+    });
+
+    s.setValue("Rock - Metal", QStringList{
+        "casio/60srock", "casio/rock1", "casio/rock2",
+        "casio/heavymetal", "casio/digitalrock",
+        "pflib/rock1", "pflib/metal1", "pflib/metal2",
+        "stdlib/basicrock", "stdlib/60srock",
+        "stdlib/50srock", "stdlib/rock-128",
+        "stdlib/softrock", "stdlib/bubblerock",
+        "zoom/rock", "zoom/punk", "zoom/hrk", "zoom/thr"
+    });
+
+    s.setValue("Jazz", QStringList{
+        "casio/modernjazz", "casio/jazzcombo", "casio/fusion",
+        "stdlib/mellowjazz", "stdlib/folkyjazz",
+        "stdlib/bebop", "stdlib/descendingjazz",
+        "stdlib/modernjazz", "stdlib/jazzguitar",
+        "stdlib/nitejazz", "stdlib/slowjazz",
+        "stdlib/lfusion", "stdlib/jazzrock",
+        "stdlib/gypsyjazz", "stdlib/evansish",
+        "stdlib/jazzcombo", "yamaha/jazztrio",
+        "yamaha/jazzGrtrio", "yamaha/jazzbouncy",
+        "yamaha/jazzbasie", "zoom/jazz", "zoom/jazz04",
+        "zoom/fusion", "zoom/fus16"
+    });
+
+    s.setValue("Swing - Big Band", QStringList{
+        "casio/swing", "casio/slowswing",
+        "casio/middlebigband", "casio/fastbigband",
+        "casio/slowbigband", "stdlib/swing",
+        "stdlib/68swing", "stdlib/fastswing",
+        "stdlib/easyswing", "stdlib/dixie",
+        "stdlib/ragtime", "stdlib/charleston",
+        "stdlib/jive", "stdlib/bigband",
+        "yamaha/jazzswing"
+    });
+
+    s.setValue("Blues - Shuffle", QStringList{
+        "casio/blues", "casio/shufflerock",
+        "casio/shuffleboogie", "casio/16shuffle1",
+        "casio/16shuffle2", "stdlib/blues",
+        "stdlib/slowblues", "stdlib/fastblues",
+        "stdlib/blues68", "stdlib/blues128",
+        "stdlib/shuffleboggie", "stdlib/boggiewoggie",
+        "stdlib/countryblues", "stdlib/hillcountry",
+        "zoom/blues", "zoom/blues68", "zoom/blues34",
+        "zoom/shuffle"
+    });
+
+    s.setValue("Soul - Funk - R&B", QStringList{
+        "casio/soul", "casio/funk1", "casio/funk2",
+        "casio/modernrb", "casio/r+b",
+        "casio/discosoul", "casio/60ssoul",
+        "kara/Kfunk1", "stdlib/rb", "stdlib/dsoul",
+        "stdlib/bvfunk", "zoom/funk", "zoom/rnb"
+    });
+
+    s.setValue("Hip-hop - Urban", QStringList{
+        "alexis/hiphop", "casio/hip-hop", "casio/triphop",
+        "zoom/hiphop", "zoom/trip", "zoom/dnb"
+    });
+
+    s.setValue("Latin - Salsa", QStringList{
+        "casio/latinfusion", "stdlib/salsa",
+        "stdlib/jazzrhumba", "stdlib/afro-cuban",
+        "stdlib/beguine", "stdlib/son", "stdlib/chacha",
+        "stdlib/mambo", "stdlib/merengue", "stdlib/rhumba",
+        "stdlib/calypso", "stdlib/cubanguitar",
+        "zoom/latin", "zoom/afro",
+        "yamaha/salsa1", "yamaha/salsa2", "yamaha/mambo"
+    });
+
+    s.setValue("Bresil", QStringList{
+        "kara/kbossa", "stdlib/bossanova",
+        "stdlib/samba", "yamaha/jazzbossa",
+        "zoom/bossa", "zoom/samba"
+    });
+
+    s.setValue("Country - Folk", QStringList{
+        "stdlib/slowcountry", "stdlib/bluefolk",
+        "stdlib/bluegrass", "stdlib/folk",
+        "stdlib/folkrock", "stdlib/countryswing",
+        "stdlib/strut", "yamaha/jazzcountry",
+        "yamaha/western", "zoom/country", "zoom/cntry"
+    });
+
+    s.setValue("Dance - Electro", QStringList{
+        "alexis/teamtechno", "casio/rave",
+        "casio/trance1", "casio/trance2",
+        "casio/techno", "casio/house",
+        "casio/latinhouse", "casio/dance1",
+        "casio/dance2", "casio/8beatdance",
+        "casio/dancepop1", "casio/dancepop2",
+        "casio/dancepop3", "stdlib/trance",
+        "zoom/house", "zoom/techno", "zoom/dance"
+    });
+
+    s.setValue("Reggae - Ska", QStringList{
+        "stdlib/ska", "zoom/reggae",
+        "zoom/ska", "stdlib/zydeco"
+    });
+
+    s.setValue("Danses de salon", QStringList{
+        "casio/polka", "casio/poppolka",
+        "casio/quickstep", "casio/popwaltz",
+        "casio/jazzwaltz", "casio/foxtrot",
+        "casio/germanmarch", "casio/march1",
+        "casio/polkafox", "stdlib/waltz",
+        "stdlib/tango", "stdlib/lighttango",
+        "stdlib/slowbolero", "stdlib/bolero",
+        "stdlib/quickstep", "stdlib/softshoe",
+        "stdlib/fastwaltz", "stdlib/jazzwaltz",
+        "stdlib/frenchwaltz", "stdlib/latinwaltz",
+        "stdlib/vienesewaltz", "stdlib/arpeggiowaltz",
+        "stdlib/rockwaltz", "stdlib/broadwaywaltz",
+        "stdlib/foxtrot", "stdlib/march",
+        "stdlib/bwmarch", "stdlib/68march",
+        "zoom/mide"
+    });
+
+    s.setValue("Traditionnel - Divers", QStringList{
+        "stdlib/hymn", "stdlib/spiritual",
+        "stdlib/popspiritual", "stdlib/showtune",
+        "stdlib/broadway", "stdlib/desert",
+        "stdlib/arpeggio44", "stdlib/arpeggio68"
+    });
+
+    s.setValue("Ambiance", QStringList{
+        "casio/ambient1", "casio/ambient2",
+        "casio/ambient3", "zoom/ambient"
+    });
+
+    s.endGroup();
+
+    s.sync();
+}
 
 #include "MarkDownConvertion.cpp"
 #include "JazzLabConvertion.cpp"

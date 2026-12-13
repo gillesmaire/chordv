@@ -84,7 +84,6 @@ void ProcessorChord::displayLyrics()
         }else if (line.startsWith("Style:"))
             {
             QString style = reStyle.match(line).captured(1).trimmed();
-            qDebug() <<"aat"<< style;
             }
 
         else if ( m_posx>m_nbBeatPerBar )

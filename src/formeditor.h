@@ -158,6 +158,7 @@ private slots:
     void TocToText(QModelIndex);
     void InsertNewSong();
     void MakeOneSong(int row);
+    void setGroove(QString);
     ///
     /// \brief InsertSong Insert so from dialogNewSong
     /// \param title : title of song
