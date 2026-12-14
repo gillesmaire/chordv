@@ -2,6 +2,7 @@
 #define DIALOGNEWSONG_H
 
 #include <QDialog>
+#include "dialoggrooveselection.h"
 
 namespace Ui {
 class DialogNewSong;
@@ -25,6 +26,7 @@ public:
 
 private:
     Ui::DialogNewSong *ui;
+    DialogGrooveSelection *mDialogGrooveSelection;
 signals:
     ///
     /// \brief InsertSong signal sent when Insert button is clicked
@@ -48,6 +50,8 @@ private slots:
     ///
     void Insert();
     void SaveIncludeOrder(int);
+    void ChooseGroove();
+    void GrooveSelected();
 };
 
 #endif // DIALOGNEWSONG_H

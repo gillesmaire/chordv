@@ -352,8 +352,6 @@ void FormEditor::InsertStyle()
     DialogGrooveSelection mDialogGrooveSelection(this);
     connect (&mDialogGrooveSelection,SIGNAL(GrooveName(QString)),this ,SLOT(setGroove(QString)));
     mDialogGrooveSelection.exec();
-    
- 
 }
 void FormEditor::setGroove(QString value)
 {
@@ -361,8 +359,7 @@ void FormEditor::setGroove(QString value)
     {
         ui->textEdit->textCursor().removeSelectedText();
         ui->textEdit->insertPlainText("{style:"+value+"}");
-    }
-}
+    }}
 
 void FormEditor::InsertCommentItalic()
 {

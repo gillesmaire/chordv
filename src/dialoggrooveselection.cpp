@@ -78,6 +78,9 @@ DialogGrooveSelection::~DialogGrooveSelection()
     delete ui;
 }
 
+QString DialogGrooveSelection::getGrooveName() {
+    return(ui->listViewGrooveInType->currentIndex().data().toString());
+}
 
 void DialogGrooveSelection::SavePreferedType()
 {

@@ -43,7 +43,7 @@ class DialogGrooveSelection : public QDialog
 public:
     explicit DialogGrooveSelection(QWidget *parent = nullptr);
     ~DialogGrooveSelection();
-
+    QString getGrooveName();
     
 private slots:
     void DisplayGrooves(QModelIndex index);

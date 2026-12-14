@@ -1,0 +1,6 @@
+#!/bin/sh
+rm  -f fr/pdf/ChordV-fr.pdf fr/epub/ChordV-fr.epub fr/html/*
+rm -rf build
+cmake -S . -B build
+cmake --build build --target makedoc
+
