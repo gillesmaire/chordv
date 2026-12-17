@@ -44,18 +44,24 @@ public:
     ~DialogEditMMA();
     void setFileName(QString name);
 
+    QStringList GetMmaInstruments();
 private slots:
     void Save(bool);
     void SaveAs(bool);
     void Close(bool);
     void Search(bool);
     void SearchBack(bool);
+    
+protected:
+
+bool eventFilter(QObject *obj, QEvent *event) override;
 
 private:
     Ui::DialogEditMMA *ui;
     QString mFileName;
     bool flags;
-    QString mInitialText;     
+    QString mInitialText;
+    void ShowContextMenu(const QPoint &pos);
 };
 
 #endif // DIALOGEDITMMA_H

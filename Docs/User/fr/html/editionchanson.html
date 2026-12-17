@@ -173,13 +173,129 @@
 <h1 class="title">"editionchanson"</h1>
 </header>
 <h1 id="lédition-dune-chanson">L’édition d’une chanson</h1>
-<h2 id="léditeur">L’éditeur</h2>
-<p>La partie édition permet d’entrer dans l’éditeur de chansons</p>
 <figure>
 <img src="images/EcranEdition.png" alt="Éditer les chansons" />
 <figcaption aria-hidden="true">Éditer les chansons</figcaption>
 </figure>
+<h2 id="menu-fichier">Menu Fichier</h2>
+<p>Le menu Fichier permet de créer un nouvelle collection de chansons
+via le menu <strong>Fichier/Ouvrir un projet</strong>.</p>
+<p>On peut via se menu et par l’item <strong>Derniers projets</strong>
+retrouver les dernièrs recueils de chansons.</p>
+<p>Un recueil de chansons peut être sauvegardé par le menu
+<strong>Fichier/Sauvegarder</strong> ou <strong>Fichier/Sauvegarder
+comme</strong> si on veut sauvegarder le carnet de chanson dans un autre
+fichier.</p>
+<p>Il est possible d’exporter le document vers un gros fichier au format
+texte via l’item <strong>Exporter vers le format cho3</strong> le
+résultat sera un fichier à plat contenant ce que l’on voit à l’écran.
+Sinon le fichier au format chop est plus condensé. On peut importer un
+fichier cho3 via le menu <strong>Importer un fichier cho3</strong></p>
+<p>On peut également exporter un chanson ou toutes les chansons dans le
+format chop mais lisible à l’écran.</p>
+<p>Le menu derniers projets permet d’ouvrir les derniers ensemble de
+chansons, traités.</p>
+<p>Les autres items des menus Edition, Fenêtre, Outils est Aide sont
+présentés dans les différents chapitres de ce document.</p>
+<h2 id="les-boutons-de-sélection">Les boutons de sélection</h2>
+<p>Les boutons de sélection permettent d’entrer des commandes dans
+l’éditeur sans avoir à se rappeler de leur syntaxe.</p>
+<p>Ils sont répartis dans différents onglets :</p>
+<ul>
+<li>Entête de document</li>
+<li>Entête de chanson</li>
+<li>Corps de la chanson</li>
+<li>Information</li>
+<li>Divers</li>
+</ul>
+<h3 id="entête-du-document">Entête du document</h3>
+<p>L’entête de document comprend trois boutons :</p>
+<ul>
+<li>Titre de couverture</li>
+<li>Sous titre de couverture</li>
+<li>Version du document</li>
+</ul>
+<p>Chacun de ces boutons vous présente une boite de dialogue dans
+laquelle vous pouvez entrer l’information demandée et un clic OK insèra
+cette information dans votre document :</p>
+<figure>
+<img src="images/ExempleInformation.png" alt="Information" />
+<figcaption aria-hidden="true">Information</figcaption>
+</figure>
+<p>Le bouton Ok provoquera dans votre document la ligne suivante :</p>
+<pre><code>{cover_title:Les jetés de l&#39;Encre}</code></pre>
+<h3 id="entête-de-chansons">Entête de chansons</h3>
+<p>Les entêtes de chansons comprennent des champs élémentaires basés sur
+le même principe que le précédent, on trouve dans cette catégorie :</p>
+<ul>
+<li><strong>Titre</strong> chanson</li>
+<li><strong>Sous-titre</strong> chanson</li>
+<li><strong>Temps</strong> par défaut 4/5</li>
+<li><strong>Tempo</strong> par défaut 120</li>
+</ul>
+<p>Ainsi que les champs :</p>
+<ul>
+<li><strong>colonnes</strong> qui permettent d’afficher les textes des
+chansons sur plusieurs colonnes.</li>
+<li><strong>Saut de colonne</strong> : qui permet d’afficher la suite
+dans la colonne suivante ou la première si on est en dépassement du
+nombre de colonne.</li>
+<li><strong>Saut de Page</strong> forcera un saut de page au cas où une
+chanson ferait plusieurs pages et qu’on veut forcer la suite sur une fin
+de couplet par exemple.</li>
+</ul>
+<p>Deux champs sont un peu particuliers et proposent une interface moin
+triviale :</p>
+<ul>
+<li>Sélection style</li>
+<li>Insérer une nouvelle chanson</li>
+</ul>
+<h4 id="sélection-style">Sélection style</h4>
+<p>En cliquant sur la sélection style on obtient la fenêtre suivante
+:</p>
+<figure>
+<img src="images/SelectionGroove.png" alt="Information" />
+<figcaption aria-hidden="true">Information</figcaption>
+</figure>
+<p>Cette sélection est basée sur le modèle de Groove de MMA qui
+référence les grooves sous la forme famille/nom où famille peut être par
+exemple casio et le type est polka</p>
 <ol type="1">
+<li>dans la partie 1 on peut cliquer sur le type de musique.</li>
+<li>dans la partie 2 on voit apparaître les différents styles de
+groove.</li>
+<li>On peut dans la partie 3 donner une note aux grooves, notes qui sert
+à réperer ses grooves préférés.</li>
+<li>Le type préféré permet de garder ouvert à droite la fenêtre avec son
+type de groove préféré.</li>
+</ol>
+<p>L’appui sur le bouton Ok provoquera dans l’éditeur l’inscription de
+la ligne</p>
+<pre><code>{style:stlib/ballad}</code></pre>
+<p>La liste des grooves est analysée à partir des fichiers de groove qui
+sous Linux sous situés à l’emplacement /usr/share/mma/lib/</p>
+<p>Si vous ajouter vos groove par la suite il vous faudra les ajouter
+dans ce même répertoire.</p>
+<h4 id="insérer-une-nouvelle-chanson">Insérer une nouvelle chanson</h4>
+<p>Plutôt que de remplir chaque champ individuellement, on peut passer
+par le bouton <strong>Insérer une nouvelle chanson</strong></p>
+<p>Cela provequera l’apparition d’une seule fenêtre regroupant les
+précédentes fenêtre précédemment éoquées :</p>
+<h3 id="corps-de-la-chanson">Corps de la chanson</h3>
+<h3 id="informations">Informations</h3>
+<h3 id="divers">Divers</h3>
+<p>Pour créer une nouvelle chanson, le bouton insérer une nouvelle
+chanson vous présentera une fenêtre permettant de renseigner les
+informations autres que les accords et les paroles : le tempo, le nom de
+la chanon son auteur.</p>
+<h2 id="la-partie-éditeur">La partie éditeur</h2>
+<p>La partie édition permet d’entrer dans l’éditeur de chansons elle
+est</p>
+<ol type="1">
+<li>La zone de menu permet d’accéder aux différentes fonctionnalitésde
+ChordV</li>
+<li>La zone de gesion des composants permet d’inclure des macros
+éléments dans le document.</li>
 <li>La zone d’édition comprend le texte de la chanson et des balises
 entourées par des accolades</li>
 <li>La zone Table des matières permet de lister les chansons et de
@@ -188,12 +304,13 @@ positionner la zone d’édition sur le début d’une chansons.</li>
 Corps, informtons, Divers) permet de positionner les valeur comme par
 exemple {time:4/4}</li>
 <li>La zone de messages permet de suivre le déroulement des tâches</li>
-<li>Le menu d’édition comprens les parties Fichiers, Édition, Fenêtre,
-Outils, Aide</li>
+<li>Le menu d’informations affiches un certains nombres
+d’informations.</li>
 </ol>
-<p>Nous disponsons de balises entourées par des accolades fermantes ou
-ouvrantes certaines ont une portée globale sur l’ensemble du document,
-d’autres une portée locale sur une chanson.</p>
+<p>Nous pouvons voir dans la zone d’édition que nous disponsons de
+balises entourées par des accolades fermantes ou ouvrantes certaines ont
+une portée globale sur l’ensemble du document, d’autres une portée
+locale sur une chanson.</p>
 <h3 id="les-entêtes-de-documents">Les entêtes de documents</h3>
 <p>Les balises Entêtes de document concernent le livret, c’est à dire la
 page de couverture de chaque recueil. Chaque livret généré par ChordV
@@ -205,11 +322,65 @@ couverture</li>
 page de couverture</li>
 <li><strong>version :</strong> est la version du document</li>
 </ul>
-<h3 id="les-balisses-se-rapportant-à-une-chsnson">Les balisses se
-rapportant à une chsnson</h3>
+<h3 id="les-entêtes-de-chanson">Les entêtes de chanson</h3>
+<p>Les entêtes de chanson sont les informations non plus relatives aux
+document mais à chaque chanson. On y trouve par exemple :</p>
 <ul>
-<li>le texte d’une chanson, le texte d’une chanson agrémenté des
-accords, la liste des accords</li>
+<li><strong>tempo :</strong> qui est nombre de pulsation par minute</li>
+<li><strong>time :</strong> qui est la signature rythmique</li>
+<li><strong>key :</strong> est la tonalité du morceau</li>
+<li><strong>style :</strong> est le groove c’est à dire le style du
+morceau par exemple ballad, tango etc…</li>
 </ul>
+<h3 id="autres-entêtes">Autres entêtes</h3>
+<p>Dautres entêtes permettent de prévoir plusieurs colonne pour les
+livrets. Certaines chansons qui ont peu de pieds par vers peuvent entrer
+dans une page en deux ou pluiseurs colonnes.</p>
+<p>On peut aussi déclarer un solo et une fin de solo par des balises
+{start_of_solo} ou {end_of_solo} Il existe un balise important qui est
+{start_of_chorus} ou {end_of_chorus} qui permet de définir un
+refrain.</p>
+<p>La différence entre un refrain et un chorus réside dans le fait que
+le refrain revient entre chaque couplet alors que le chorus n’est joué
+qu’une fois.</p>
+<h3 id="les-accords">Les accords</h3>
+<p>Les accords sont donnés entre crochets par exemple [Sol] on peut
+aussi noter [solo(III)] pour indiquer un sol avec un baré sur la
+troisième case. En fait le champt entre les parenthèses est libre et
+sert à différencier les noms d’accords identiques.</p>
+<p>Vous verrons dans le chapitre concernant les accords comment créer de
+nouveaux accords et comment monter ou déscendre la tonalité d’un
+morceau.</p>
+<h2 id="la-table-ds-matières">La table ds matières</h2>
+<p>La table des matières permet de se déplacer ans l’éditeur de la
+chanson en cliquant sur un titre de chanson dans la partie droite de la
+fenêtre.</p>
+<figure>
+<img src="images/tabledesmatières.png" alt="Liste des chansons" />
+<figcaption aria-hidden="true">Liste des chansons</figcaption>
+</figure>
+<h2 id="la-barre-des-status">La barre des status</h2>
+<figure>
+<img src="images/Barrestatus.png" alt="La barre de status" />
+<figcaption aria-hidden="true">La barre de status</figcaption>
+</figure>
+<p>La barre des status présente les informations suivantes : ￼</p>
+<ol type="1">
+<li>La fenêtre dans laquelle on se trouve peut être l’éditeur de texte,
+les définitions globales, les réglages du mode texte, les réglages du
+mode accord, les réglages du mode accord et texte et la gestion du monde
+monitoring des paroles.</li>
+<li>Le nom du fichier qui apparait en vert si le fichier peut être
+modifié et en rouge dans le cas contraire</li>
+<li>Le nom du répertoire qui apparait en vert si le répertoire peut être
+accessible en écriture modifié et en rouge dans le cas contraire</li>
+<li>Le nombre de chansons contenues du fichier courant</li>
+<li>Le nom de la chanson sélectionnée ou la chanson dont la sélection
+est conservée.</li>
+<li>Un mode de blocage permettant de garder la chanson sélectionnée
+sauvegardée, ce qui peut s’avérer utile si on travaille en mode
+monitoring des paroles notamment dans le cas d’une séance
+d’enregistrements où la chanson sera enregistrée plusieurs fois.</li>
+</ol>
 </body>
 </html>

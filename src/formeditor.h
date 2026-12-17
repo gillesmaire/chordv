@@ -93,6 +93,7 @@ public:
     void SortSontByAuthorAndName();
     QString getMemorizedText(){ return TextSontMemorized;}
     void setMemorizedTextSong(QString song) { TextSontMemorized=song;}
+    QString FindGrooveCategory(const QString &groove);
 public slots:
     void zoomIn();
     void zoomOut();
@@ -120,6 +121,7 @@ private:
    // void BuildSong(int row);
     void EditSong(int row);
     bool IsMMAFileNewer(const QString &mmaFile, const QString &midFile);
+    void BlankLine();
 private slots:
     void InsertTempo();
     void InsertTime();
@@ -135,7 +137,7 @@ private slots:
     void InsertSOC();
     void InsertEOC();
     void InsertCB();
-    void GenericInsert(QToolButton *w, QString token, QString label1, QString label2, QString Table=QString());
+    void GenericInsertToDelete(QToolButton *w, QString token, QString label1, QString label2, QString Table=QString());
     void InsertPageBreak();
     void InsertSOV();
     void InsertEOV();
@@ -175,6 +177,7 @@ private slots:
     void InsertVersion();
     void ActionOnSong(QPoint );
     void PlayStopSong(int row);
+    void Modify(QString);
 signals:
     void Toc(QStringList);
     void SongSelected(QString);
@@ -183,6 +186,8 @@ signals:
     void Paste();
     void ConvertOneMMASong(QString);
     void PlaySong(QString song, bool stop);
+
+ 
 };
 
 #endif // FORMEDITOR_H

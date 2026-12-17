@@ -62,6 +62,40 @@ DialogGrooveSelection::DialogGrooveSelection(QWidget *parent)
     
 }  
 
+void DialogGrooveSelection::SetGroove(const QString &groove,
+                                      const QString &grooveType)
+{
+    QAbstractItemModel *typeModel = ui->listViewGroovesTypes->model();
+
+    QModelIndex typeIndex;
+
+    for (int row = 0; row < typeModel->rowCount(); ++row) {
+        QModelIndex index = typeModel->index(row, 0);
+        if (index.data().toString() == grooveType) {
+            typeIndex = index;
+            break;
+        }
+    }
+
+    if (!typeIndex.isValid())
+        return;
+
+    ui->listViewGroovesTypes->setCurrentIndex(typeIndex);
+    DisplayGrooves(typeIndex);
+
+    QAbstractItemModel *grooveModel = ui->listViewGrooveInType->model();
+
+    for (int row = 0; row < grooveModel->rowCount(); ++row) {
+        QModelIndex index = grooveModel->index(row, 0);
+        if (index.data().toString() == groove) {
+            ui->listViewGrooveInType->setCurrentIndex(index);
+            ui->listViewGrooveInType->scrollTo(index);
+            return;
+        }
+    }
+}
+
+
 
 void DialogGrooveSelection::Accepted()
 {

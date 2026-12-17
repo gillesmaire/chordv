@@ -29,3 +29,37 @@ DialogInputDialog::~DialogInputDialog()
 {
     delete ui;
 }
+
+
+
+
+void DialogInputDialog::GenericInsert(TextEdit *textedit, QToolButton *w, QString token, QString label1, QString label2, QString table)
+{
+    QTextCursor cursor = textedit->textCursor();
+    QString selected = cursor.selectedText();
+
+    if (!selected.isEmpty())
+    {
+        cursor.removeSelectedText();
+        textedit->setTextCursor(cursor);
+        textedit->insertPlainText(QString(token).arg(selected));
+    }
+    else
+    {
+        DialogInputDialog d(w);
+        d.setValue(label1, label2, table);
+
+        if (d.exec() == QDialog::Accepted)
+        {
+            QString val = d.value();
+
+            if (!val.isEmpty())
+            {
+                cursor.select(QTextCursor::LineUnderCursor);
+                cursor.removeSelectedText();
+                textedit->setTextCursor(cursor);
+                textedit->insertPlainText(QString(token).arg(val));
+            }
+        }
+    }
+}

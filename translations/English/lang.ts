@@ -558,11 +558,11 @@ p, li { white-space: pre-wrap; }
         <location filename="../../src/dialogconfiguration.ui" line="147"/>
         <location filename="../../src/dialogconfiguration.ui" line="175"/>
         <location filename="../../src/dialogconfiguration.ui" line="182"/>
-        <location filename="../../src/dialogconfiguration.ui" line="764"/>
-        <location filename="../../src/dialogconfiguration.ui" line="789"/>
-        <location filename="../../src/dialogconfiguration.ui" line="902"/>
-        <location filename="../../src/dialogconfiguration.ui" line="923"/>
-        <location filename="../../src/dialogconfiguration.ui" line="1003"/>
+        <location filename="../../src/dialogconfiguration.ui" line="766"/>
+        <location filename="../../src/dialogconfiguration.ui" line="791"/>
+        <location filename="../../src/dialogconfiguration.ui" line="960"/>
+        <location filename="../../src/dialogconfiguration.ui" line="981"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1061"/>
         <source>...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -797,135 +797,145 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="754"/>
+        <location filename="../../src/dialogconfiguration.ui" line="756"/>
         <source>MMA Export Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="775"/>
+        <location filename="../../src/dialogconfiguration.ui" line="777"/>
         <source>MMA Groove Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="782"/>
+        <location filename="../../src/dialogconfiguration.ui" line="784"/>
         <source>/usr/share/mma/lib</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="800"/>
+        <location filename="../../src/dialogconfiguration.ui" line="802"/>
         <source>Default groove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="823"/>
+        <location filename="../../src/dialogconfiguration.ui" line="825"/>
         <source>Generate EndOfGroove File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="832"/>
+        <location filename="../../src/dialogconfiguration.ui" line="834"/>
         <source>Add click at begining of songs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="875"/>
+        <location filename="../../src/dialogconfiguration.ui" line="850"/>
+        <source>Default Chord instrument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.ui" line="877"/>
+        <source>Default Bass Instrument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.ui" line="933"/>
         <source>Markdown export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="883"/>
+        <location filename="../../src/dialogconfiguration.ui" line="941"/>
         <source>Split in separate files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="892"/>
+        <location filename="../../src/dialogconfiguration.ui" line="950"/>
         <source>Destination directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="913"/>
+        <location filename="../../src/dialogconfiguration.ui" line="971"/>
         <source>Directory layout/partials/sidebar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="955"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1013"/>
         <source>JJazLab Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="993"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1051"/>
         <source>Directory to export JJazzLab files :</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="839"/>
-        <location filename="../../src/dialogconfiguration.ui" line="932"/>
-        <location filename="../../src/dialogconfiguration.ui" line="1012"/>
+        <location filename="../../src/dialogconfiguration.ui" line="841"/>
+        <location filename="../../src/dialogconfiguration.ui" line="990"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1070"/>
         <source>Show message with location of files after generation </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1050"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1108"/>
         <source>Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1059"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1117"/>
         <source>Open last file on start </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1116"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1174"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1123"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1181"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="82"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="80"/>
         <source>Choose the directory where JJazzLibfiles are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="101"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="99"/>
         <source>Choose the directory where MMA files are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="126"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="124"/>
         <source>Choose the directory where MMA Grooves files are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="139"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="137"/>
         <source>Choose the directory where markdownfiles are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="170"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="179"/>
         <source>Choose the directory where musicfiles are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="236"/>
-        <location filename="../../src/dialogconfiguration.cpp" line="254"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="257"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="275"/>
         <source>Format Export Chord (*.fec)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="237"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="258"/>
         <source>Choose file to get format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="256"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="277"/>
         <source>Choose file to save format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="272"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="293"/>
         <source>Choose PDF Reader program</source>
         <translation type="unfinished"></translation>
     </message>
@@ -973,6 +983,99 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../../src/dialogdocumentation.ui" line="43"/>
         <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DialogEditMMA</name>
+    <message>
+        <location filename="../../src/dialogeditmma.ui" line="14"/>
+        <source>MMA Editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.ui" line="43"/>
+        <source>case censitive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.ui" line="50"/>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.ui" line="57"/>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.ui" line="64"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.ui" line="71"/>
+        <source>Save as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.ui" line="78"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.cpp" line="84"/>
+        <source>SaveAs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.cpp" line="85"/>
+        <source>MMA files (*.mma)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.cpp" line="106"/>
+        <source>Modified file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.cpp" line="107"/>
+        <source>Do you to save it ?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.cpp" line="147"/>
+        <location filename="../../src/dialogeditmma.cpp" line="169"/>
+        <source>Recherche</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogeditmma.cpp" line="148"/>
+        <location filename="../../src/dialogeditmma.cpp" line="170"/>
+        <source>Texte introuvable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DialogGrooveSelection</name>
+    <message>
+        <location filename="../../src/dialoggrooveselection.ui" line="14"/>
+        <source>Groove selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialoggrooveselection.ui" line="24"/>
+        <source>Grooves types</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialoggrooveselection.ui" line="38"/>
+        <source>Groove in type </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialoggrooveselection.ui" line="54"/>
+        <source>Preferred type</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1032,37 +1135,42 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialognewsong.ui" line="198"/>
+        <location filename="../../src/dialognewsong.ui" line="163"/>
+        <source>...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialognewsong.ui" line="209"/>
         <source>Compressed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialognewsong.ui" line="218"/>
+        <location filename="../../src/dialognewsong.ui" line="229"/>
         <source>Include the song</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialognewsong.ui" line="226"/>
+        <location filename="../../src/dialognewsong.ui" line="237"/>
         <source>Under the cursor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialognewsong.ui" line="231"/>
+        <location filename="../../src/dialognewsong.ui" line="242"/>
         <source>Sorted by song name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialognewsong.ui" line="236"/>
+        <location filename="../../src/dialognewsong.ui" line="247"/>
         <source>Sorted by author and song name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialognewsong.ui" line="261"/>
+        <location filename="../../src/dialognewsong.ui" line="272"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialognewsong.ui" line="268"/>
+        <location filename="../../src/dialognewsong.ui" line="279"/>
         <source>Insert</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1971,356 +2079,366 @@ subtitle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="168"/>
+        <location filename="../../src/formeditor.ui" line="175"/>
         <source>Column number for this song</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="171"/>
-        <source>Column:</source>
+        <location filename="../../src/formeditor.ui" line="178"/>
+        <source>Column</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="185"/>
+        <location filename="../../src/formeditor.ui" line="192"/>
         <source>Insert a column break</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="188"/>
+        <location filename="../../src/formeditor.ui" line="195"/>
         <source>Column
 break</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="196"/>
+        <location filename="../../src/formeditor.ui" line="203"/>
         <source>Page
 break</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="218"/>
+        <location filename="../../src/formeditor.ui" line="225"/>
         <source>Song Part</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="221"/>
+        <location filename="../../src/formeditor.ui" line="228"/>
         <source>Song part information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="227"/>
+        <location filename="../../src/formeditor.ui" line="234"/>
         <source>Insert start of solo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="230"/>
+        <location filename="../../src/formeditor.ui" line="237"/>
         <source>Start of
 solo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="238"/>
+        <location filename="../../src/formeditor.ui" line="245"/>
         <source>Insert end of solo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="241"/>
+        <location filename="../../src/formeditor.ui" line="248"/>
         <source>End of
 solo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="256"/>
+        <location filename="../../src/formeditor.ui" line="263"/>
         <source>Insert start of chorus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="259"/>
+        <location filename="../../src/formeditor.ui" line="266"/>
         <source>Start of 
 chorus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="267"/>
+        <location filename="../../src/formeditor.ui" line="274"/>
         <source>Insert end of chorus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="270"/>
+        <location filename="../../src/formeditor.ui" line="277"/>
         <source>End of 
 chorus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="285"/>
+        <location filename="../../src/formeditor.ui" line="292"/>
         <source>Insert start of verse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="288"/>
+        <location filename="../../src/formeditor.ui" line="295"/>
         <source>Start of 
 verse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="296"/>
+        <location filename="../../src/formeditor.ui" line="303"/>
         <source>Insert end of verse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="299"/>
+        <location filename="../../src/formeditor.ui" line="306"/>
         <source>End of 
 verse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="314"/>
+        <location filename="../../src/formeditor.ui" line="321"/>
         <source>Insert start of grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="317"/>
+        <location filename="../../src/formeditor.ui" line="324"/>
         <source>Start of 
 grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="325"/>
+        <location filename="../../src/formeditor.ui" line="332"/>
         <source>Insert end of grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="328"/>
+        <location filename="../../src/formeditor.ui" line="335"/>
         <source>End of 
 grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="350"/>
+        <location filename="../../src/formeditor.ui" line="357"/>
         <source>Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="353"/>
+        <location filename="../../src/formeditor.ui" line="360"/>
         <source>Song other information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="359"/>
+        <location filename="../../src/formeditor.ui" line="366"/>
         <source>Insert the song composer (Ctrl Maj C) </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="362"/>
+        <location filename="../../src/formeditor.ui" line="369"/>
         <source>Composer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="365"/>
+        <location filename="../../src/formeditor.ui" line="372"/>
         <source>Ctrl+Shift+C</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="372"/>
+        <location filename="../../src/formeditor.ui" line="379"/>
         <source>Insert the song lyricist (Ctrl Maj L)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="375"/>
+        <location filename="../../src/formeditor.ui" line="382"/>
         <source>Lyricist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="378"/>
+        <location filename="../../src/formeditor.ui" line="385"/>
         <source>Ctrl+Shift+L</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="385"/>
+        <location filename="../../src/formeditor.ui" line="392"/>
         <source>Insert the song arranger (Ctrl Maj A)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="388"/>
+        <location filename="../../src/formeditor.ui" line="395"/>
         <source>Arranger</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="391"/>
+        <location filename="../../src/formeditor.ui" line="398"/>
         <source>Ctrl+Shift+A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="398"/>
+        <location filename="../../src/formeditor.ui" line="405"/>
         <source>Insert the song artist (Ctrl Maj T)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="401"/>
+        <location filename="../../src/formeditor.ui" line="408"/>
         <source>Artist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="404"/>
+        <location filename="../../src/formeditor.ui" line="411"/>
         <source>Ctrl+Shift+T</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="411"/>
+        <location filename="../../src/formeditor.ui" line="418"/>
         <source>Insert the name of album (Ctrl Maj B)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="414"/>
+        <location filename="../../src/formeditor.ui" line="421"/>
         <source>Album</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="417"/>
+        <location filename="../../src/formeditor.ui" line="424"/>
         <source>Ctrl+Shift+B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="424"/>
+        <location filename="../../src/formeditor.ui" line="431"/>
         <source>Insert the copyright (Ctrl Maj P)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="427"/>
+        <location filename="../../src/formeditor.ui" line="434"/>
         <source>Copyright</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="430"/>
+        <location filename="../../src/formeditor.ui" line="437"/>
         <source>Ctrl+Shift+P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="437"/>
+        <location filename="../../src/formeditor.ui" line="444"/>
         <source>Insert the year (Ctrl Maj Y)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="440"/>
+        <location filename="../../src/formeditor.ui" line="447"/>
         <source>Year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="443"/>
+        <location filename="../../src/formeditor.ui" line="450"/>
         <source>Ctrl+Shift+Y</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="450"/>
+        <location filename="../../src/formeditor.ui" line="457"/>
         <source>Insert the duration (Ctrl Maj D)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="453"/>
+        <location filename="../../src/formeditor.ui" line="460"/>
         <source>Duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="456"/>
+        <location filename="../../src/formeditor.ui" line="463"/>
         <source>Ctrl+Shift+D</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="463"/>
+        <location filename="../../src/formeditor.ui" line="470"/>
         <source>Insert the armature (Ctrl Maj K)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="466"/>
+        <location filename="../../src/formeditor.ui" line="473"/>
         <source>Key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="469"/>
+        <location filename="../../src/formeditor.ui" line="476"/>
         <source>Ctrl+Shift+K</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="476"/>
-        <source>Insert a Style  Tango, Swing... (Ctrl Maj S)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/formeditor.ui" line="479"/>
+        <location filename="../../src/formeditor.ui" line="168"/>
         <source>Style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="482"/>
-        <source>Ctrl+Shift+S</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/formeditor.ui" line="503"/>
+        <location filename="../../src/formeditor.ui" line="497"/>
         <source>Miscellaneous</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="506"/>
+        <location filename="../../src/formeditor.ui" line="500"/>
         <source>Other information in comment style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="512"/>
+        <location filename="../../src/formeditor.ui" line="506"/>
         <source>Insert a regular comment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="515"/>
+        <location filename="../../src/formeditor.ui" line="509"/>
         <source>Comment
 Regular</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="523"/>
+        <location filename="../../src/formeditor.ui" line="517"/>
         <source>Insert a comment in italic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="526"/>
+        <location filename="../../src/formeditor.ui" line="520"/>
         <source>Comment
 Italic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="534"/>
+        <location filename="../../src/formeditor.ui" line="528"/>
         <source>Insert a comment in a box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.ui" line="537"/>
+        <location filename="../../src/formeditor.ui" line="531"/>
         <source>Comment
 Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="82"/>
+        <location filename="../../src/formeditor.cpp" line="90"/>
         <source>Songs list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="355"/>
+        <location filename="../../src/formeditor.cpp" line="378"/>
         <source>Enter columns number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="355"/>
+        <location filename="../../src/formeditor.cpp" line="378"/>
         <source>Column number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="444"/>
+        <location filename="../../src/formeditor.cpp" line="467"/>
         <source>Enter tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="444"/>
+        <location filename="../../src/formeditor.cpp" line="467"/>
         <source>Beats per minute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/formeditor.cpp" line="806"/>
+        <source>MMA build this song</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/formeditor.cpp" line="807"/>
+        <source>MMA Make copy of this song</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/formeditor.cpp" line="808"/>
+        <source>Edit the MMA file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/formeditor.cpp" line="809"/>
+        <source>Play/Stop the song</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2657,7 +2775,7 @@ Box</source>
     </message>
     <message>
         <location filename="../../src/mainwindow.ui" line="353"/>
-        <location filename="../../src/mainwindow.cpp" line="977"/>
+        <location filename="../../src/mainwindow.cpp" line="979"/>
         <source>&lt; ESCAPE &gt;  to abort monitoring window
 &lt; PAUSE&gt; to pause unpause</source>
         <translation type="unfinished"></translation>
@@ -3163,112 +3281,112 @@ Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="168"/>
+        <location filename="../../src/mainwindow.cpp" line="170"/>
         <source>Songs list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="176"/>
+        <location filename="../../src/mainwindow.cpp" line="178"/>
         <source>%1 does&apos;nt exit. Bye !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="208"/>
+        <location filename="../../src/mainwindow.cpp" line="210"/>
         <source>Buffer as changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="208"/>
+        <location filename="../../src/mainwindow.cpp" line="210"/>
         <source>Do you want to save ? </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="273"/>
+        <location filename="../../src/mainwindow.cpp" line="275"/>
         <source>Open text file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="273"/>
+        <location filename="../../src/mainwindow.cpp" line="275"/>
         <source>cho3 file(*.cho3)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="329"/>
+        <location filename="../../src/mainwindow.cpp" line="331"/>
         <source>La la song</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="361"/>
+        <location filename="../../src/mainwindow.cpp" line="363"/>
         <source>Cannot open file : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="421"/>
+        <location filename="../../src/mainwindow.cpp" line="423"/>
         <source>Open conf file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="486"/>
+        <location filename="../../src/mainwindow.cpp" line="488"/>
         <source>Save project as</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="486"/>
+        <location filename="../../src/mainwindow.cpp" line="488"/>
         <source>(*.chop)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="489"/>
+        <location filename="../../src/mainwindow.cpp" line="491"/>
         <source>File is not saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="489"/>
+        <location filename="../../src/mainwindow.cpp" line="491"/>
         <source>You have set an empty file name, the file is not saved !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="656"/>
+        <location filename="../../src/mainwindow.cpp" line="658"/>
         <source>Conversion done for : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="662"/>
+        <location filename="../../src/mainwindow.cpp" line="664"/>
         <source>Problem !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="718"/>
+        <location filename="../../src/mainwindow.cpp" line="720"/>
         <source>Cannot write file : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="724"/>
+        <location filename="../../src/mainwindow.cpp" line="726"/>
         <source>%1 file exported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="938"/>
+        <location filename="../../src/mainwindow.cpp" line="940"/>
         <source>No title selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="938"/>
+        <location filename="../../src/mainwindow.cpp" line="940"/>
         <source>You must select a title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="975"/>
+        <location filename="../../src/mainwindow.cpp" line="977"/>
         <source>&lt; ESCAPE &gt;  to abort monitoring window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1065"/>
+        <location filename="../../src/mainwindow.cpp" line="1067"/>
         <source>Selected song formated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1073"/>
+        <location filename="../../src/mainwindow.cpp" line="1075"/>
         <source>Whole song formated</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3283,63 +3401,52 @@ Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="666"/>
+        <location filename="../../src/MMAConvertion.cpp" line="906"/>
         <source>// Generated by ChordV
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="667"/>
+        <location filename="../../src/MMAConvertion.cpp" line="907"/>
         <source>// SongName </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="668"/>
+        <location filename="../../src/MMAConvertion.cpp" line="908"/>
         <source>// Title </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="669"/>
+        <location filename="../../src/MMAConvertion.cpp" line="909"/>
         <source>// *** IMPORTANT **** </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="670"/>
+        <location filename="../../src/MMAConvertion.cpp" line="910"/>
         <source>// This file is generated automatically)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="671"/>
+        <location filename="../../src/MMAConvertion.cpp" line="911"/>
         <source>// If you want to modify this file rename it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="672"/>
+        <location filename="../../src/MMAConvertion.cpp" line="912"/>
         <source>// On the next generation all your modifications will be lost !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="711"/>
-        <source>// if you change this groove the following lines will be recalculated
-</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/MMAConvertion.cpp" line="712"/>
-        <source>// feel free to change the name of instruments here whithout change </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/MMAConvertion.cpp" line="737"/>
-        <location filename="../../src/MMAConvertion.cpp" line="749"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1148"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1160"/>
         <source>Your MMA import files are located in %1 directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../src/MarkDownConvertion.cpp" line="129"/>
         <location filename="../../src/JazzLabConvertion.cpp" line="214"/>
-        <location filename="../../src/MMAConvertion.cpp" line="740"/>
-        <location filename="../../src/MMAConvertion.cpp" line="752"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1151"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1163"/>
         <source>Don&apos;t ask</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3451,7 +3558,7 @@ Box</source>
 <context>
     <name>ProcessorChord</name>
     <message>
-        <location filename="../../src/processorchord.cpp" line="101"/>
+        <location filename="../../src/processorchord.cpp" line="97"/>
         <source>End of solo</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3467,7 +3574,7 @@ Box</source>
     </message>
     <message>
         <location filename="../../src/processorchord.cpp" line="77"/>
-        <location filename="../../src/processorchord.cpp" line="191"/>
+        <location filename="../../src/processorchord.cpp" line="187"/>
         <source>Solo:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3477,32 +3584,22 @@ Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/processorchord.cpp" line="85"/>
-        <source>Style:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/processorchord.cpp" line="90"/>
-        <source>STYLE</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/processorchord.cpp" line="101"/>
+        <location filename="../../src/processorchord.cpp" line="97"/>
         <source>End of chorus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/processorchord.cpp" line="186"/>
+        <location filename="../../src/processorchord.cpp" line="182"/>
         <source>Chorus:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/processorchord.cpp" line="212"/>
+        <location filename="../../src/processorchord.cpp" line="208"/>
         <source>  Time : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/processorchord.cpp" line="215"/>
+        <location filename="../../src/processorchord.cpp" line="211"/>
         <source>Tempo : %1  </source>
         <translation type="unfinished"></translation>
     </message>
@@ -3525,179 +3622,169 @@ Box</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../../src/formeditor.cpp" line="270"/>
+        <location filename="../../src/formeditor.cpp" line="279"/>
         <source>Enter version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="270"/>
+        <location filename="../../src/formeditor.cpp" line="279"/>
         <source>Version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="277"/>
+        <location filename="../../src/formeditor.cpp" line="286"/>
         <source>Enter title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="277"/>
+        <location filename="../../src/formeditor.cpp" line="286"/>
         <source>Title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="282"/>
+        <location filename="../../src/formeditor.cpp" line="291"/>
         <source>Enter sub title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="282"/>
+        <location filename="../../src/formeditor.cpp" line="291"/>
         <source>Sub Title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="287"/>
+        <location filename="../../src/formeditor.cpp" line="296"/>
         <source>Enter album</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="287"/>
+        <location filename="../../src/formeditor.cpp" line="296"/>
         <source>Album</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="292"/>
+        <location filename="../../src/formeditor.cpp" line="301"/>
         <source>Enter artist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="292"/>
+        <location filename="../../src/formeditor.cpp" line="301"/>
         <source>Artist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="297"/>
+        <location filename="../../src/formeditor.cpp" line="306"/>
         <source>Enter composer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="297"/>
+        <location filename="../../src/formeditor.cpp" line="306"/>
         <source>Composer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="302"/>
+        <location filename="../../src/formeditor.cpp" line="311"/>
         <source>Enter lyricist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="302"/>
+        <location filename="../../src/formeditor.cpp" line="311"/>
         <source>Lyricist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="306"/>
+        <location filename="../../src/formeditor.cpp" line="315"/>
         <source>Enter arranger</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="306"/>
+        <location filename="../../src/formeditor.cpp" line="315"/>
         <source>Arranger</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="313"/>
+        <location filename="../../src/formeditor.cpp" line="322"/>
         <source>Enter copyright</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="313"/>
+        <location filename="../../src/formeditor.cpp" line="322"/>
         <source>Copyright</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="318"/>
+        <location filename="../../src/formeditor.cpp" line="327"/>
         <source>Enter year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="318"/>
+        <location filename="../../src/formeditor.cpp" line="327"/>
         <source>Year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="323"/>
+        <location filename="../../src/formeditor.cpp" line="332"/>
         <source>Enter key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="323"/>
+        <location filename="../../src/formeditor.cpp" line="332"/>
         <source>Key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="328"/>
+        <location filename="../../src/formeditor.cpp" line="337"/>
         <source>Enter duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="328"/>
+        <location filename="../../src/formeditor.cpp" line="337"/>
         <source>Duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="333"/>
-        <location filename="../../src/formeditor.cpp" line="343"/>
-        <location filename="../../src/formeditor.cpp" line="348"/>
+        <location filename="../../src/formeditor.cpp" line="342"/>
+        <location filename="../../src/formeditor.cpp" line="366"/>
+        <location filename="../../src/formeditor.cpp" line="371"/>
         <source>Enter comment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="333"/>
+        <location filename="../../src/formeditor.cpp" line="342"/>
         <source>Comment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="338"/>
-        <source>Enter Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/formeditor.cpp" line="338"/>
-        <source>Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../src/formeditor.cpp" line="343"/>
+        <location filename="../../src/formeditor.cpp" line="366"/>
         <source>Comment italic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="348"/>
+        <location filename="../../src/formeditor.cpp" line="371"/>
         <source>Comment box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="385"/>
+        <location filename="../../src/formeditor.cpp" line="408"/>
         <source>Enter cover title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="385"/>
+        <location filename="../../src/formeditor.cpp" line="408"/>
         <source>Cover title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="461"/>
+        <location filename="../../src/formeditor.cpp" line="484"/>
         <source>Enter  cover subtitle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="461"/>
+        <location filename="../../src/formeditor.cpp" line="484"/>
         <source>Cover Subtitle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/main.cpp" line="78"/>
+        <location filename="../../src/main.cpp" line="80"/>
         <source>Database %1 not found. You will not be able to design chords !</source>
         <translation type="unfinished"></translation>
     </message>

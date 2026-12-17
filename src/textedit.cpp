@@ -21,7 +21,7 @@ TextEdit::TextEdit(QWidget *parent ): QTextEdit(parent)
 void TextEdit::insertPlainText(const QString &text, bool carriagereturn)
 {
     textCursor().insertText(text);
-    if (  carriagereturn )    textCursor().insertBlock();
+    //if (  carriagereturn )    textCursor().insertBlock();
 }
 
 void TextEdit::setChordLanguage(QString language, QString minor)
@@ -175,7 +175,53 @@ QString TextEdit::ChordUnderTheCursor()
 }
 void TextEdit::mouseDoubleClickEvent(QMouseEvent *)
 {
-  ShowChordInclusionDial(ChordUnderTheCursor());
+  QString line = textCursor().block().text().trimmed();
+
+    QRegularExpression rx("^\\{([^:]+):([^}]*)\\}$");
+    QRegularExpressionMatch match = rx.match(line);
+    if ( line.startsWith('{'))
+    {
+        if (match.hasMatch())
+         {
+             QString mot = match.captured(1).trimmed();
+             QString valeur = match.captured(2).trimmed();
+             if (mot=="title" || mot =="t" ) emit modify("title") ;
+             else if (mot=="cover_title" ||mot =="ct") ;
+             else if (mot=="cover_subtitle" || mot == "v") ;
+             else if (mot=="subtitle" || mot == "st") ;
+             else if (mot=="time") ;
+             else if (mot=="tempo") ;
+             else if (mot=="style" || mot =="s" ) ;
+             else if (mot=="column"|| mot =="c" ) ;  
+             else if (mot=="newpage"|| mot =="np" ) ;
+             else if (mot=="column_break"|| mot =="cb" ) ;
+             else if (mot=="start_of_solo"|| mot =="sos" ) ;
+             else if (mot=="end_of_solo"|| mot =="eos" ) ;
+             else if (mot=="start_of_chorus"|| mot =="soc" ) ;
+             else if (mot=="end_of_chorus"|| mot =="eoc" ) ;
+             else if (mot=="start_of_verse"|| mot =="sov" ) ;
+             else if (mot=="end_of_verse"|| mot =="eov" ) ;
+             else if (mot=="start_of_grid"|| mot =="sog" ) ;
+             else if (mot=="end_of_grid"|| mot =="eog" ) ;
+             else if (mot=="column_break"|| mot =="cb" ) ;
+             else if (mot=="composer") ;
+             else if (mot=="lyricist") ;
+             else if (mot=="arranger") ;
+             else if (mot=="artist") ;
+             else if (mot=="album") ;
+             else if (mot=="copywright" ) ;
+             else if (mot=="year" ) ;
+             else if (mot=="duration" ) ;
+             else if (mot=="key"|| mot =="" ) ;
+             else if (mot=="comment_italic"|| mot =="ci" ) ;
+             else if (mot=="comment"|| mot =="c" ) ;
+             else if (mot=="version"|| mot =="v" ) ;
+        return;
+         }
+    }
+    else ShowChordInclusionDial(ChordUnderTheCursor());
+
+   
 }
 
 void TextEdit::insertFromMimeData(const QMimeData *source) {

@@ -16,7 +16,7 @@
     DEFINES+=OSNAME=0
     }
     SOURCES += src/main.cpp\
-    grooveratingdelegate.cpp \
+    src/grooveratingdelegate.cpp \
     src/dialoggrooveselection.cpp \
     src/mmahighlighter.cpp \
     src/JazzLabConvertion.cpp \
@@ -83,7 +83,7 @@
     src/dialogcorrection.cpp
 
     HEADERS  += src/mainwindow.h \
-    grooveratingdelegate.h \
+    src/grooveratingdelegate.h \
     src/dialoggrooveselection.h \
     src/mmahighlighter.h \
     src/dialogeditmma.h \

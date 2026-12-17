@@ -32,7 +32,11 @@
 #include <QSettings>
 #include <QDir>
 #include <QFileDialog>
+#include <QMenu>
 #include <QMessageBox>
+#include <QWidgetAction>
+#include <QComboBox>
+
 #include "mmahighlighter.h"
 
 DialogEditMMA::DialogEditMMA(QWidget *parent)
@@ -40,6 +44,7 @@ DialogEditMMA::DialogEditMMA(QWidget *parent)
     , ui(new Ui::DialogEditMMA)
 {
     ui->setupUi(this);
+    ui->plainTextEdit->viewport()->installEventFilter(this);
     new MMAHighlighter(ui->plainTextEdit->document());
     connect (ui->pushButtonSave,SIGNAL(clicked(bool)),this,SLOT(Save(bool)));
     connect (ui->pushButtonClose,SIGNAL(clicked(bool)),this,SLOT(Close(bool)));
@@ -170,4 +175,109 @@ void DialogEditMMA::SearchBack(bool)
                                      tr("Texte introuvable."));
     }
 }
+QStringList DialogEditMMA::GetMmaInstruments()
+{
+    return {
+        "Piano1", "Piano2", "Piano3", "Honky-TonkPiano",
+        "RhodesPiano", "EPiano", "HarpsiChord", "Clavinet",
+        "Celesta", "Glockenspiel", "MusicBox", "Vibraphone",
+        "Marimba", "Xylophone", "TubularBells", "Santur",
+        "Organ1", "Organ2", "Organ3", "ChurchOrgan",
+        "ReedOrgan", "Accordion", "Harmonica", "Bandoneon",
+        "NylonGuitar", "SteelGuitar", "JazzGuitar", "CleanGuitar",
+        "MutedGuitar", "OverDriveGuitar", "DistortionGuitar",
+        "GuitarHarmonics", "AcousticBass", "FingeredBass",
+        "PickedBass", "FretlessBass", "SlapBass1", "SlapBass2",
+        "SynthBass1", "SynthBass2", "Violin", "Viola",
+        "ContraBass", "TremoloStrings", "PizzicatoStrings",
+        "OrchestralHarp", "Timpani", "Strings", "SlowStrings",
+        "SynthStrings1", "SynthStrings2", "ChoirAahs", "VoiceOohs",
+        "SynthVox", "OrchestraHit", "Trumpet", "Trombone", "Tuba",
+        "MutedTrumpet", "FrenchHorn", "BrassSection", "SynthBrass1",
+        "SynthBrass2", "SopranoSax", "AltoSax", "TenorSax",
+        "BaritoneSax", "Oboe", "EnglishHorn", "Bassoon", "Clarinet",
+        "Piccolo", "Flute", "Recorder", "PanFlute", "BottleBlow",
+        "Shakuhachi", "Whistle", "Ocarina", "SquareWave", "SawWave",
+        "SynCalliope", "ChifferLead", "Charang", "SoloVoice",
+        "5thSawWave", "Bass&Lead", "Fantasia", "WwarmPad",
+        "PolySynth", "SpaceVoice", "BowedGlass", "MetalPad",
+        "HaloPad", "SweepPad", "IceRain", "SoundTrack", "Crystal",
+        "Atmosphere", "Brightness", "Goblins", "EchoDrops",
+        "StarTheme", "Sitar", "Banjo", "Shamisen", "Koto", "Kalimba",
+        "BagPipe", "Fiddle", "Shanai", "TinkleBell", "AgogoBells",
+        "SteelDrums", "WoodBlock", "TaikoDrum", "MelodicTom1",
+        "SynthDrum", "ReverseCymbal", "GuitarFretNoise",
+        "BreathNoise", "SeaShore", "BirdTweet", "TelephoneRing",
+        "HelicopterBlade", "AApplause/Noise", "GunShot"
+    };
+}
 
+void DialogEditMMA::ShowContextMenu(const QPoint &pos)
+{
+    QTextCursor cursor = ui->plainTextEdit->cursorForPosition(pos);
+    QString line = cursor.block().text();
+
+    QRegularExpression re(R"(\bVoice\s+(\S+))");
+    QRegularExpressionMatch match = re.match(line);
+
+    int offset = cursor.position() - cursor.block().position();
+
+    if (match.hasMatch()) {
+        int start = match.capturedStart(1);
+        int end = match.capturedEnd(1);
+
+        if (offset >= start && offset <= end) {
+            cursor.setPosition(cursor.block().position() + start);
+            cursor.setPosition(cursor.block().position() + end,
+                               QTextCursor::KeepAnchor);
+
+            QMenu menu(this);
+
+            QWidgetAction *widgetAction = new QWidgetAction(&menu);
+            QComboBox *combo = new QComboBox(&menu);
+
+            combo->addItems(GetMmaInstruments());
+            combo->setMaxVisibleItems(12);
+            combo->setFixedWidth(220);
+            combo->setEditable(true);
+            combo->lineEdit()->setReadOnly(true);
+            combo->setCurrentIndex(-1);
+            combo->setPlaceholderText("Choisir un instrument...");
+
+            widgetAction->setDefaultWidget(combo);
+            menu.addAction(widgetAction);
+
+            connect(combo, &QComboBox::activated,
+                    &menu, &QMenu::close);
+
+            menu.exec(ui->plainTextEdit->viewport()->mapToGlobal(pos));
+
+            if (combo->currentIndex() >= 0) {
+                cursor.insertText(combo->currentText());
+                ui->plainTextEdit->setTextCursor(cursor);
+            }
+
+            return;
+        }
+    }
+
+    QMenu *menu = ui->plainTextEdit->createStandardContextMenu();
+    menu->exec(ui->plainTextEdit->viewport()->mapToGlobal(pos));
+    delete menu;
+}
+
+
+bool DialogEditMMA::eventFilter(QObject *obj, QEvent *event)
+{
+    if (obj == ui->plainTextEdit->viewport() &&
+        event->type() == QEvent::ContextMenu) {
+
+        QContextMenuEvent *contextEvent =
+            static_cast<QContextMenuEvent *>(event);
+
+        ShowContextMenu(contextEvent->pos());
+        return true;
+    }
+
+    return QDialog::eventFilter(obj, event);
+}

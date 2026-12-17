@@ -44,7 +44,8 @@ public:
     explicit DialogGrooveSelection(QWidget *parent = nullptr);
     ~DialogGrooveSelection();
     QString getGrooveName();
-    
+
+    void SetGroove(const QString &groove, const QString &grooveType);
 private slots:
     void DisplayGrooves(QModelIndex index);
     void SavePreferedType();

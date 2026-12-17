@@ -3,6 +3,8 @@
 
 #include <QDialog>
 #include <QCompleter>
+#include <QToolButton>
+#include "textedit.h"
 
 namespace Ui {
 class DialogInputDialog;
@@ -17,6 +19,7 @@ public:
     QString value() ;
     void setValue(QString label1, QString label2, QString Name);
     ~DialogInputDialog();
+    static void GenericInsert(TextEdit *textedit,QToolButton*w,QString token,QString label1, QString label2 , QString table=QString());
 private:
     Ui::DialogInputDialog *ui;
     QCompleter *mCompleter;
