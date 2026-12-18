@@ -432,6 +432,12 @@ void FormEditor::InsertCompress()
         DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonCT,ui->checkBoxLongShort->isChecked()?QString("{cover_title:%1}"):QString("{ct:%1}"),QObject::tr("Enter cover title"),QObject::tr("Cover title"));
     }
 
+
+    void FormEditor::InsertCS()
+    {
+         DialogInputDialog::GenericInsert(ui->textEdit ,ui->toolButtonCS,ui->checkBoxLongShort->isChecked()?QString("{cover_subtitle:%1}"):QString("{cs:%1}"),QObject::tr("Enter  cover subtitle"),QObject::tr("Cover Subtitle"));
+    }
+
     void FormEditor::InsertEOS()
     {
         ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{end_of_solo}"):QString("{eos}"));
@@ -503,10 +509,6 @@ void FormEditor::InsertCompress()
         }
     }
 
-    void FormEditor::InsertCS()
-    {
-        //GenericInsert(ui->textEdit ,ui->toolButtonCS,ui->checkBoxLongShort->isChecked()?QString("{cover_subtitle:%1}"):QString("{cs:%1}"),QObject::tr("Enter  cover subtitle"),QObject::tr("Cover Subtitle"));
-    }
 
 
 
@@ -694,9 +696,9 @@ void FormEditor::InsertCompress()
         {
 
             if ( ui->checkBoxLongShort->isChecked() )
-                t=QString("{subtitle:%1}").arg(subtitle);
+                t=QString("{subtitle:%1}\n").arg(subtitle);
             else
-                t=QString("{st:%2}").arg(subtitle);
+                t=QString("{st:%2}\n").arg(subtitle);
             ui->textEdit->insertPlainText(t);
         }
         if ( compressed)
@@ -709,7 +711,7 @@ void FormEditor::InsertCompress()
             t=QString("{columns:%1}\n").arg(column);
             ui->textEdit->insertPlainText(t);
         }
-        t =QString("{time:%1/%2}").arg(time1).arg(time2);
+        t =QString("{time:%1/%2}\n").arg(time1).arg(time2);
         ui->textEdit->insertPlainText(t);
         t =QString("{tempo:%1}\n").arg(tempo);
         ui->textEdit->insertPlainText(t);
