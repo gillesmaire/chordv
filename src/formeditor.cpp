@@ -63,8 +63,8 @@ FormEditor::FormEditor(QWidget *parent) :
     connect(ui->checkBoxLongShort,SIGNAL(clicked(bool)),this,SLOT(ToogleLongShort()));
     connect(ui->textEdit,SIGNAL(textChanged()),this,SLOT(TocUpdate()));
     connect(ui->tableWidgetToc,SIGNAL(clicked(QModelIndex)),this,SLOT(TocToText(QModelIndex)));
-    connect (m_dialognewsong,SIGNAL(InsertSong(QString,QString,bool,int,double,int,int, DialogNewSong::Insertion)),
-             this,SLOT(InsertSong(QString,QString,bool,int,double,int,int,DialogNewSong::Insertion)));
+    connect (m_dialognewsong,SIGNAL(InsertSong(QString,QString,bool,int,double,int,int,QString, DialogNewSong::Insertion)),
+             this,SLOT(InsertSong(QString,QString,bool,int,double,int,int,QString,DialogNewSong::Insertion)));
     connect (this,SIGNAL(Copy()),ui->textEdit,SLOT(copy()));
     connect (this,SIGNAL(Cut()),ui->textEdit,SLOT(cut()));
     connect (this,SIGNAL(Paste()),ui->textEdit,SLOT(paste()));
@@ -631,7 +631,7 @@ void FormEditor::InsertCompress()
 
 
     void FormEditor::InsertSong(QString title,QString subtitle,bool compressed,int column, double tempo,
-                                int time1, int time2, DialogNewSong::Insertion insertmode)
+                                int time1, int time2, QString style,DialogNewSong::Insertion insertmode)
     {
         QRegularExpression text;
         QRegularExpressionMatch textmatch;
@@ -715,8 +715,8 @@ void FormEditor::InsertCompress()
         ui->textEdit->insertPlainText(t);
         t =QString("{tempo:%1}\n").arg(tempo);
         ui->textEdit->insertPlainText(t);
-        ui->textEdit->insertPlainText("\n\n");
-
+        ui->textEdit->insertPlainText(style);
+        ui->textEdit->insertPlainText("\n");
     }
 
 

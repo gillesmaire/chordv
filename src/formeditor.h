@@ -172,7 +172,7 @@ private slots:
     /// \param tempp : beat per minute
     ///
     void InsertSong(QString title, QString subtitle, bool compressed, int column,
-                    double tempo, int time1, int time2, DialogNewSong::Insertion i);
+                    double tempo, int time1, int time2, QString style, DialogNewSong::Insertion i);
     void TransposeChord(int numberofchroma,  int range);
     void InsertVersion();
     void ActionOnSong(QPoint );

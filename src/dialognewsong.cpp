@@ -42,7 +42,7 @@ void DialogNewSong::ActiveInsertButton()
 void DialogNewSong::Insert()
 {
     emit InsertSong(ui->lineEditTitle->text(),ui->lineEditSubtitle->text(),ui->checkBoxCompress->isChecked(),ui->spinBoxColumn->value(),
-            ui->spinBoxTime1->value(),ui->spinBoxTime2->value(),ui->spinBoxTempo->value(), static_cast<Insertion>(ui->comboBoxIncludeOrder->currentIndex()));
+            ui->spinBoxTime1->value(),ui->spinBoxTime2->value(),ui->spinBoxTempo->value(),QString("{style:%1}").arg(ui->Style->text()), static_cast<Insertion>(ui->comboBoxIncludeOrder->currentIndex()));
     close();
 }
 void DialogNewSong::ChooseGroove()
