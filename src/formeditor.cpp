@@ -190,7 +190,7 @@ void FormEditor::SortSongByName()
        ui->textEdit->append(key);
        ui->textEdit->append(doc[key].join("\n"));
    }
-   if ( ui->textEdit->document()->toPlainText().split("\n").last()== "{new_song}" )
+   if ( ui->textEdit->document()->toPlainText().split("\n").last()== "{new_song}\n" )
    {
                QTextCursor cursor = ui->textEdit->textCursor();
                cursor.movePosition(QTextCursor::End);
@@ -271,69 +271,69 @@ void FormEditor::GenericInsertToDelete(QToolButton*w,QString token,QString label
 
 void FormEditor::InsertVersion()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonT,ui->checkBoxLongShort->isChecked()?QString("{version:%1}"):QString("{v:%1}"),QObject::tr("Enter version"),QObject::tr("Version"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonT,ui->checkBoxLongShort->isChecked()?QString("{version:%1}\n"):QString("{v:%1}\n"),QObject::tr("Enter version"),QObject::tr("Version"));
 }
 
 
 void FormEditor::InsertT()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonT,ui->checkBoxLongShort->isChecked()?QString("{title:%1}"):QString("{t:%1}"),QObject::tr("Enter title"),QObject::tr("Title"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonT,ui->checkBoxLongShort->isChecked()?QString("{title:%1}\n"):QString("{t:%1}\n"),QObject::tr("Enter title"),QObject::tr("Title"));
 }
 
 void FormEditor::InsertST()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonST,ui->checkBoxLongShort->isChecked()?QString("{subtitle:%1}"):QString("{st:%1}"),QObject::tr("Enter sub title"),QObject::tr("Sub Title"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonST,ui->checkBoxLongShort->isChecked()?QString("{subtitle:%1}\n"):QString("{st:%1}\n"),QObject::tr("Enter sub title"),QObject::tr("Sub Title"));
 }
 
 void FormEditor::InsertAlbum()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonAlbum,QString("{album:%1}"),QObject::tr("Enter album"),QObject::tr("Album"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonAlbum,QString("{album:%1}\n"),QObject::tr("Enter album"),QObject::tr("Album"));
 }
 
 void FormEditor::InsertArtist()
 {
-   DialogInputDialog:: GenericInsert(ui->textEdit,ui->toolButtonArtist,QString("{artist:%1}"),QObject::tr("Enter artist"),QObject::tr("Artist"),QString("Artist"));
+   DialogInputDialog:: GenericInsert(ui->textEdit,ui->toolButtonArtist,QString("{artist:%1}\n"),QObject::tr("Enter artist"),QObject::tr("Artist"),QString("Artist"));
 }
 
 void FormEditor::InsertComposer()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonComposer,QString("{composer:%1}"),QObject::tr("Enter composer"),QObject::tr("Composer"),QString("Composer"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonComposer,QString("{composer:%1}\n"),QObject::tr("Enter composer"),QObject::tr("Composer"),QString("Composer"));
 }
 
 void FormEditor::InsertLyricist()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonLyricist,QString("{lyricist:%1}"),QObject::tr("Enter lyricist"),QObject::tr("Lyricist"),QString("Lyricist"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonLyricist,QString("{lyricist:%1}\n"),QObject::tr("Enter lyricist"),QObject::tr("Lyricist"),QString("Lyricist"));
 }
 void FormEditor::InsertArranger()
 {
-   DialogInputDialog:: GenericInsert(ui->textEdit,ui->toolButtonArranger,QString("{arranger:%1}"),QObject::tr("Enter arranger"),QObject::tr("Arranger"),QString("Arranger"));
+   DialogInputDialog:: GenericInsert(ui->textEdit,ui->toolButtonArranger,QString("{arranger:%1}\n"),QObject::tr("Enter arranger"),QObject::tr("Arranger"),QString("Arranger"));
 }
 
 
 
 void FormEditor::InsertCopyright()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonCopyright,QString("{copyright:%1}"),QObject::tr("Enter copyright"),QObject::tr("Copyright"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonCopyright,QString("{copyright:%1}\n"),QObject::tr("Enter copyright"),QObject::tr("Copyright"));
 }
 
 void FormEditor::InsertYear()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonYear,QString("{year:%1}"),QObject::tr("Enter year"),QObject::tr("Year"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonYear,QString("{year:%1}\n"),QObject::tr("Enter year"),QObject::tr("Year"));
 }
 
 void FormEditor::InsertKey()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonKey,QString("{key:%1}"),QObject::tr("Enter key"),QObject::tr("Key"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonKey,QString("{key:%1}\n"),QObject::tr("Enter key"),QObject::tr("Key"));
 }
 
 void FormEditor::InsertDuration()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonDuration,QString("{duration:%1}"),QObject::tr("Enter duration"),QObject::tr("Duration"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonDuration,QString("{duration:%1}\n"),QObject::tr("Enter duration"),QObject::tr("Duration"));
 }
 
 void FormEditor::InsertComment()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonComment,ui->checkBoxLongShort->isChecked()?QString("{comment:%1}"):QString("{c:%1}"),QObject::tr("Enter comment"),QObject::tr("Comment"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonComment,ui->checkBoxLongShort->isChecked()?QString("{comment:%1}\n"):QString("{c:%1}"),QObject::tr("Enter comment"),QObject::tr("Comment"));
 }
 
 QString FormEditor::FindGrooveCategory(const QString &groove)
@@ -382,23 +382,23 @@ void FormEditor::setGroove(QString value)
     if (! value.isEmpty())
     {
         ui->textEdit->textCursor().removeSelectedText();
-        ui->textEdit->insertPlainText("{style:"+value+"}");
+        ui->textEdit->insertPlainText("{style:"+value+"}\n");
     }}
 
 void FormEditor::InsertCommentItalic()
 {
-   DialogInputDialog:: GenericInsert(ui->textEdit,ui->toolButtonCommentItalic,ui->checkBoxLongShort->isChecked()?QString("{comment_Italic:%1}"):QString("{ci:%1}"),QObject::tr("Enter comment"),QObject::tr("Comment italic"));
+   DialogInputDialog:: GenericInsert(ui->textEdit,ui->toolButtonCommentItalic,ui->checkBoxLongShort->isChecked()?QString("{comment_Italic:%1}\n"):QString("{ci:%1}\n"),QObject::tr("Enter comment"),QObject::tr("Comment italic"));
 }
 
 void FormEditor::InsertCommentBox()
 {
-    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonCommentBox,ui->checkBoxLongShort->isChecked()?QString("{comment_box:%1}"):QString("{ci:%1}"),QObject::tr("Enter comment"),QObject::tr("Comment box"));
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonCommentBox,ui->checkBoxLongShort->isChecked()?QString("{comment_box:%1}\n"):QString("{ci:%1}\n"),QObject::tr("Enter comment"),QObject::tr("Comment box"));
 }
 
 
 void FormEditor::InsertCol()
 {
-    QString token=ui->checkBoxLongShort->isChecked()?QString("{columns:%1}"):QString("{col:%1}");
+    QString token=ui->checkBoxLongShort->isChecked()?QString("{columns:%1}\n"):QString("{col:%1}\n");
     int i=QInputDialog::getInt(ui->toolButtonTempo,tr("Enter columns number"),tr("Column number"),1,1,3);
     ui->textEdit->insertPlainText(QString(token).arg(QString("%1").arg(i)));
 }
@@ -429,73 +429,73 @@ void FormEditor::InsertCompress()
 
     void FormEditor::InsertCT()
     {
-        DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonCT,ui->checkBoxLongShort->isChecked()?QString("{cover_title:%1}"):QString("{ct:%1}"),QObject::tr("Enter cover title"),QObject::tr("Cover title"));
+        DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonCT,ui->checkBoxLongShort->isChecked()?QString("{cover_title:%1}\n"):QString("{ct:%1}\n"),QObject::tr("Enter cover title"),QObject::tr("Cover title"));
     }
 
 
     void FormEditor::InsertCS()
     {
-         DialogInputDialog::GenericInsert(ui->textEdit ,ui->toolButtonCS,ui->checkBoxLongShort->isChecked()?QString("{cover_subtitle:%1}"):QString("{cs:%1}"),QObject::tr("Enter  cover subtitle"),QObject::tr("Cover Subtitle"));
+         DialogInputDialog::GenericInsert(ui->textEdit ,ui->toolButtonCS,ui->checkBoxLongShort->isChecked()?QString("{cover_subtitle:%1}\n"):QString("{cs:%1\n}"),QObject::tr("Enter  cover subtitle"),QObject::tr("Cover Subtitle"));
     }
 
     void FormEditor::InsertEOS()
     {
-        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{end_of_solo}"):QString("{eos}"));
+        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{end_of_solo}\n"):QString("{eos}\n"));
     }
 
 
     void FormEditor::InsertSOS()
     {
-        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{start_of_solo}"):QString("{sos}"));
+        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{start_of_solo}\n"):QString("{sos}\n"));
     }
 
     void FormEditor::InsertPageBreak()
     {
-        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{new_page}"):QString("{np}"));
+        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{new_page}\n"):QString("{np}\n"));
     }
 
 
     void FormEditor::InsertSOC()
     {
-        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{start_of_chorus}"):QString("{sor}"));
+        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{start_of_chorus}\n"):QString("{sor}\n"));
     }
 
     void FormEditor::InsertEOC()
     {
-        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{end_of_chorus}"):QString("{eor}"));
+        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{end_of_chorus}\n"):QString("{eor}\n"));
     }
 
     void FormEditor::InsertSOV()
     {
-        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{start_of_verse}"):QString("{sov}"));
+        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{start_of_verse}\n"):QString("{sov}\n"));
     }
 
 
     void FormEditor::InsertEOV()
     {
-        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{end_of_verse}"):QString("{eov}"));
+        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{end_of_verse}\n"):QString("{eov}\n"));
     }
 
     void FormEditor::InsertSOG()
     {
-        ui->textEdit->insertPlainText(QString("{start_of_grid}"));
+        ui->textEdit->insertPlainText(QString("{start_of_grid}\n"));
     }
 
 
     void FormEditor::InsertEOG()
     {
-        ui->textEdit->insertPlainText(QString("{end_of_grid}"));
+        ui->textEdit->insertPlainText(QString("{end_of_grid}\n"));
     }
 
     void FormEditor::InsertCB()
     {
-       ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{column_break}"):QString("{colb}"));
+       ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{column_break}\n"):QString("{colb}\n"));
     }
 
     void FormEditor::InsertTempo()
     {
         double i=QInputDialog::getDouble(ui->toolButtonTempo,tr("Enter tempo"),tr("Beats per minute"),120,20,250);
-        ui->textEdit->insertPlainText(QString("{tempo:%1}").arg(QString("%1").arg(i)));
+        ui->textEdit->insertPlainText(QString("{tempo:%1}\n").arg(QString("%1").arg(i)));
     }
 
     void FormEditor::InsertTime()
@@ -503,10 +503,7 @@ void FormEditor::InsertCompress()
         DialogBar time(ui->toolButtonTime);
         time.exec();
         if ( !time.canceled())
-        {
-            ui->textEdit->insertPlainText(QString("{time:%1}").arg(time.value()));
-            ui->textEdit->insertPlainText(QString(QChar(0x2028)));
-        }
+            ui->textEdit->insertPlainText(QString("{time:%1}\n").arg(time.value()));
     }
 
 
