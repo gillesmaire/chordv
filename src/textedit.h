@@ -36,9 +36,9 @@ private:
    void DeleteOldChordInsertNew(QString newchord);
    EditorHighlighter *m_editorhightlighter;
    QString m_chordlang;
-   QString m_chordminor;   
-signals:
-   void modify(QString value);
+   QString m_chordminor;
+   signals:
+     void modify(QString value1, QString value2);
   
 };
 

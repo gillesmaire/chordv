@@ -10,7 +10,7 @@
 #include <QKeySequence>
 #include <QClipboard>
 #include <QMimeData>
-
+#include <QRegularExpression>
 
 TextEdit::TextEdit(QWidget *parent ): QTextEdit(parent)
 {
@@ -20,7 +20,10 @@ TextEdit::TextEdit(QWidget *parent ): QTextEdit(parent)
 
 void TextEdit::insertPlainText(const QString &text, bool carriagereturn)
 {
-    textCursor().insertText(text);
+    QString t=text;
+    t.remove(QRegularExpression("\\n$"));
+    textCursor().insertText(t);
+    
     //if (  carriagereturn )    textCursor().insertBlock();
 }
 
@@ -173,6 +176,9 @@ QString TextEdit::ChordUnderTheCursor()
     chord.replace(QRegularExpression("[x:][0-9]+"),"");
     return chord;
 }
+
+
+
 void TextEdit::mouseDoubleClickEvent(QMouseEvent *)
 {
   QString line = textCursor().block().text().trimmed();
@@ -184,38 +190,40 @@ void TextEdit::mouseDoubleClickEvent(QMouseEvent *)
         if (match.hasMatch())
          {
              QString mot = match.captured(1).trimmed();
-             QString valeur = match.captured(2).trimmed();
-             if (mot=="title" || mot =="t" ) emit modify("title") ;
-             else if (mot=="cover_title" ||mot =="ct") emit modify("cover_title");
-             else if (mot=="cover_subtitle" || mot == "v") emit modify("cover_subtitle");
-             else if (mot=="subtitle" || mot == "st") emit modify("subtitle");
-             else if (mot=="time") emit modify("time");
-             else if (mot=="tempo") emit modify("tempo") ;
-             else if (mot=="style" || mot =="s" )  emit modify ("style");
-             else if (mot=="column"|| mot =="c" ) emit modify ("column");  
-             else if (mot=="newpage"|| mot =="np" ) emit modify ("newpage");
-             else if (mot=="column_break"|| mot =="cb" ) emit modify ("column_break");
-             else if (mot=="start_of_solo"|| mot =="sos" ) emit modify ("start_of_solo");
-             else if (mot=="end_of_solo"|| mot =="eos" ) emit modify ("end_of_solo");
-             else if (mot=="start_of_chorus"|| mot =="soc" ) emit modify ("start_of_solo");
-             else if (mot=="end_of_chorus"|| mot =="eoc" ) emit modify ("end_of_solo");
-             else if (mot=="start_of_verse"|| mot =="sov" ) emit modify ("start_of_verse");
-             else if (mot=="end_of_verse"|| mot =="eov" ) emit modify ("end_of_verse");
-             else if (mot=="start_of_grid"|| mot =="sog" ) emit modify ("start_of_grid");
-             else if (mot=="end_of_grid"|| mot =="eog" ) emit modify ("end_of_grid");
-             else if (mot=="column_break"|| mot =="cb" ) emit modify ("column_break");
-             else if (mot=="composer")emit modify ("composer") ;
-             else if (mot=="lyricist") emit modify ("lyricist");
-             else if (mot=="arranger") emit modify ("arranger");
-             else if (mot=="artist") emit modify ("artist");
-             else if (mot=="album") emit modify ("album");
-             else if (mot=="copywright" ) emit modify ("copywright");
-             else if (mot=="year" ) emit modify ("year");
-             else if (mot=="duration" ) emit modify ("duration");
-             else if (mot=="key"|| mot =="" ) emit modify ("key");
-             else if (mot=="comment_italic"|| mot =="ci" ) emit modify ("comment_italic");
-             else if (mot=="comment"|| mot =="c" ) emit modify ("comment");
-             else if (mot=="version"|| mot =="v" ) emit modify ("version");
+             QString value = match.captured(2).trimmed();
+             if (mot=="title" || mot =="t" ) emit modify("title",value) ;
+             else if (mot=="cover_title" ||mot =="ct") emit modify("cover_title",value);
+             else if (mot=="cover_subtitle" || mot == "v") emit modify("cover_subtitle",value);
+             else if (mot=="subtitle" || mot == "st") emit modify("subtitle",value);
+             else if (mot=="time") emit modify("time",value);
+             else if (mot=="tempo") emit modify("tempo",value) ;
+             else if (mot=="style" || mot =="s" )  emit modify ("style",value);
+             else if (mot=="column"|| mot =="c" ) emit modify ("column",value);  
+             else if (mot=="newpage"|| mot =="np" ) emit modify ("newpage",value);
+             else if (mot=="column_break"|| mot =="cb" ) emit modify ("column_break",value);
+             else if (mot=="start_of_solo"|| mot =="sos" ) emit modify ("start_of_solo",value);
+             else if (mot=="end_of_solo"|| mot =="eos" ) emit modify ("end_of_solo",value);
+             else if (mot=="start_of_chorus"|| mot =="soc" ) emit modify ("start_of_solo",value);
+             else if (mot=="end_of_chorus"|| mot =="eoc" ) emit modify ("end_of_solo",value);
+             else if (mot=="start_of_verse"|| mot =="sov" ) emit modify ("start_of_verse",value);
+             else if (mot=="end_of_verse"|| mot =="eov" ) emit modify ("end_of_verse",value);
+             else if (mot=="start_of_grid"|| mot =="sog" ) emit modify ("start_of_grid",value);
+             else if (mot=="end_of_grid"|| mot =="eog" ) emit modify ("end_of_grid",value);
+             else if (mot=="column_break"|| mot =="cb" ) emit modify ("column_break",value);
+             else if (mot=="composer")emit modify ("composer",value) ;
+             else if (mot=="lyricist") emit modify ("lyricist",value);
+             else if (mot=="arranger") emit modify ("arranger",value);
+             else if (mot=="artist") emit modify ("artist",value);
+             else if (mot=="album") emit modify ("album",value);
+             else if (mot=="copywright" ) emit modify ("copywright",value);
+             else if (mot=="year" ) emit modify ("year",value);
+             else if (mot=="duration" ) emit modify ("duration",value);
+             else if (mot=="key"|| mot =="" ) emit modify ("key",value);
+             else if (mot=="comment_italic"|| mot =="ci" ) emit modify ("comment_italic",value);
+             else if (mot=="comment"|| mot =="c" ) emit modify ("comment",value);
+             else if (mot=="version"|| mot =="v" ) emit modify ("version",value);
+             else if (mot=="copyright" ) emit modify ("copyright",value);
+             else if (mot=="duration" ) emit modify ("duration",value);
         return;
          }
     }

@@ -17,9 +17,9 @@ class DialogInputDialog : public QDialog
 public:
     explicit DialogInputDialog(QWidget *parent = nullptr);
     QString value() ;
-    void setValue(QString label1, QString label2, QString Name);
+    void setValue(QString label1, QString label2, QString Name, QString defaultvalue=QString());
     ~DialogInputDialog();
-    static void GenericInsert(TextEdit *textedit,QToolButton*w,QString token,QString label1, QString label2 , QString table=QString());
+    static void GenericInsert(TextEdit *textedit,QToolButton*w,QString token,QString label1, QString label2 ,QString defaultvalue, QString table);
 private:
     Ui::DialogInputDialog *ui;
     QCompleter *mCompleter;

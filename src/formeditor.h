@@ -122,16 +122,40 @@ private:
     void EditSong(int row);
     bool IsMMAFileNewer(const QString &mmaFile, const QString &midFile);
     void BlankLine();
+    void InsertAlbum(QString album);
+    void InsertArranger(QString value);
+    void InsertArtist(QString value);
+    void InsertComposer(QString value);
+    void InsertCopyright(QString value);
+    void InsertCS(QString value);
+    void InsertCT(QString value);
+    void InsertDuration(QString value);
+    void InsertKey(QString val);
+    void InsertLyricist(QString value);
+    void InsertST(QString value);
+    void InsertStyle(QString value);
+    void InsertT(QString value);
+    void InsertTempo(QString value);
+    void InsertTime(QString value);
+    void InsertYear(QString value);
+    void InsertCol(QString value);
 private slots:
+    void InsertAlbum();
+    void InsertArranger();
+    void InsertArtist();
     void InsertTempo();
     void InsertTime();
-    void InsertT();
     void ToogleLongShort();
     void InsertST();
     void InsertCol();
+    void InsertComposer();
     void InsertCompress();
+    void InsertCopyright();
     void InsertCS();
     void InsertCT();
+    void InsertDuration();
+    void InsertKey();
+    void InsertLyricist();
     void InsertEOS();
     void InsertSOS();
     void InsertSOC();
@@ -140,22 +164,17 @@ private slots:
     void GenericInsertToDelete(QToolButton *w, QString token, QString label1, QString label2, QString Table=QString());
     void InsertPageBreak();
     void InsertSOV();
-    void InsertEOV();
-    void InsertAlbum();
-    void InsertComposer();
-    void InsertArtist();
-    void InsertCopyright();
+    void InsertT();
     void InsertYear();
-    void InsertKey();
-    void InsertDuration();
-    void InsertLyricist();
-    void InsertArranger();
+    void InsertEOV();
+
     void InsertCommentItalic();
     void InsertComment();
     void InsertStyle();
     void InsertSOG();
     void InsertEOG();
     void InsertCommentBox();
+    void InsertVersion(QString value);
     void TocUpdate();
     void TocToText(QModelIndex);
     void InsertNewSong();
@@ -174,10 +193,10 @@ private slots:
     void InsertSong(QString title, QString subtitle, bool compressed, int column,
                     double tempo, int time1, int time2, QString style, DialogNewSong::Insertion i);
     void TransposeChord(int numberofchroma,  int range);
-    void InsertVersion();
+ 
     void ActionOnSong(QPoint );
     void PlayStopSong(int row);
-    void Modify(QString);
+    void Modify(QString value1 ,QString value2);
 signals:
     void Toc(QStringList);
     void SongSelected(QString);
