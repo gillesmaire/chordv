@@ -31,6 +31,7 @@ public:
     /// \return the QString value returned
     ///
     QString value();
+    void setValue(double val){QString bar={ }; }
 private slots:
     void Save();
 private:

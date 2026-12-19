@@ -367,6 +367,8 @@ void FormEditor::InsertYear(QString value)
 {
     DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonYear,QString("{year:%1}\n"),QObject::tr("Enter year"),QObject::tr("Year"),value,"");
 }
+
+void FormEditor::InsertCol(QString value) {}
 void FormEditor::InsertKey()
 {
     DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonKey,QString("{key:%1}\n"),QObject::tr("Enter key"),QObject::tr("Key"),"","");
@@ -453,15 +455,7 @@ void FormEditor::InsertCommentBox()
 }
 
 
-
 void FormEditor::InsertCol()
-{
-    QString token=ui->checkBoxLongShort->isChecked()?QString("{columns:%1}\n"):QString("{col:%1}\n");
-    int i=QInputDialog::getInt(ui->toolButtonTempo,tr("Enter columns number"),tr("Column number"),1,1,3);
-    ui->textEdit->insertPlainText(QString(token).arg(QString("%1").arg(i)));
-}
-
-void FormEditor::InsertCol(QString col)
 {
     QString token=ui->checkBoxLongShort->isChecked()?QString("{columns:%1}\n"):QString("{col:%1}\n");
     int i=QInputDialog::getInt(ui->toolButtonTempo,tr("Enter columns number"),tr("Column number"),1,1,3);

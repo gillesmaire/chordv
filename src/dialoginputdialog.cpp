@@ -24,7 +24,6 @@ void DialogInputDialog::setValue(QString label1, QString label2, QString value, 
     QSettings s;
     ui->lineEdit->setText(s.value(QString("%1Name").arg(Name)).toString());
     ui->lineEdit->setText(value);
-    qDebug()<<"ICI"<<value;
  }
 
 DialogInputDialog::~DialogInputDialog()
