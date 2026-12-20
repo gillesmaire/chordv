@@ -386,6 +386,54 @@ void FormEditor::InsertDuration(QString val)
     DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonDuration,QString("{duration:%1}\n"),QObject::tr("Enter duration"),QObject::tr("Duration"),val,"");
 }
 
+
+
+void FormEditor::InsertTime()
+{
+     DialogBar t(this);
+     t.setValue("4/4");
+     if (t.exec() == QDialog::Accepted)
+      {
+        QTextCursor cursor = ui->textEdit->textCursor();
+        cursor.select(QTextCursor::LineUnderCursor);
+        cursor.removeSelectedText();
+        ui->textEdit->insertPlainText(QString("{time:%1/%2}\n").arg(t.getNumerator()).arg(t.getDenominator()));
+      }
+}
+
+void FormEditor::InsertTime(QString time)
+{
+     DialogBar t(this);
+     t.setValue(time);
+     if (t.exec() == QDialog::Accepted)
+      {
+        QTextCursor cursor = ui->textEdit->textCursor();
+        cursor.select(QTextCursor::LineUnderCursor);
+        cursor.removeSelectedText();
+        ui->textEdit->insertPlainText(QString("{time:%1/%2}\n").arg(t.getNumerator()).arg(t.getDenominator()));
+      }
+}
+    
+
+void FormEditor::InsertTempo()
+    {
+      double i=QInputDialog::getDouble(ui->toolButtonTempo,tr("Enter tempo"),tr("Beats per minute"),120,20,250);
+      QTextCursor cursor = ui->textEdit->textCursor();
+      cursor.select(QTextCursor::LineUnderCursor);
+      cursor.removeSelectedText();
+      ui->textEdit->insertPlainText(QString("{tempo:%1}\n").arg(i));
+       
+    }
+
+void FormEditor::InsertTempo(QString tempo)
+    {
+      double i=QInputDialog::getDouble(ui->toolButtonTempo,tr("Enter tempo"),tr("Beats per minute"),tempo.toInt(),20,250);
+      QTextCursor cursor = ui->textEdit->textCursor();
+      cursor.select(QTextCursor::LineUnderCursor);
+      cursor.removeSelectedText();
+      ui->textEdit->insertPlainText(QString("{tempo:%1}\n").arg(i));
+      
+    }
 void FormEditor::InsertComment()
 {
     DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonComment,ui->checkBoxLongShort->isChecked()?QString("{comment:%1}\n"):QString("{c:%1}"),QObject::tr("Enter comment"),QObject::tr("Comment"),"","");
@@ -563,33 +611,7 @@ void FormEditor::InsertCompress()
        ui->textEdit->insertPlainText(ui->checkBoxLongShort->isChecked()?QString("{column_break}\n"):QString("{colb}\n"));
     }
 
-    void FormEditor::InsertTime()
-    {
-        DialogBar time(ui->toolButtonTime);
-        time.exec();
-       
-    }
-
-    void FormEditor::InsertTime(QString )
-    {
-        DialogBar time(ui->toolButtonTime);
-        time.exec();
-        if ( !time.canceled())
-            ui->textEdit->insertPlainText(QString("{time:%1}\n").arg(time.value()));
-    }
-    
-
-    void FormEditor::InsertTempo()
-    {
-        double i=QInputDialog::getDouble(ui->toolButtonTempo,tr("Enter tempo"),tr("Beats per minute"),120,20,250);
-        ui->textEdit->insertPlainText(QString("{tempo:%1}\n").arg(QString("%1").arg(i)));
-    }
-
-void FormEditor::InsertTempo(QString tempo)
-    {
-        double i=QInputDialog::getDouble(ui->toolButtonTempo,tr("Enter tempo"),tr("Beats per minute"),120,20,250);
-        ui->textEdit->insertPlainText(QString("{tempo:%1}\n").arg(QString("%1").arg(i)));
-    }
+ 
 
     void FormEditor::ToogleLongShort()
     {

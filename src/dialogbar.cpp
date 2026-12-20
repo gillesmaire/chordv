@@ -19,9 +19,10 @@ DialogBar::~DialogBar()
 
 void DialogBar::Save()
 {
+    mNumerator = ui->spinBox1->value();
+    mDenominator = ui->spinBox2->value();
     m_cancel=false;
-    m_bar=QString("%1/%2").arg(ui->spinBox1->value()).arg(ui->spinBox2->value());
-    close();
+    accept();
 }
 
 bool DialogBar::canceled()
@@ -29,7 +30,17 @@ bool DialogBar::canceled()
     return m_cancel;
 }
 
-QString DialogBar::value()
+void DialogBar::setValue(QString value)
 {
-    return m_bar;
+    mNumerator = value.split("/").value(0).toInt();
+    mDenominator = value.split("/").value(1).toInt();
+    ui->spinBox1->setValue(mNumerator);
+    ui->spinBox2->setValue(mDenominator);
+}
+
+void DialogBar::setValue(int val1, int val2) {
+    mNumerator=val1;
+    mDenominator=val2;
+    ui->spinBox1->setValue(val1);
+    ui->spinBox2->setValue(val2);
 }
