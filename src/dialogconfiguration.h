@@ -69,6 +69,8 @@ signals:
     void LanguageChanged(QString lang);
     void PdfReaderChanged();
 
+protected slots:
+    void PersonnalGrooveLoad();
 };
 
 #endif // DIALOGCONFIGURATION_H

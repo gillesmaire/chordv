@@ -14,6 +14,8 @@
 #include <qregularexpression.h>
 #include <QDirIterator>
 #include <QMessageBox>
+#include <QFile>
+#include <QStandardPaths>
 
 DialogConfiguration::DialogConfiguration(QWidget *parent) :
     QDialog(parent),
@@ -45,6 +47,7 @@ DialogConfiguration::DialogConfiguration(QWidget *parent) :
     connect (ui->checkBoxMMAExportShowDir,SIGNAL(clicked(bool)),this,SLOT(setMMAShowDir()));
     connect (ui->pushButtonGenerateEndOfGroove,SIGNAL(clicked(bool)),this,SLOT(GenerateEndOfGroove()));
     connect (ui->checkBoxMarkDownExportShowDir,SIGNAL(clicked(bool)),this,SLOT(setDirectoryMarkDown()));
+    connect (ui->pushButtonInstallNewGroove,SIGNAL(clicked(bool)),this,SLOT(PersonnalGrooveLoad()));
     ui->checkBoxInternalPDFReader->setDisabled(true);
     
     Connect();
@@ -531,3 +534,66 @@ void DialogConfiguration::GenerateEndOfGroove()
 }
 
 
+void DialogConfiguration::PersonnalGrooveLoad()
+{
+    QSettings settings;
+    QString lastDirectory = settings.value(
+    "General/LastGrooveDirectory", QDir::homePath()).toString();
+    QString fileName = QFileDialog::getOpenFileName(
+        this,
+        tr("Select a groove"),
+        lastDirectory,
+        tr("MMA grooves (*.mma)")
+    );
+
+    if (fileName.isEmpty())
+        return;
+
+    QFileInfo fileInfo(fileName);
+    QString grooveName = fileInfo.completeBaseName();
+
+    QString destinationDir =
+        QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation)
+        + "/MMA";
+
+    if (!QDir().mkpath(destinationDir))
+    {
+        QMessageBox::critical(this, tr("Groove"),
+                              tr("Unable to create the destination directory."));
+        return;
+    }
+
+    QString destinationFile =
+        destinationDir + "/" + fileInfo.fileName();
+
+    if (QFile::exists(destinationFile))
+    {
+        QMessageBox::warning(this, tr("Groove"),
+                             tr("This groove is already installed."));
+        return;
+    }
+
+    if (!QFile::copy(fileName, destinationFile))
+    {
+        QMessageBox::critical(this, tr("Groove"),
+                              tr("Unable to copy the groove."));
+        return;
+    }
+
+    settings.beginGroup("GrooveCategories");
+
+    QStringList grooves = settings.value("perso").toStringList();
+
+    QString grooveId = "personal/" + grooveName;
+
+    if (!grooves.contains(grooveId))
+    {
+        grooves.append(grooveId);
+        settings.setValue("perso", grooves);
+    }
+
+    settings.endGroup();
+
+    QMessageBox::information(this, tr("Groove"),
+                             tr("Groove successfully installed."));
+}

@@ -177,6 +177,24 @@
 <img src="images/EcranEdition.png" alt="Éditer les chansons" />
 <figcaption aria-hidden="true">Éditer les chansons</figcaption>
 </figure>
+<ol type="1">
+<li>Le menu édition permet d’accéder aux fonctions rechercher remplacer
+et de zoomer la police de caractères. En regard les items du menu vous
+disposez de raccourcis clavier.</li>
+<li>Les icones permettent d’insérer les Titres de couverture, les
+mesures et toutes les informations qui sont surlignées en violet sur la
+figure.</li>
+<li>La zone de texte vous permet d’éditer texte et accords les chansons
+au format chord pro</li>
+<li>La partie log affiche des messages d’erreur étiquetés en rouge et
+des messages de succès étiquetés en vert.</li>
+<li>Quand vous sélectionner un accord, en actionnant la molette de la
+souris vers le haut ou le bas vous montez ou descendez la durée d’un
+accord. Ainsi on passe du [Do#x2] au [Do#] puis au [Do:2] en tournant la
+molette vers soi.</li>
+<li>Un navigateur table des matières permet de se rendre directement à
+la chanson désirée</li>
+</ol>
 <h2 id="menu-fichier">Menu Fichier</h2>
 <p>Le menu Fichier permet de créer un nouvelle collection de chansons
 via le menu <strong>Fichier/Ouvrir un projet</strong>.</p>
@@ -219,19 +237,23 @@ l’éditeur sans avoir à se rappeler de leur syntaxe.</p>
 laquelle vous pouvez entrer l’information demandée et un clic OK insèra
 cette information dans votre document :</p>
 <figure>
-<img src="images/ExempleInformation.png" alt="Information" />
-<figcaption aria-hidden="true">Information</figcaption>
+<img src="images/TitreCouverture.png" alt="Titre de couverture" />
+<figcaption aria-hidden="true">Titre de couverture</figcaption>
 </figure>
 <p>Le bouton Ok provoquera dans votre document la ligne suivante :</p>
 <pre><code>{cover_title:Les jetés de l&#39;Encre}</code></pre>
 <h3 id="entête-de-chansons">Entête de chansons</h3>
-<p>Les entêtes de chansons comprennent des champs élémentaires basés sur
-le même principe que le précédent, on trouve dans cette catégorie :</p>
+<h4 id="entêtes-élémentaires">Entêtes élémentaires</h4>
+<p>Les entêtes de chansons comprennent des champs parfois élémentaires
+parfois plus globaux basés sur le même principe que le précédent, on
+trouve dans cette catégorie :</p>
 <ul>
-<li><strong>Titre</strong> chanson</li>
-<li><strong>Sous-titre</strong> chanson</li>
-<li><strong>Temps</strong> par défaut 4/5</li>
-<li><strong>Tempo</strong> par défaut 120</li>
+<li><strong>Titre</strong> : qui est le titre de la chanson</li>
+<li><strong>Sous-titre :</strong> qui est un sous titre de chanson</li>
+<li><strong>Temps :</strong> par défaut 4/4 qui permet d’entrer la
+mesure</li>
+<li><strong>Tempo :</strong> par défaut 120 qui permet d’entrer le tempo
+du morceau</li>
 </ul>
 <p>Ainsi que les champs :</p>
 <ul>
@@ -251,8 +273,9 @@ triviale :</p>
 <li>Insérer une nouvelle chanson</li>
 </ul>
 <h4 id="sélection-style">Sélection style</h4>
-<p>En cliquant sur la sélection style on obtient la fenêtre suivante
-:</p>
+<p>En cliquant sur la sélection style on obtient la fenêtre suivante qui
+permet d’indiquer le style musical de la chanson. Ces styles ne sont pas
+des champs libres et correspondent chacun à un modèle de groove MMA.</p>
 <figure>
 <img src="images/SelectionGroove.png" alt="Information" />
 <figcaption aria-hidden="true">Information</figcaption>
@@ -280,9 +303,61 @@ dans ce même répertoire.</p>
 <p>Plutôt que de remplir chaque champ individuellement, on peut passer
 par le bouton <strong>Insérer une nouvelle chanson</strong></p>
 <p>Cela provequera l’apparition d’une seule fenêtre regroupant les
-précédentes fenêtre précédemment éoquées :</p>
+principaux hamps précédemment évoquées :</p>
+<figure>
+<img src="images/InsérerUneChanson.png"
+alt="Insérer une chansons en un seul bloc" />
+<figcaption aria-hidden="true">Insérer une chansons en un seul
+bloc</figcaption>
+</figure>
 <h3 id="corps-de-la-chanson">Corps de la chanson</h3>
+<p>Dnaas le corps de la chansons :</p>
+<ul>
+<li>Le bouton <strong>Début de solo</strong> affiche {start_of_solo} ou
+{sol} en notation abrégée</li>
+<li>Le bouton <strong>Fin de solo</strong> affiche {end_of_solo} ou
+{eol} en notation abrégée</li>
+<li>Le bouton <strong>Début de chorus</strong> affiche {start_of_chorus}
+ou {soc} en notation abrégée</li>
+<li>Le bouton <strong>Fin de chorus</strong> affiche {end_of_chorus} ou
+{eoc} en notation abrégée</li>
+<li>Le bouton <strong>Début de couplet</strong> affiche {start_of_verse}
+ou {sov} en notation abrégée</li>
+<li>Le bouton <strong>Fin de couplet</strong> affiche {end_of_verse} ou
+{eov} en notation abrégée</li>
+<li>Le bouton <strong>Début de grille</strong> affiche {end_of_grid} ou
+{eog} en notation abrégée</li>
+<li>Le bouton <strong>Fin de grille</strong> affiche {end_of_grid} ou
+{eog} en notation abrégée</li>
+</ul>
 <h3 id="informations">Informations</h3>
+<ul>
+<li>Le bouton <strong>Compositeur</strong> permet d’ajouter une balise
+indiquant le nom du compositeur sous la forme {composer:Nom du
+compositeur}</li>
+<li>Le bouton <strong>Parolier</strong> permet d’ajouter une balise
+indiquant le nom du parolier sous la forme {Lyricist:Nom du
+parolier}</li>
+<li>Le bouton <strong>Arrangeur</strong> permet d’ajouter une balise
+indiquant le nom de l’arrangeur sous la forme {arranger:Nom de
+l’arrangeur}</li>
+<li>Le bouton <strong>Artiste</strong> permet d’ajouter une balise
+indiquant le nom du compositeur sous la forme {composer:Nom de
+l’artiste}</li>
+<li>Le bouton <strong>Album</strong> permet d’ajouter une balise
+indiquant le nom du compositeur sous la forme {album:Nom de
+l’album}</li>
+<li>Le bouton <strong>Droit d’auteur</strong> permet d’ajouter une
+balise indiquant la licence sous la forme {copyright:Nom de la
+licence}</li>
+<li>Le bouton <strong>Année</strong> permet d’ajouter une balise
+indiquant le nom de l’année de sortie sous la forme {year:Année de
+sortie}</li>
+<li>Le bouton <strong>Durée</strong> permet d’ajouter une balise
+indiquant la durée du morceau sous la forme {duration:durée}</li>
+<li>Le bouton <strong>Clé</strong> permet d’ajouter une balise indiquant
+l’armature du morceau sous la forme {key:armature}</li>
+</ul>
 <h3 id="divers">Divers</h3>
 <p>Pour créer une nouvelle chanson, le bouton insérer une nouvelle
 chanson vous présentera une fenêtre permettant de renseigner les

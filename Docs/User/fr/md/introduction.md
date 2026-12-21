@@ -68,6 +68,8 @@ She is  [Am] standing  [G] right in   [F]  front of me
 [C] Speaking words of  [G] wisdom, let it  [F | C/E] be.       [Dm7][C]
 ~~~~
 
+
+
 ## Conception du logiciel 
 
 

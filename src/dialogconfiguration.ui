@@ -826,6 +826,13 @@
                  </property>
                 </widget>
                </item>
+               <item>
+                <widget class="QPushButton" name="pushButtonInstallNewGroove">
+                 <property name="text">
+                  <string>Install new groove</string>
+                 </property>
+                </widget>
+               </item>
               </layout>
              </item>
              <item>

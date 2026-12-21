@@ -15,6 +15,7 @@ set (CHAPTERS
             ${MD_DIR}/introduction.md
             ${MD_DIR}/installation.md
             ${MD_DIR}/editionchanson.md
+            ${MD_DIR}/productionMMA.md
               )
 
 # =========================================================

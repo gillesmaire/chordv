@@ -2,6 +2,21 @@
 
 ![Éditer les chansons](images/EcranEdition.png )
 
+1. Le menu édition permet d'accéder aux fonctions rechercher remplacer
+et de zoomer la police de caractères. En regard les items du menu vous
+disposez de raccourcis clavier.
+2. Les icones permettent d'insérer les Titres de couverture, les mesures
+et toutes les informations qui sont surlignées en violet sur la figure.
+3. La zone de texte vous permet d'éditer texte et accords les chansons
+au format chord pro
+4. La partie log affiche des messages d'erreur étiquetés en rouge
+et des messages de succès étiquetés en vert.
+5. Quand vous sélectionner un accord, en actionnant la molette de la
+souris vers le haut ou le bas vous montez ou descendez la durée d'un
+accord. Ainsi on passe du [Do#x2] au [Do#] puis au [Do:2] en tournant
+la molette vers soi.
+6. Un navigateur table des matières permet de se rendre directement à
+la chanson désirée
 
 ## Menu Fichier 
 
@@ -46,8 +61,9 @@ L'entête de document comprend trois boutons :
 Chacun de ces boutons vous présente une boite de dialogue dans laquelle vous pouvez entrer
 l'information demandée et un clic OK insèra cette information dans votre document  : 
 
+![Titre de couverture](images/TitreCouverture.png )
 
-![Information](images/ExempleInformation.png )
+
 
 Le bouton Ok provoquera dans votre document la ligne suivante : 
 
@@ -57,12 +73,15 @@ Le bouton Ok provoquera dans votre document la ligne suivante :
 
 ### Entête de chansons
 
-Les entêtes de chansons comprennent des champs élémentaires basés sur le même principe que le précédent, on trouve dans cette catégorie : 
+#### Entêtes élémentaires
 
-- **Titre** chanson
-- **Sous-titre** chanson
-- **Temps** par défaut 4/5
-- **Tempo** par défaut 120
+Les entêtes de chansons comprennent des champs parfois élémentaires parfois plus globaux basés sur le même principe que le précédent, on trouve dans cette catégorie : 
+
+- **Titre** : qui est le titre de la chanson
+- **Sous-titre :** qui est un sous titre de chanson
+- **Temps :** par défaut 4/4 qui permet d'entrer la mesure
+- **Tempo :** par défaut 120 qui permet d'entrer le tempo du morceau
+
 
 Ainsi que les champs :
 
@@ -77,10 +96,12 @@ Deux champs sont un peu particuliers et proposent une interface moin triviale :
 
 #### Sélection style 
 
-
-En cliquant sur la sélection style on obtient la fenêtre suivante : 
+En cliquant sur la sélection style on obtient la fenêtre suivante qui permet d'indiquer le style musical de la chanson.
+Ces styles ne sont pas des champs libres et correspondent chacun à un modèle de groove MMA. 
 
 ![Information](images/SelectionGroove.png)
+
+
 
 Cette sélection est basée sur le modèle de Groove de MMA qui référence les grooves sous la forme
 famille/nom où famille peut être par exemple casio et le type est polka
@@ -105,25 +126,40 @@ Si vous ajouter vos groove par la suite il vous faudra les ajouter dans ce même
 
 Plutôt que de remplir chaque champ individuellement, on peut passer par le bouton **Insérer une nouvelle chanson**
 
-Cela provequera l'apparition d'une seule fenêtre regroupant les précédentes fenêtre précédemment éoquées :
+Cela provequera l'apparition d'une seule fenêtre regroupant les principaux hamps précédemment évoquées :
 
 
-
-
-
-
-
-
-
-
-
-
+![Insérer une chansons en un seul bloc](images/InsérerUneChanson.png)
 
 
 
 ### Corps de la chanson
 
+Dnaas le corps de la chansons :
+
+- Le bouton **Début de solo** affiche {start_of_solo} ou {sol} en notation abrégée
+- Le bouton **Fin de  solo** affiche {end_of_solo} ou {eol} en notation abrégée
+- Le bouton **Début de chorus** affiche {start_of_chorus} ou {soc} en notation abrégée
+- Le bouton **Fin de chorus** affiche {end_of_chorus} ou {eoc} en notation abrégée
+- Le bouton **Début de couplet** affiche {start_of_verse} ou {sov} en notation abrégée
+- Le bouton **Fin de couplet** affiche {end_of_verse} ou {eov} en notation abrégée
+- Le bouton **Début de grille** affiche {end_of_grid} ou {eog} en notation abrégée
+- Le bouton **Fin de grille** affiche {end_of_grid} ou {eog} en notation abrégée
+
+
+
 ### Informations
+
+- Le bouton **Compositeur** permet d'ajouter une balise indiquant le nom du compositeur sous la forme {composer:Nom du compositeur}
+- Le bouton **Parolier** permet d'ajouter une balise indiquant le nom du parolier sous la forme {Lyricist:Nom du parolier}
+- Le bouton **Arrangeur** permet d'ajouter une balise indiquant le nom de l'arrangeur sous la forme {arranger:Nom de l'arrangeur}
+- Le bouton **Artiste** permet d'ajouter une balise indiquant le nom du compositeur sous la forme {composer:Nom de l'artiste}
+- Le bouton **Album** permet d'ajouter une balise indiquant le nom du compositeur sous la forme {album:Nom de l'album}
+- Le bouton **Droit d'auteur** permet d'ajouter une balise indiquant la licence sous la forme {copyright:Nom de la licence}
+- Le bouton **Année** permet d'ajouter une balise indiquant le nom de l'année de sortie sous la forme {year:Année de sortie}
+- Le bouton **Durée** permet d'ajouter une balise indiquant la durée du morceau sous la forme {duration:durée}
+- Le bouton **Clé** permet d'ajouter une balise indiquant l'armature du morceau sous la forme {key:armature}
+
 
 ### Divers 
 
