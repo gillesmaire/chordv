@@ -1,0 +1,17 @@
+# Les différentes configuration
+
+## Présentation
+
+La configuration détermine les options des différents fichiers de sorties en plus de la configuration du logiciel.
+Comme certaines fenêtres comportent beaucoup d'options, ChordV utilise une vue par configuration afin d'offrir toute
+la place nécessaires aux configurations. Pour revenir dans l'éditeur il faudra cliquer sur la première vue appelée éditeur.
+
+Voici la totalité des options du menu Fenêtre :
+
+- Éditeur : permet de revenir au mode éditeur de chansons.
+- Définitions globales : permet de définir les options utiles pour l'ensemble du logiciel
+- Mode texte
+- Mode accord et texte
+- Mode accords
+- Mode aide mémoire
+
