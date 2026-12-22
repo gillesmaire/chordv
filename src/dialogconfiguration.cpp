@@ -582,14 +582,14 @@ void DialogConfiguration::PersonnalGrooveLoad()
 
     settings.beginGroup("GrooveCategories");
 
-    QStringList grooves = settings.value("perso").toStringList();
+    QStringList grooves = settings.value("custom-groove").toStringList();
 
     QString grooveId = "personal/" + grooveName;
 
     if (!grooves.contains(grooveId))
     {
         grooves.append(grooveId);
-        settings.setValue("perso", grooves);
+        settings.setValue(tr("Customs grooves"), grooves);
     }
 
     settings.endGroup();

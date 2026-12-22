@@ -178,27 +178,25 @@
 <figcaption aria-hidden="true">Éditer les chansons</figcaption>
 </figure>
 <ol type="1">
-<li>Le menu édition permet d’accéder aux fonctions rechercher remplacer
-et de zoomer la police de caractères. En regard les items du menu vous
-disposez de raccourcis clavier.</li>
+<li>Le menu édition permet d’accéder aux fonctions Fichier (ouvrir,
+fermer,…), à l’Édition (copier, coller,.. ), aux différentes fenêtres ou
+vues, aux Outils et à l’Aide.</li>
 <li>Les icones permettent d’insérer les Titres de couverture, les
-mesures et toutes les informations qui sont surlignées en violet sur la
+mesures et toutes les informations qui sont affichées sur la
 figure.</li>
 <li>La zone de texte vous permet d’éditer texte et accords les chansons
-au format chord pro</li>
-<li>La partie log affiche des messages d’erreur étiquetés en rouge et
-des messages de succès étiquetés en vert.</li>
-<li>Quand vous sélectionner un accord, en actionnant la molette de la
-souris vers le haut ou le bas vous montez ou descendez la durée d’un
-accord. Ainsi on passe du [Do#x2] au [Do#] puis au [Do:2] en tournant la
-molette vers soi.</li>
+au format chord pro.</li>
 <li>Un navigateur table des matières permet de se rendre directement à
 la chanson désirée</li>
+<li>La partie log affiche des messages d’erreur étiquetés en rouge. et
+des messages de succès étiquetés en vert.</li>
+<li>Diverses informations sont afficher sur la dernière ligne de
+l’application.</li>
 </ol>
 <h2 id="menu-fichier">Menu Fichier</h2>
 <p>Le menu Fichier permet de créer un nouvelle collection de chansons
 via le menu <strong>Fichier/Ouvrir un projet</strong>.</p>
-<p>On peut via se menu et par l’item <strong>Derniers projets</strong>
+<p>On peut via ce menu et par l’item <strong>Derniers projets</strong>
 retrouver les dernièrs recueils de chansons.</p>
 <p>Un recueil de chansons peut être sauvegardé par le menu
 <strong>Fichier/Sauvegarder</strong> ou <strong>Fichier/Sauvegarder
@@ -207,12 +205,14 @@ fichier.</p>
 <p>Il est possible d’exporter le document vers un gros fichier au format
 texte via l’item <strong>Exporter vers le format cho3</strong> le
 résultat sera un fichier à plat contenant ce que l’on voit à l’écran.
-Sinon le fichier au format chop est plus condensé. On peut importer un
-fichier cho3 via le menu <strong>Importer un fichier cho3</strong></p>
+Votre fichier de travail ne sera plus un fichier binaire mais un fichier
+au format chord pro. Le fichier au format chop est plus condensé et non
+lisible directement. On peut importer un fichier cho3 via le menu
+<strong>Importer un fichier cho3</strong></p>
 <p>On peut également exporter un chanson ou toutes les chansons dans le
 format chop mais lisible à l’écran.</p>
-<p>Le menu derniers projets permet d’ouvrir les derniers ensemble de
-chansons, traités.</p>
+<p>Le menu derniers projets permet d’ouvrir les derniers chansons
+traitées.</p>
 <p>Les autres items des menus Edition, Fenêtre, Outils est Aide sont
 présentés dans les différents chapitres de ce document.</p>
 <h2 id="les-boutons-de-sélection">Les boutons de sélection</h2>
@@ -226,6 +226,21 @@ l’éditeur sans avoir à se rappeler de leur syntaxe.</p>
 <li>Information</li>
 <li>Divers</li>
 </ul>
+<p>Si on connaît la syntaxe des balises on peut peut les entrer au
+clavier en tapant par exemple <code>{Title:Le temps des cerises}</code>.
+On peut aussi utiliser des boutons présents dans la ligne de
+sélection.</p>
+<p>La première rangée de boutons sert à afficher les boutons de la
+catégorie, boutons qui sont cliquables . Ainsi en cliquant sur l’onglet
+<code>Entête de chansons</code> on fait apparaître les boutons relatifs
+à l’entête de chanson. En cliquant sur le bouton dans la ligne suivante
+: - on insère une balse simplesi le bouton concernait une balise sans
+argument - on affiche une boite d’entrée plus ou moins sophistiquée
+demandant par exemple la valeur d’une balise.</p>
+<p>En double cliquant sur un mot clé comme {cover_title:Les Jetés De
+l’Encre}, on voit apparaître la boite de dialogues permettant de changer
+le titre.</p>
+<p>Nous allons passer en revue les différents types de boutons.</p>
 <h3 id="entête-du-document">Entête du document</h3>
 <p>L’entête de document comprend trois boutons :</p>
 <ul>
@@ -240,8 +255,24 @@ cette information dans votre document :</p>
 <img src="images/TitreCouverture.png" alt="Titre de couverture" />
 <figcaption aria-hidden="true">Titre de couverture</figcaption>
 </figure>
-<p>Le bouton Ok provoquera dans votre document la ligne suivante :</p>
-<pre><code>{cover_title:Les jetés de l&#39;Encre}</code></pre>
+<p>Le bouton Ok provoquera l’insertion de la ligne suivante dans la page
+de couverture de votre document :</p>
+<pre><code>{cover_title:Le titre de vos recueils}</code></pre>
+<p>Sous titre de couverture provoquera l’insertion de la ligne :</p>
+<pre><code>{cover_subtitle:Le sous-titre de vos recueils}</code></pre>
+<p>Quant à la version du document c’est un numéro de version qui s’il
+est activé viendra s’afficher de la page de couverture du document.</p>
+<p>Pour changer la couleur de fond de la page de couverture, afficher
+une éventuelle image et les polices vous devrez activer le menu
+fenêtre/Mode texte. Ces informations seront les mêmes pour les carnter
+de paroles, de paroles et musiqes et de musiques.</p>
+<p>Une page de couverture peut avoir un certain nombres de paramètres
+que nous détaillerons plus loin pour permettre un rendu de la forme
+suivante:</p>
+<figure>
+<img src="images/Couverture.png" alt="Exemple de couverture" />
+<figcaption aria-hidden="true">Exemple de couverture</figcaption>
+</figure>
 <h3 id="entête-de-chansons">Entête de chansons</h3>
 <h4 id="entêtes-élémentaires">Entêtes élémentaires</h4>
 <p>Les entêtes de chansons comprennent des champs parfois élémentaires
@@ -275,7 +306,9 @@ triviale :</p>
 <h4 id="sélection-style">Sélection style</h4>
 <p>En cliquant sur la sélection style on obtient la fenêtre suivante qui
 permet d’indiquer le style musical de la chanson. Ces styles ne sont pas
-des champs libres et correspondent chacun à un modèle de groove MMA.</p>
+des champs libres et correspondent chacun à un modèle de groove MMA,
+mais si on ne souhaite pas utiliser MMA on peut mettre les noms de style
+souhaités.</p>
 <figure>
 <img src="images/SelectionGroove.png" alt="Information" />
 <figcaption aria-hidden="true">Information</figcaption>
@@ -297,8 +330,9 @@ la ligne</p>
 <pre><code>{style:stlib/ballad}</code></pre>
 <p>La liste des grooves est analysée à partir des fichiers de groove qui
 sous Linux sous situés à l’emplacement /usr/share/mma/lib/</p>
-<p>Si vous ajouter vos groove par la suite il vous faudra les ajouter
-dans ce même répertoire.</p>
+<p>Nous verrons dans la partie Outils/Préférences comment on peut
+ajouter ses propres styles musicaux qui apparaitrons dans la rubrique
+<strong>Styles-Personnels</strong>.</p>
 <h4 id="insérer-une-nouvelle-chanson">Insérer une nouvelle chanson</h4>
 <p>Plutôt que de remplir chaque champ individuellement, on peut passer
 par le bouton <strong>Insérer une nouvelle chanson</strong></p>
@@ -311,7 +345,12 @@ alt="Insérer une chansons en un seul bloc" />
 bloc</figcaption>
 </figure>
 <h3 id="corps-de-la-chanson">Corps de la chanson</h3>
-<p>Dnaas le corps de la chansons :</p>
+<p>Le corps de la chansons comprend des solos, des refrains (chorus en
+anglais) et des couplets (verse en anglais)</p>
+<p>La balise verse est optionnelle, tout ce qui n’est pas entre balise
+est considéré comme un couplet, la ligne blanche servant de séparateur
+entre les couplets. On peut mettre plusieurs solos, sachant que les
+solos ne sont pas répétés entre chaque couplet. Les grilles A VOIR.</p>
 <ul>
 <li>Le bouton <strong>Début de solo</strong> affiche {start_of_solo} ou
 {sol} en notation abrégée</li>
@@ -359,17 +398,20 @@ indiquant la durée du morceau sous la forme {duration:durée}</li>
 l’armature du morceau sous la forme {key:armature}</li>
 </ul>
 <h3 id="divers">Divers</h3>
-<p>Pour créer une nouvelle chanson, le bouton insérer une nouvelle
-chanson vous présentera une fenêtre permettant de renseigner les
-informations autres que les accords et les paroles : le tempo, le nom de
-la chanon son auteur.</p>
+<p>Pour créer une nouvelle chanson, on utilise la balise
+<strong>new_song</strong>.</p>
+<p>Le bouton <strong>Insérer une nouvelle chanson</strong> vous
+présentera une fenêtre permettant de renseigner les informations autres
+que les accords et les paroles : le tempo, le nom de la chanon, son
+auteur. Le bouton <strong>insérer une nouvelle ajoute automatiquement la
+balise </strong>new_song**.</p>
 <h2 id="la-partie-éditeur">La partie éditeur</h2>
-<p>La partie édition permet d’entrer dans l’éditeur de chansons elle
-est</p>
+<p>La partie édition permet d’entrer dans l’éditeur de chansons, elle
+est composée de plusieurs zones :</p>
 <ol type="1">
 <li>La zone de menu permet d’accéder aux différentes fonctionnalitésde
 ChordV</li>
-<li>La zone de gesion des composants permet d’inclure des macros
+<li>La zone de gestion des composants permet d’inclure des macros
 éléments dans le document.</li>
 <li>La zone d’édition comprend le texte de la chanson et des balises
 entourées par des accolades</li>
@@ -419,15 +461,112 @@ refrain.</p>
 le refrain revient entre chaque couplet alors que le chorus n’est joué
 qu’une fois.</p>
 <h3 id="les-accords">Les accords</h3>
-<p>Les accords sont donnés entre crochets par exemple [Sol] on peut
-aussi noter [solo(III)] pour indiquer un sol avec un baré sur la
-troisième case. En fait le champt entre les parenthèses est libre et
+<h4 id="insérer-un-accord">Insérer un accord</h4>
+<p>Les accords sont affichés entre crochets par exemple [Sol] on peut
+aussi noter [Sol(III)] pour indiquer un sol avec un barré sur la
+troisième case. En fait le champs entre les parenthèses est libre et
 sert à différencier les noms d’accords identiques.</p>
-<p>Vous verrons dans le chapitre concernant les accords comment créer de
-nouveaux accords et comment monter ou déscendre la tonalité d’un
-morceau.</p>
-<h2 id="la-table-ds-matières">La table ds matières</h2>
-<p>La table des matières permet de se déplacer ans l’éditeur de la
+<p>Une option de configuration permet de préférer la notation anglaise à
+savoir [G] ou [G(III)].</p>
+<p>Il est possible mais inutile de répéter les accords sur chaque
+couplet. Les accords du premier couplet sont automatiquement copié dans
+les couplets suivants.</p>
+<p>On peut entrer un accord dans le texte de deux façons :</p>
+<ul>
+<li>en entrant à la main un crochet ouvrant le nom de l’accord et un
+crochet fermant.</li>
+<li>on peut aussi double cliquer à l’endroit d’insertion faire
+apparaître la fenêtre suivante :</li>
+</ul>
+<figure>
+<img src="images/ChordSelection.png"
+alt="Assistant de sélection de l’accord" />
+<figcaption aria-hidden="true">Assistant de sélection de
+l’accord</figcaption>
+</figure>
+<ol type="1">
+<li>On peut sélectionner l’accord dans la liste des accords. On voit que
+le nom D(V) désigne l’accord de Ré barré qui est différencié du D. On
+peut choisir d’autres noms entre les parenthèses par exemple on peut
+définit cet accords sous la forme D(barré5).</li>
+<li>L’accord représenté automatiquement sur le manche.</li>
+<li>En cliquant sur Insérer l’accord l’accord est inséré sous le curseur
+dans l’éditeur de texte.</li>
+<li>On ferme la boite de dialogue par le bouton Fermer</li>
+<li>On peut supprimer un accord qui est en double ou qu’on ne souhaite
+pas utiliser</li>
+<li>Diverses notations sont affichées, on peut sélectionner ces champs
+pour faire des copier coller mais tout changement dans ces cases est
+inopérant.</li>
+<li>On peut chercher un accord par un filtre ou trier ces accords par
+nom, par index dans la base de données des accords, ou par position sur
+le manche (frette)</li>
+<li>On peut définir un nouvel accord qui ne figure pas dans la base des
+accords de ChordV. Si vous souhaitez enregistrer de nouveaux accords et
+les communiquer à l’auteur, il pourra enrichir la base.</li>
+<li>Il est possible d’importer de nouveaux accords.</li>
+</ol>
+<h4 id="définir-un-accord">Définir un accord</h4>
+<p>Le bouton de définition de l’accord présente un manche de guitare
+permettant de définir d’autres accords qui ne sont pas présent dans le
+logiciel</p>
+<figure>
+<img src="images/DéfinitionAccord.png" alt="Définition d’un accord" />
+<figcaption aria-hidden="true">Définition d’un accord</figcaption>
+</figure>
+<p>Sur la manche de la guitare on peut à l’aide de la souris :</p>
+<ul>
+<li>Sélectionner un placement de doigt sur la corde voulue. La placement
+sera affiché en vert</li>
+<li>Faire sonner la corde à vide en cliquant sur la bande noire
+représentant le sillet du haut.</li>
+<li>Ne pas faire sonner la corde en cliquant une deuxième fois sur la
+sillet du haut.</li>
+<li>Pour déplacer la note cliquer simplement sur la case voulue. La note
+précédente sera déplacée, on ne peut avoir deux cordes enfoncées en même
+temps.</li>
+</ul>
+<ol type="1">
+<li>La zone 1 permet de sélectionner les cases comme expliqué
+précédemment</li>
+<li>La Zone 2 est une zone copiable mais pas modifiable donnant le nom
+de l’accord</li>
+<li>La Zone 3 est une zone copiable mais pas modifiable donnant le nom
+de l’accord traduit</li>
+<li>Le nom de l’accord trouvé dans la base</li>
+<li>La définition de l’accord en notation cases</li>
+<li>Le nom de l’accord qui peut ici être ajustée manuellement</li>
+<li>Ajoute l’accord dans la base. Une fois l’accord ajouté il est
+considéré comme approuvé et ajouté dans la base. Nous allons voir un
+autre mode d’importation d’accords par lot qui afficheront des accords
+dans la base qui demandent à être approuvés.</li>
+<li>Indique que l’accord est dans la base</li>
+<li>Insique que l’accord a été validé</li>
+</ol>
+<h4 id="importation-daccords">Importation d’accords</h4>
+<figure>
+<img src="images/ImportationAccords.png" alt="Importations accord" />
+<figcaption aria-hidden="true">Importations accord</figcaption>
+</figure>
+<p>Pour ne pas avoir à copier un par un les accords que l’on souhaite
+importer la troisième partie de la fenêtre de définition des accords
+permet :</p>
+<ol type="1">
+<li>De copier coller ou de créer des accords sous la syntaxe : C(III)=3
+0 0 3 3 3 0</li>
+<li>Le bouton importation importera tous les accord et ne les
+considèrera pas comme approuvé. Il faudra passer par l’onglet
+d’approbation d’accord pour les appouver.</li>
+</ol>
+<p>*<strong>Remarque :</strong> la notation 3 0 0 0 3 3 3 0 est bien sur
+7 chiffres.</p>
+<ul>
+<li>le premier désigne un barré sur la troisième case</li>
+<li>les 6 autres désigent la position relative par rapport à la case du
+barré</li>
+</ul>
+<h2 id="la-table-des-matières">La table des matières</h2>
+<p>La table des matières permet de se déplacer dans l’éditeur de la
 chanson en cliquant sur un titre de chanson dans la partie droite de la
 fenêtre.</p>
 <figure>
