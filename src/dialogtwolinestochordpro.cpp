@@ -4,6 +4,7 @@
 
 #include <QDebug>
 #include <QComboBox>
+#include <QClipboard>
 
 DialogTwoLinesToChordPro::DialogTwoLinesToChordPro(QWidget *parent) :
     QDialog(parent),
@@ -47,6 +48,7 @@ void DialogTwoLinesToChordPro::Convert()
     }
     ui->plainTextEdit->clear();
     ui->plainTextEdit->insertPlainText(out.join("\n"));
+    QApplication::clipboard()->setText(ui->plainTextEdit->toPlainText());
 
 }
 

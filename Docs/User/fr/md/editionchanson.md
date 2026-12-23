@@ -322,6 +322,19 @@ Pour ne pas avoir à copier un par un les accords que l'on souhaite importer la 
 - le premier désigne un barré sur la troisième case
 - les 6 autres désigent la position relative par rapport à la case du barré
 
+### Écran d'approbation des accords
+
+
+Le menu Outils/Definition de l'accord présente la fenêtre de définition de l'accord, agrémentée d'un onglet supplémentaire nommé **Approuver**. 
+
+![Approbation des accords importés](images/ApprouverSupprimer.png)
+
+C'est un accès plus direct pour faire défiler tous les accords et :
+
+1. Sélectionner un accord importé et donc non encore validé
+2. Supprimer l'accord
+3. L'approuver
+
 
 ## La table des matières
 
@@ -329,6 +342,40 @@ La table des matières permet de se déplacer dans l'éditeur de la chanson  en 
 
 
 ![Liste des chansons](images/tabledesmatières.png)
+
+
+## Les actions sur les chansons
+
+
+### Conversion d'accords 
+
+
+Certaines chansons disponibles sur le net sont fournies avec une ligne d'accords au dessus des paroles. Cette option
+permet d'inclure les accords  dans la ligne de parole.
+
+Afin de ne pas mettre en péril la chanson éditée, l'action se fera sur un éditeur indépendant que l'on pourra copier coller dans l'éditeur principal.
+
+![Conversion accords au dessus du texte](images/AccordsDessusDedans.png)
+
+Le mode opératoire est le suivant : 
+
+1. Menu Outils/Conversion/Les accords avec la ligne d'accords au dessus du texte
+2. Une interface s'affiche
+3. Copier le texte de la chanson avec les accords au dessus ou appuyer sur le bouton Démonstration qui fournit une chanson de Barbara vous permettant de tester le mode opératoire.
+4. Régler la langue du fichier de départ
+5. Régler le symbole désignant les accords mineurs ou majeurs du fichier à convertir
+6. Régler la langue du fichier destination
+7. Régler le symbole désignant les accords mineurs ou majeurs du fichier destination
+8. Appuyer sur le bouton convertir. Le texte est automatiquement copié dans le presse papier et peut être inséré comme un chansons dans votre éditeur par un simple CONTROL V.
+9. Appuyer sur le bouton effacer pour recommencer. 
+
+
+
+
+### Transposer les accords 
+
+### Ajouter des crochets autour d'un accord
+
 
 
 ## La barre des status 
