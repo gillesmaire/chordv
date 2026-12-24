@@ -821,10 +821,15 @@ QStringList MainWindow::ExtractSongLines(const QStringList &allLines,
     return songLines;
 }
 
+void MainWindow::ConvertMMASongToWav(QString filename)
+{
 
+}
 void MainWindow::ConvertOneSongToMMA(QString filename)
 {
     QSettings s;
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+
 
     const QString songname =
         QFileInfo(filename).completeBaseName();
@@ -866,6 +871,8 @@ void MainWindow::ConvertOneSongToMMA(QString filename)
         qWarning() << "Cannot convert song:" << songname;
     else
         qDebug() << "Song converted:" << fileName;
+    QApplication::restoreOverrideCursor();
+
 }
 
 bool MainWindow::ConvertSongToMMA(const QStringList &lines,

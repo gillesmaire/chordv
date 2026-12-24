@@ -932,10 +932,12 @@ void FormEditor::ActionOnSong(QPoint  pos)
     QAction *copyAction = menu.addAction(tr("MMA Make copy of this song"));
     QAction *editAction = menu.addAction(tr("Edit the MMA file"));
     QAction *playAction = menu.addAction(tr("Play/Stop the song"));
+    QAction *convertWavAction = menu.addAction (tr("Convert in Wav"));
     menu.addAction(buildAction);
     menu.addAction(copyAction);
     menu.addAction(editAction);
     menu.addAction(playAction);
+    menu.addAction(convertWavAction);
     connect(buildAction, &QAction::triggered,
             this, [this, row]()
     {
@@ -958,7 +960,14 @@ void FormEditor::ActionOnSong(QPoint  pos)
             this, [this, row]()
     {
         PlayStopSong(row);
-    }); 
+    });
+
+    connect(convertWavAction,&QAction::triggered,
+        this,[this, row]()
+    {
+        ConvertMIDIWav(row);
+    });
+
     menu.exec(ui->tableWidgetToc->viewport()->mapToGlobal(pos));
     
     
@@ -1011,6 +1020,16 @@ void FormEditor::PlayStopSong( int row)
   emit PlaySong(fileSong,true);
   
 }
+
+void FormEditor:: ConvertMIDIWav(int row)
+{
+    QSettings s;
+    QString song=ui->tableWidgetToc->item(row,0)->text();
+    song=MainWindow::makeSongFileName(song);
+    QString fileSong=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
+    emit ConvertMMASongWav(fileSong);
+}
+
 void FormEditor::Modify(QString value1, QString value2)
 {
  if ( value1 == "title") InsertT(value2);

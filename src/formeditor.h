@@ -197,6 +197,7 @@ private slots:
     void ActionOnSong(QPoint );
     void PlayStopSong(int row);
     void Modify(QString value1 ,QString value2);
+    void ConvertMIDIWav(int row);
 signals:
     void Toc(QStringList);
     void SongSelected(QString);
@@ -205,6 +206,7 @@ signals:
     void Paste();
     void ConvertOneMMASong(QString);
     void PlaySong(QString song, bool stop);
+    void ConvertMMASongWav(QString filesong);
 
  
 };

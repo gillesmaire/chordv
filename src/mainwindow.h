@@ -187,6 +187,7 @@ private slots:
     void ConvertInMarkDown();
     void ConvertInJazzFiles();
     void ConvertOneSongToMMA(QString song);
+    void ConvertMMASongToWav(QString filename);
     void PlayMmaFile(const QString &fileName, bool stop);
 
 public slots:
