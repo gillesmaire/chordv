@@ -1,0 +1,3 @@
+[submodule "src/thirdparty/midifile"]
+	path = src/thirdparty/midifile
+	url = https://github.com/craigsapp/midifile.git
