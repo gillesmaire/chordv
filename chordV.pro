@@ -14,6 +14,9 @@
     system(/bin/echo -e \\\x23define DATEBUILD \\\"$$DATEBUILD\\\" >>src/version.h)
     system(/bin/echo -e \\\x23define GIT \\\"$$GIT\\\" >> src/version.h)
     DEFINES+=OSNAME=0
+
+    LIBS += -lpodofo -lhunspell-1.7 -ljack
+
     }
     SOURCES += src/main.cpp\
     src/grooveratingdelegate.cpp \
@@ -80,7 +83,8 @@
     src/dialogcheckdatabase.cpp \
     src/dialoginputdialog.cpp \
     src/dialogpdfreader.cpp \
-    src/dialogcorrection.cpp
+    src/dialogcorrection.cpp \
+    src/miditowav.cpp
 
     HEADERS  += src/mainwindow.h \
     src/grooveratingdelegate.h \
@@ -145,7 +149,8 @@
     src/dialogcheckdatabase.h \
     src/dialoginputdialog.h \
     src/dialogpdfreader.h \
-    src/dialogcorrection.h
+    src/dialogcorrection.h \
+    src/miditowav.h
 
     FORMS    += src/mainwindow.ui \
     src/dialoggrooveselection.ui \
@@ -178,13 +183,11 @@
     src/dialogcorrection.ui
 
 
-linux{
-    LIBS += -lpodofo -lfreetype -ljpeg -ltiff -lz  -lm -lpng -lfontconfig -lidn  -lcrypto -lssl -ljack -lhunspell-1.7
-    DESTDIR = $$PWD/bin
-
-    }
-
     INCLUDEPATH = ./src
+    MIDIFILE_DIR = $$PWD/src/thirdparty/midifile
+    INCLUDEPATH += $$MIDIFILE_DIR/include
+    SOURCES += $$files($$MIDIFILE_DIR/src/*.cpp)
+    HEADERS += $$files($$MIDIFILE_DIR/include/*.h)
 
 win32{
     #LIBS += -L$$PWD/windowslib -lpodofo -lfreetype -llibjpeg -ltiff -lzlib -llibpng16
