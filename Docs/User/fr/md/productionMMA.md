@@ -117,7 +117,12 @@ des fichiers : Bass-9.wav  Chord-6.wav  Chord-8.wav  Drum.wav Tchao.mid  Tchao.m
 8. Si vous cochez cette case un message vous indiquera où vous pouvez récuperer les fichiers au format MIDI et WAV générés par ChordV
 9. Ici vous pouvez choisir la subsitution de l'instrument par défaut défini par le groove. Attention le nom de l'instrument n'est pas tout à fait le nom MIDI mais le nom MMA. En fin de ce chapitre figure la liste de ces instruments.
 10. Ici vous pouvez choisir la subsitution de l'instrument de basse par défaut défini par le groove. 
-11. La génération en une passe est longue et va bloquer le logiciel le temps de l'exécution. Cette génératon se déclenche par le menu Outils/Générer les fichiers MMA. Cette oération bloque l'interface qui vous demande d'attendre le temps du traiement et va générer pour chaque chanson un fichier d'extension mma dans le répertoire où sont exportées les chansons MMA.
+11. Sauvegarder les moifications apportées ici pour les prochaines utilisations.
+
+
+
+## Génération des chanons.
+
 
 Voici un exemple de sortie d'un des chansons :
 
