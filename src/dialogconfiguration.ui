@@ -807,6 +807,46 @@
                 <widget class="QLineEdit" name="lineEditDefaultGroove"/>
                </item>
                <item>
+                <widget class="QLabel" name="label_5">
+                 <property name="text">
+                  <string/>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="labelSAmpleRate">
+                 <property name="text">
+                  <string>Sample Rate</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="comboBoxSampleRate">
+                 <item>
+                  <property name="text">
+                   <string>44Khz</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>48Khz</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>96khz</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_4">
+                 <property name="text">
+                  <string/>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <spacer name="horizontalSpacer_7">
                  <property name="orientation">
                   <enum>Qt::Orientation::Horizontal</enum>

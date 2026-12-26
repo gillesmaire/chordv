@@ -175,6 +175,7 @@ private slots:
     void InsertEOG();
     void InsertCommentBox();
     void InsertVersion(QString value);
+    void InsertVersion();
     void TocUpdate();
     void TocToText(QModelIndex);
     void InsertNewSong();

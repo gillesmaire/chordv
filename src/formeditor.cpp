@@ -277,7 +277,10 @@ void FormEditor::GenericInsertToDelete(QToolButton*w,QString token,QString label
     }
 
 }
-
+void FormEditor::InsertVersion()
+{
+    DialogInputDialog::GenericInsert(ui->textEdit,ui->toolButtonT,ui->checkBoxLongShort->isChecked()?QString("{version:%1}\n"):QString("{v:%1}\n"),QObject::tr("Enter version"),QObject::tr("Version"),"","");
+}
 
 void FormEditor::InsertVersion(QString value)
 {

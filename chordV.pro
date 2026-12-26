@@ -84,8 +84,14 @@
     src/dialoginputdialog.cpp \
     src/dialogpdfreader.cpp \
     src/dialogcorrection.cpp \
-    src/miditowav.cpp
-
+    src/miditowav.cpp \
+    src/thirdparty/midifile/include/Binasc.h \
+    src/thirdparty/midifile/include/MidiEvent.h \
+    src/thirdparty/midifile/include/MidiEventList.h \
+    src/thirdparty/midifile/include/MidiFile.h \
+    src/thirdparty/midifile/include/MidiMessage.h \
+    src/thirdparty/midifile/include/Options.h
+    
     HEADERS  += src/mainwindow.h \
     src/grooveratingdelegate.h \
     src/dialoggrooveselection.h \
@@ -150,7 +156,13 @@
     src/dialoginputdialog.h \
     src/dialogpdfreader.h \
     src/dialogcorrection.h \
-    src/miditowav.h
+    src/miditowav.h \
+    src/thirdparty/midifile/src/Binasc.cpp \
+    src/thirdparty/midifile/src/MidiEvent.cpp \
+    src/thirdparty/midifile/src/MidiEventList.cpp \
+    src/thirdparty/midifile/src/MidiFile.cpp \
+    src/thirdparty/midifile/src/MidiMessage.cpp \
+    src/thirdparty/midifile/src/Options.cpp
 
     FORMS    += src/mainwindow.ui \
     src/dialoggrooveselection.ui \

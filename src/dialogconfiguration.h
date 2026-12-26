@@ -28,6 +28,7 @@ public:
     static QString getDirectoryMarkDown();
     static QString getDefaultBassInstrument();
     static QString getDefaultChordIntrument();
+    static int getDefaultSampleRate();
 private slots:
     void Save();
     void SetPDFReader();
@@ -43,8 +44,7 @@ private slots:
     bool getMarkDownShowDir();
     void setDefaultBassInstrument();
     void setDefaultChordInstrument();
-    
-    
+
     
     void setDirectoryJjazzLib();
     bool getJjazzLabShowDir();
@@ -58,6 +58,8 @@ private slots:
     void SetDirectoryGrooveMMA();
 
     void GenerateEndOfGroove();
+
+    void setSampleRate(int val);
 
 private:
     Ui::DialogConfiguration *ui;

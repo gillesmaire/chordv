@@ -48,6 +48,7 @@ DialogConfiguration::DialogConfiguration(QWidget *parent) :
     connect (ui->pushButtonGenerateEndOfGroove,SIGNAL(clicked(bool)),this,SLOT(GenerateEndOfGroove()));
     connect (ui->checkBoxMarkDownExportShowDir,SIGNAL(clicked(bool)),this,SLOT(setDirectoryMarkDown()));
     connect (ui->pushButtonInstallNewGroove,SIGNAL(clicked(bool)),this,SLOT(PersonnalGrooveLoad()));
+    connect (ui->comboBoxSampleRate,SIGNAL(currentIndexChanged(int)),this,SLOT(setSampleRate(int)));
     ui->checkBoxInternalPDFReader->setDisabled(true);
     
     Connect();
@@ -61,7 +62,11 @@ DialogConfiguration::DialogConfiguration(QWidget *parent) :
     LoadDefaultFormat();
 }
 
-
+void DialogConfiguration::setSampleRate(int val)
+{
+    QSettings s;
+    s.setValue("SampleRate",val);
+}
 
 void DialogConfiguration::setJjazzLabShowDir()
 {
@@ -159,6 +164,14 @@ QString DialogConfiguration::getDefaultChordIntrument()
 {
     QSettings s;
     return s.value("DefaultChordInstrument").toString();
+}
+
+int DialogConfiguration::getDefaultSampleRate()
+{
+    QSettings s;
+    if ( s.value("SampleRate").toInt()==0) return 44000;
+    else if  (s.value("SampleRate").toInt()==1) return 48000; 
+    else return 96000;
 }
 
 bool DialogConfiguration::getMMAShowDir()
@@ -367,6 +380,7 @@ void DialogConfiguration::InitSettings()
     ui->lineEditDefaultGroove->setText(s.value("DefaultGroove","swing").toString());
     ui->lineEditDefaultBass->setText(s.value("DefaultBass","").toString());
     ui->lineEditDefaultChord->setText(s.value("DefaultChord","").toString());
+    ui->comboBoxSampleRate->setCurrentIndex(s.value("SampleRate",0).toInt());
     
     //ui->checkBoxInternalPDFReader->setChecked(s.value("InternalPDFReader",Qt::Checked).toInt());
     //InternalPDFStatus(s.value("InternalPDFReader",Qt::Checked).toInt());
@@ -402,6 +416,7 @@ void DialogConfiguration::Save()
    s.setValue("GrooveDirectory",ui->lineEditGrooveDirectory->text());
    s.setValue("DefaultBass",ui->lineEditDefaultBass->text());
    s.setValue("DefaultChord",ui->lineEditDefaultChord->text());
+   s.setValue("SampleRate",ui->comboBoxSampleRate->currentIndex());
    
    //s.setValue("")
    s.setValue("ChordTextColor",ui->toolButtonChordTextColor->getColor().name());

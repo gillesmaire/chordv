@@ -1,5 +1,6 @@
 #include "miditowav.h"
 #include <MidiFile.h>
+#include "dialogconfiguration.h"
 
 
 #include <QDir>
@@ -104,16 +105,27 @@ bool MidiToWav::Convert(const QString &songName,
         // piste 0 originale + piste musicale sélectionnée.
 
         MidiFile output;
-        output.addTrack();
+        // output.addTrack();
 
+        // output.setTicksPerQuarterNote(
+        //     input.getTicksPerQuarterNote());
+
+        // for (int i = 0; i < input[0].getEventCount(); ++i)
+        //     output.addEvent(input[0][i]);
+
+        // for (int i = 0; i < input[track].getEventCount(); ++i)
+        //     output.addEvent(1, input[track][i]);
+        
         output.setTicksPerQuarterNote(
-            input.getTicksPerQuarterNote());
+        input.getTicksPerQuarterNote());
+
+        output.addTrack(2);
 
         for (int i = 0; i < input[0].getEventCount(); ++i)
-            output.addEvent(input[0][i]);
+            output.addEvent(0, input[0][i]) ;
 
-        for (int i = 0; i < input[track].getEventCount(); ++i)
-            output.addEvent(1, input[track][i]);
+        for (int i = 0; i < input[track].getEventCount(); ++i)  
+            output.addEvent(1, input[track][i]);        
 
         if (!output.write(temporaryMidi.toStdString()))
         {
@@ -130,8 +142,20 @@ bool MidiToWav::Convert(const QString &songName,
         process.setArguments({
             "-Ow",
             "-o", wavPath,
+            "-s",QString("%1").arg(DialogConfiguration::getDefaultSampleRate()),
             temporaryMidi
         });
+
+output.setTicksPerQuarterNote(
+    input.getTicksPerQuarterNote());
+
+output.addTrack(2);
+
+for (int i = 0; i < input[0].getEventCount(); ++i)
+    output.addEvent(0, input[0][i]);
+
+for (int i = 0; i < input[track].getEventCount(); ++i)
+    output.addEvent(1, input[track][i]);
 
         process.start();
 
@@ -144,7 +168,8 @@ bool MidiToWav::Convert(const QString &songName,
 
         if (!process.waitForFinished(-1))
         {
-            process.kill();
+        
+            process.kill(); 
 
             if (error)
                 *error = "Erreur pendant la conversion TiMidity.";
@@ -159,6 +184,9 @@ bool MidiToWav::Convert(const QString &songName,
                     process.readAllStandardError());
             return false;
         }
+        qDebug() << "TiMidity exit code :" << process.exitCode();
+        qDebug() << "TiMidity stdout :" << process.readAllStandardOutput();
+        qDebug() << "TiMidity stderr :" << process.readAllStandardError();
     }
 
     return true;

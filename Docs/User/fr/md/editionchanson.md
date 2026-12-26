@@ -372,7 +372,12 @@ Le mode opératoire est le suivant :
 
 
 
-### Transposer les accords 
+### Transposion d'accords 
+
+
+Il est possible de tansposer les accords, c'est à dire de changer la tonalité du morceaux en montant descendant les accords d'une chanson.
+
+
 
 ### Ajouter des crochets autour d'un accord
 

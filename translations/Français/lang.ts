@@ -250,12 +250,12 @@ Site : http://www.gillesmaire.com</translation>
         <translation>/</translation>
     </message>
     <message>
-        <location filename="../../src/dialogbar.ui" line="68"/>
+        <location filename="../../src/dialogbar.ui" line="75"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../../src/dialogbar.ui" line="75"/>
+        <location filename="../../src/dialogbar.ui" line="68"/>
         <source>Ok</source>
         <translation>Ok</translation>
     </message>
@@ -268,12 +268,12 @@ Site : http://www.gillesmaire.com</translation>
         <translation>Conversion de la langue des accords</translation>
     </message>
     <message>
-        <location filename="../../src/dialogchangechordname.ui" line="40"/>
+        <location filename="../../src/dialogchangechordname.ui" line="47"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../../src/dialogchangechordname.ui" line="47"/>
+        <location filename="../../src/dialogchangechordname.ui" line="40"/>
         <source>Convert</source>
         <translation>Convertir</translation>
     </message>
@@ -703,9 +703,9 @@ p, li { white-space: pre-wrap; }
         <location filename="../../src/dialogconfiguration.ui" line="182"/>
         <location filename="../../src/dialogconfiguration.ui" line="766"/>
         <location filename="../../src/dialogconfiguration.ui" line="791"/>
-        <location filename="../../src/dialogconfiguration.ui" line="960"/>
-        <location filename="../../src/dialogconfiguration.ui" line="981"/>
-        <location filename="../../src/dialogconfiguration.ui" line="1061"/>
+        <location filename="../../src/dialogconfiguration.ui" line="967"/>
+        <location filename="../../src/dialogconfiguration.ui" line="988"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1068"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -854,17 +854,22 @@ p, li { white-space: pre-wrap; }
         <translation>Générer un fichier EndOfGroove</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="834"/>
+        <location filename="../../src/dialogconfiguration.ui" line="832"/>
+        <source>Install new groove</source>
+        <translation>Installer un nouveau groove</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.ui" line="841"/>
         <source>Add click at begining of songs</source>
         <translation>Ajouter un clic au début des morceaux</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="850"/>
+        <location filename="../../src/dialogconfiguration.ui" line="857"/>
         <source>Default Chord instrument</source>
         <translation>Instrument d&apos;accord par défaut</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="877"/>
+        <location filename="../../src/dialogconfiguration.ui" line="884"/>
         <source>Default Bass Instrument</source>
         <translation>Basse par défaut</translation>
     </message>
@@ -982,22 +987,22 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Affiche le répertoire après chaque traduction</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="933"/>
+        <location filename="../../src/dialogconfiguration.ui" line="940"/>
         <source>Markdown export</source>
         <translation>Exportattion en Markdown</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="941"/>
+        <location filename="../../src/dialogconfiguration.ui" line="948"/>
         <source>Split in separate files</source>
         <translation>Découper en plusieurs fichiers</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="950"/>
+        <location filename="../../src/dialogconfiguration.ui" line="957"/>
         <source>Destination directory</source>
         <translation>Répertoire destination</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="971"/>
+        <location filename="../../src/dialogconfiguration.ui" line="978"/>
         <source>Directory layout/partials/sidebar</source>
         <translation>Réperoire layou/partials/sidebar</translation>
     </message>
@@ -1010,19 +1015,19 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Montrer les messages  d&apos;informaions après la génération</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1013"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1020"/>
         <source>JJazLab Export</source>
         <translation>Export en format JJazzLab</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1051"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1058"/>
         <source>Directory to export JJazzLab files :</source>
         <translation>Répertoire d&apos;exportation des fichiers Jjazzlab :</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="841"/>
-        <location filename="../../src/dialogconfiguration.ui" line="990"/>
-        <location filename="../../src/dialogconfiguration.ui" line="1070"/>
+        <location filename="../../src/dialogconfiguration.ui" line="848"/>
+        <location filename="../../src/dialogconfiguration.ui" line="997"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1077"/>
         <source>Show message with location of files after generation </source>
         <translation>Afficher un message indiquant la localisation des fichiers après leur génération </translation>
     </message>
@@ -1031,7 +1036,7 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Ajouter le tempo au début de la chanson</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1108"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1115"/>
         <source>Editor</source>
         <translation>Éditeur</translation>
     </message>
@@ -1065,12 +1070,12 @@ p, li { white-space: pre-wrap; }
         <translation>Éditeur</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1117"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1124"/>
         <source>Open last file on start </source>
         <translation>Ouvrir le dernier fichier lu au démarrage </translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1174"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1191"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
@@ -1084,51 +1089,94 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Choisisssez le répertoire où les fichiers Markdown doivent être générés</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="80"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="83"/>
         <source>Choose the directory where JJazzLibfiles are stored</source>
         <translation>Choisissez le répertoire où les fichiers JazzLab seront stockés</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="99"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="102"/>
         <source>Choose the directory where MMA files are stored</source>
         <translation>Choisissez le répertoire ou les fichiers MM seront stockés</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="124"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="127"/>
         <source>Choose the directory where MMA Grooves files are stored</source>
         <translation>Indiqquer le répertroire où les grooves MMA sont stockés</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="137"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="140"/>
         <source>Choose the directory where markdownfiles are stored</source>
         <translation>Indiquer le répertoire où les fichiers markdown sont stockés</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="179"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="182"/>
         <source>Choose the directory where musicfiles are stored</source>
         <translatorcomment>Choisissez le répertoire ou les fichiers  musiques seront stockés</translatorcomment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="257"/>
-        <location filename="../../src/dialogconfiguration.cpp" line="275"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="260"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="278"/>
         <source>Format Export Chord (*.fec)</source>
         <translation>Format d&apos;exportation Chord (*.fec)</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="258"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="261"/>
         <source>Choose file to get format</source>
         <translation>Choisir un fichier pour récupérer le format</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="277"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="280"/>
         <source>Choose file to save format</source>
         <translation>Choisir un fichier pour sauvegarder le format</translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="293"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="296"/>
         <source>Choose PDF Reader program</source>
         <translation>Choisir un lecteur PDF</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="544"/>
+        <source>Select a groove</source>
+        <translation>Sélectionner un groove</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="546"/>
+        <source>MMA grooves (*.mma)</source>
+        <translation>Grooves MMA (*.mma)</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="561"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="571"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="578"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="597"/>
+        <source>Groove</source>
+        <translation>Groove</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="562"/>
+        <source>Unable to create the destination directory.</source>
+        <translation>Impossible de créer le répertoire destination.</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="572"/>
+        <source>This groove is already installed.</source>
+        <translation>Ce groove est déjà installé.</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="579"/>
+        <source>Unable to copy the groove.</source>
+        <translation>Impossible de copier le groove.</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="592"/>
+        <source>Customs grooves</source>
+        <translation>Groove personnalisé</translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="598"/>
+        <source>Groove successfully installed.</source>
+        <translation>Le groove a été correctement installé.</translation>
     </message>
 </context>
 <context>
@@ -1215,34 +1263,34 @@ p, li { white-space: pre-wrap; }
         <translation>Sauvegarder</translation>
     </message>
     <message>
-        <location filename="../../src/dialogeditmma.cpp" line="84"/>
+        <location filename="../../src/dialogeditmma.cpp" line="89"/>
         <source>SaveAs</source>
         <translation>Sauvegarder comme</translation>
     </message>
     <message>
-        <location filename="../../src/dialogeditmma.cpp" line="85"/>
+        <location filename="../../src/dialogeditmma.cpp" line="90"/>
         <source>MMA files (*.mma)</source>
         <translation>Fichiers MMA(*.mma)</translation>
     </message>
     <message>
-        <location filename="../../src/dialogeditmma.cpp" line="106"/>
+        <location filename="../../src/dialogeditmma.cpp" line="111"/>
         <source>Modified file</source>
         <translation>Fichiers modifiés</translation>
     </message>
     <message>
-        <location filename="../../src/dialogeditmma.cpp" line="107"/>
+        <location filename="../../src/dialogeditmma.cpp" line="112"/>
         <source>Do you to save it ?</source>
         <translation>Voulez-vous sauvegarder ?</translation>
     </message>
     <message>
-        <location filename="../../src/dialogeditmma.cpp" line="147"/>
-        <location filename="../../src/dialogeditmma.cpp" line="169"/>
+        <location filename="../../src/dialogeditmma.cpp" line="152"/>
+        <location filename="../../src/dialogeditmma.cpp" line="174"/>
         <source>Recherche</source>
         <translation>Recherche</translation>
     </message>
     <message>
-        <location filename="../../src/dialogeditmma.cpp" line="148"/>
-        <location filename="../../src/dialogeditmma.cpp" line="170"/>
+        <location filename="../../src/dialogeditmma.cpp" line="153"/>
+        <location filename="../../src/dialogeditmma.cpp" line="175"/>
         <source>Texte introuvable.</source>
         <translation>Text not found</translation>
     </message>
@@ -2796,49 +2844,56 @@ Box</source>
 en boîte</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="90"/>
+        <location filename="../../src/formeditor.cpp" line="102"/>
         <source>Songs list</source>
         <translation>Liste des chansons</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="378"/>
+        <location filename="../../src/formeditor.cpp" line="512"/>
         <source>Enter columns number</source>
         <translation>Entrer le nombre de colonnes</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="378"/>
+        <location filename="../../src/formeditor.cpp" line="512"/>
         <source>Column number</source>
         <translation>Nombre de colonnes</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="467"/>
+        <location filename="../../src/formeditor.cpp" line="423"/>
+        <location filename="../../src/formeditor.cpp" line="433"/>
         <source>Enter tempo</source>
         <translation>Entrer le tempo</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="467"/>
+        <location filename="../../src/formeditor.cpp" line="423"/>
+        <location filename="../../src/formeditor.cpp" line="433"/>
         <source>Beats per minute</source>
         <translation>Battements par minute</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="806"/>
+        <location filename="../../src/formeditor.cpp" line="934"/>
         <source>MMA build this song</source>
         <translation>Construit un fichier MMA pour ce morceau</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="807"/>
+        <location filename="../../src/formeditor.cpp" line="935"/>
         <source>MMA Make copy of this song</source>
         <translation>Faire une copie de cette chanson MMA</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="808"/>
+        <location filename="../../src/formeditor.cpp" line="936"/>
         <source>Edit the MMA file</source>
         <translation>Éditer le fichier MMA</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="809"/>
+        <location filename="../../src/formeditor.cpp" line="937"/>
         <source>Play/Stop the song</source>
         <translation>Jouer/Arrêter la chanson</translation>
+    </message>
+    <message>
+        <location filename="../../src/formeditor.cpp" line="938"/>
+        <source>Convert in Wav</source>
+        <translation>Convertir en format Wav</translation>
     </message>
 </context>
 <context>
@@ -3585,7 +3640,7 @@ solo</translation>
         <translation type="vanished">Texte défilant</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="977"/>
+        <location filename="../../src/mainwindow.cpp" line="978"/>
         <source>&lt; ESCAPE &gt;  to abort monitoring window</source>
         <translation>&lt; ÉCHAPPEMENT &gt; pour sortir du mode aide-mémoire</translation>
     </message>
@@ -3648,7 +3703,7 @@ solo</translation>
     </message>
     <message>
         <location filename="../../src/mainwindow.ui" line="353"/>
-        <location filename="../../src/mainwindow.cpp" line="979"/>
+        <location filename="../../src/mainwindow.cpp" line="980"/>
         <source>&lt; ESCAPE &gt;  to abort monitoring window
 &lt; PAUSE&gt; to pause unpause</source>
         <translation>&lt; ÉCHAPPEMENT &gt; pour avorter la fenêtre de monitoring
@@ -4084,12 +4139,12 @@ solo</translation>
         <translation>Derniers projets</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="170"/>
+        <location filename="../../src/mainwindow.cpp" line="171"/>
         <source>Songs list</source>
         <translation>Liste des chansons</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="178"/>
+        <location filename="../../src/mainwindow.cpp" line="179"/>
         <source>%1 does&apos;nt exit. Bye !</source>
         <translation>%1 n&apos;existe pas. Au revoir !</translation>
     </message>
@@ -4102,77 +4157,77 @@ solo</translation>
         <translation type="vanished">%1 chanson(s)</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="210"/>
+        <location filename="../../src/mainwindow.cpp" line="211"/>
         <source>Buffer as changed</source>
         <translation>Le contenu édité a changé</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="210"/>
+        <location filename="../../src/mainwindow.cpp" line="211"/>
         <source>Do you want to save ? </source>
         <translation>Voulez-vous sauvegarder ? </translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="275"/>
+        <location filename="../../src/mainwindow.cpp" line="276"/>
         <source>Open text file</source>
         <translation>Ouvrir un fichier texte</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="275"/>
+        <location filename="../../src/mainwindow.cpp" line="276"/>
         <source>cho3 file(*.cho3)</source>
         <translation>Fichier cho3 (*.cho3)</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="331"/>
+        <location filename="../../src/mainwindow.cpp" line="332"/>
         <source>La la song</source>
         <translation>Chanson la la</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="363"/>
+        <location filename="../../src/mainwindow.cpp" line="364"/>
         <source>Cannot open file : %1</source>
         <translation>Ne peut ouvrir le fichier : %1</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="423"/>
+        <location filename="../../src/mainwindow.cpp" line="424"/>
         <source>Open conf file</source>
         <translation>Ouvrir un fichier conf</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="488"/>
+        <location filename="../../src/mainwindow.cpp" line="489"/>
         <source>(*.chop)</source>
         <translation>(*.chop)</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="491"/>
+        <location filename="../../src/mainwindow.cpp" line="492"/>
         <source>File is not saved</source>
         <translation>Fichier non sauvegardé</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="491"/>
+        <location filename="../../src/mainwindow.cpp" line="492"/>
         <source>You have set an empty file name, the file is not saved !</source>
         <translation>Vous avez donné un nom de fichier vide,aucune sauvegarde n&apos;a pu être faite !</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="664"/>
+        <location filename="../../src/mainwindow.cpp" line="665"/>
         <source>Problem !</source>
         <translation>Problème !</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="940"/>
+        <location filename="../../src/mainwindow.cpp" line="941"/>
         <source>No title selected</source>
         <translation>Pas de titre sélectionné</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="940"/>
+        <location filename="../../src/mainwindow.cpp" line="941"/>
         <source>You must select a title</source>
         <translation>Vous devez sélectionner un titre</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1067"/>
+        <location filename="../../src/mainwindow.cpp" line="1068"/>
         <source>Selected song formated</source>
         <translation>Sélection de la chanson formatée</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1075"/>
+        <location filename="../../src/mainwindow.cpp" line="1076"/>
         <source>Whole song formated</source>
         <translation>Toutes les chanson sont formatées</translation>
     </message>
@@ -4187,41 +4242,52 @@ solo</translation>
         <translation>Les fichiers d&apos;import JjazzLab sont stockés dans le  %1</translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="906"/>
+        <location filename="../../src/MMAConvertion.cpp" line="849"/>
+        <source>MIDI to WAV convertion</source>
+        <translation>Conversion MIDI vers WAV</translation>
+    </message>
+    <message>
+        <location filename="../../src/MMAConvertion.cpp" line="850"/>
+        <source>The files %1 have been generated
+inside the %2.</source>
+        <translation>Les fichiers %1 ont été générés dans le répertoire %2.</translation>
+    </message>
+    <message>
+        <location filename="../../src/MMAConvertion.cpp" line="937"/>
         <source>// Generated by ChordV
 </source>
         <translation>// Généré par Chord V
 </translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="907"/>
+        <location filename="../../src/MMAConvertion.cpp" line="938"/>
         <source>// SongName </source>
         <translation>// Nom de la chanson </translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="908"/>
+        <location filename="../../src/MMAConvertion.cpp" line="939"/>
         <source>// Title </source>
         <translation>// Titre </translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="909"/>
+        <location filename="../../src/MMAConvertion.cpp" line="940"/>
         <source>// *** IMPORTANT **** </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="910"/>
+        <location filename="../../src/MMAConvertion.cpp" line="941"/>
         <source>// This file is generated automatically)</source>
         <translation>//  Ce fichier est généré automatiquement</translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="911"/>
+        <location filename="../../src/MMAConvertion.cpp" line="942"/>
         <source>// If you want to modify this file rename it</source>
         <translation>// Il est sonsillé de le renommer si vous le modifiez</translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="912"/>
+        <location filename="../../src/MMAConvertion.cpp" line="943"/>
         <source>// On the next generation all your modifications will be lost !</source>
-        <translation>// À la génération suivante toutes vos modifications pourraient être perdues</translation>
+        <translation>// À la génération suivante toutes vos modifications pourraient être perdues !</translation>
     </message>
     <message>
         <source>// if you change this groove the following lines will be recalculated
@@ -4233,16 +4299,16 @@ solo</translation>
         <translation type="vanished">// Vous pouvez changer le nom des instruments ici</translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="1148"/>
-        <location filename="../../src/MMAConvertion.cpp" line="1160"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1179"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1191"/>
         <source>Your MMA import files are located in %1 directory</source>
         <translation>Vos fichiers au format MMA sont présents dans le répertoire %1</translation>
     </message>
     <message>
         <location filename="../../src/MarkDownConvertion.cpp" line="129"/>
         <location filename="../../src/JazzLabConvertion.cpp" line="214"/>
-        <location filename="../../src/MMAConvertion.cpp" line="1151"/>
-        <location filename="../../src/MMAConvertion.cpp" line="1163"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1182"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1194"/>
         <source>Don&apos;t ask</source>
         <translation>Ne plus afficher</translation>
     </message>
@@ -4267,7 +4333,7 @@ solo</translation>
         <translation type="vanished">Mode aide-mémoire</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="488"/>
+        <location filename="../../src/mainwindow.cpp" line="489"/>
         <source>Save project as</source>
         <translation>Sauvegarder le projet</translation>
     </message>
@@ -4276,17 +4342,17 @@ solo</translation>
         <translation type="vanished">Sauvegarder comme (*.chop)</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="658"/>
+        <location filename="../../src/mainwindow.cpp" line="659"/>
         <source>Conversion done for : %1</source>
         <translation>Conversion effectuée pour : %1</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="720"/>
+        <location filename="../../src/mainwindow.cpp" line="721"/>
         <source>Cannot write file : %1</source>
         <translation>Ne peut pas écrire dans le fichier : %1</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="726"/>
+        <location filename="../../src/mainwindow.cpp" line="727"/>
         <source>%1 file exported</source>
         <translation>fichier %1 exporté</translation>
     </message>
@@ -4600,22 +4666,26 @@ solo</translation>
         <translation>La base de données %1 n&apos;a pas été trouvée. Vous ne serez pas en mesure de gérer les accords !</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="286"/>
+        <location filename="../../src/formeditor.cpp" line="292"/>
+        <location filename="../../src/formeditor.cpp" line="296"/>
         <source>Enter title</source>
         <translation>Entrer un titre</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="286"/>
+        <location filename="../../src/formeditor.cpp" line="292"/>
+        <location filename="../../src/formeditor.cpp" line="296"/>
         <source>Title</source>
         <translation>Titre</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="291"/>
+        <location filename="../../src/formeditor.cpp" line="301"/>
+        <location filename="../../src/formeditor.cpp" line="306"/>
         <source>Enter sub title</source>
         <translation>Entrez un sous-titre</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="291"/>
+        <location filename="../../src/formeditor.cpp" line="301"/>
+        <location filename="../../src/formeditor.cpp" line="306"/>
         <source>Sub Title</source>
         <translation>Sous-titre</translation>
     </message>
@@ -4628,129 +4698,152 @@ solo</translation>
         <translation type="vanished">Nombre de colonnes</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="484"/>
+        <location filename="../../src/formeditor.cpp" line="552"/>
+        <location filename="../../src/formeditor.cpp" line="559"/>
         <source>Enter  cover subtitle</source>
         <translation>Entrer le sous-titre de la couverture</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="484"/>
+        <location filename="../../src/formeditor.cpp" line="552"/>
+        <location filename="../../src/formeditor.cpp" line="559"/>
         <source>Cover Subtitle</source>
         <translation>Sous-titre couverture</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="408"/>
+        <location filename="../../src/formeditor.cpp" line="540"/>
+        <location filename="../../src/formeditor.cpp" line="545"/>
         <source>Enter cover title</source>
         <translation>Entrer le titre de la couverture</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="279"/>
+        <location filename="../../src/formeditor.cpp" line="282"/>
+        <location filename="../../src/formeditor.cpp" line="287"/>
         <source>Enter version</source>
         <translation>Entrer la version</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="279"/>
+        <location filename="../../src/formeditor.cpp" line="282"/>
+        <location filename="../../src/formeditor.cpp" line="287"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="296"/>
+        <location filename="../../src/formeditor.cpp" line="311"/>
+        <location filename="../../src/formeditor.cpp" line="315"/>
         <source>Enter album</source>
         <translation>Entrer le nom de l&apos;album</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="296"/>
+        <location filename="../../src/formeditor.cpp" line="311"/>
+        <location filename="../../src/formeditor.cpp" line="315"/>
         <source>Album</source>
         <translation>Album</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="301"/>
+        <location filename="../../src/formeditor.cpp" line="320"/>
+        <location filename="../../src/formeditor.cpp" line="325"/>
         <source>Enter artist</source>
         <translation>Entrer le nom de l&apos;artiste</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="301"/>
+        <location filename="../../src/formeditor.cpp" line="320"/>
+        <location filename="../../src/formeditor.cpp" line="325"/>
         <source>Artist</source>
         <translation>Artiste</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="306"/>
+        <location filename="../../src/formeditor.cpp" line="330"/>
+        <location filename="../../src/formeditor.cpp" line="334"/>
         <source>Enter composer</source>
         <translation>Entrer le nom du compositeur</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="306"/>
+        <location filename="../../src/formeditor.cpp" line="330"/>
+        <location filename="../../src/formeditor.cpp" line="334"/>
         <source>Composer</source>
         <translation>Compositeur</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="311"/>
+        <location filename="../../src/formeditor.cpp" line="338"/>
+        <location filename="../../src/formeditor.cpp" line="342"/>
         <source>Enter lyricist</source>
         <translation>Entrer le nom du parolier</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="311"/>
+        <location filename="../../src/formeditor.cpp" line="338"/>
+        <location filename="../../src/formeditor.cpp" line="342"/>
         <source>Lyricist</source>
         <translation>Parolier</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="315"/>
+        <location filename="../../src/formeditor.cpp" line="347"/>
+        <location filename="../../src/formeditor.cpp" line="351"/>
         <source>Enter arranger</source>
         <translation>Entrer le nom de l&apos;arrangeur</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="315"/>
+        <location filename="../../src/formeditor.cpp" line="347"/>
+        <location filename="../../src/formeditor.cpp" line="351"/>
         <source>Arranger</source>
         <translation>Arrangeur</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="322"/>
+        <location filename="../../src/formeditor.cpp" line="356"/>
+        <location filename="../../src/formeditor.cpp" line="360"/>
         <source>Enter copyright</source>
         <translation>Entrer le droit d&apos;auteur</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="322"/>
+        <location filename="../../src/formeditor.cpp" line="356"/>
+        <location filename="../../src/formeditor.cpp" line="360"/>
         <source>Copyright</source>
         <translation>Droit d&apos;auteur</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="327"/>
+        <location filename="../../src/formeditor.cpp" line="365"/>
+        <location filename="../../src/formeditor.cpp" line="371"/>
         <source>Enter year</source>
         <translation>Entrer l&apos;année</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="327"/>
+        <location filename="../../src/formeditor.cpp" line="365"/>
+        <location filename="../../src/formeditor.cpp" line="371"/>
         <source>Year</source>
         <translation>Année</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="332"/>
+        <location filename="../../src/formeditor.cpp" line="377"/>
+        <location filename="../../src/formeditor.cpp" line="381"/>
         <source>Enter key</source>
         <translation>Entrer la clé</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="332"/>
+        <location filename="../../src/formeditor.cpp" line="377"/>
+        <location filename="../../src/formeditor.cpp" line="381"/>
         <source>Key</source>
         <translation>Clé</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="337"/>
+        <location filename="../../src/formeditor.cpp" line="385"/>
+        <location filename="../../src/formeditor.cpp" line="389"/>
         <source>Enter duration</source>
         <translation>Entrer la durée</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="337"/>
+        <location filename="../../src/formeditor.cpp" line="385"/>
+        <location filename="../../src/formeditor.cpp" line="389"/>
         <source>Duration</source>
         <translation>Durée</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="342"/>
-        <location filename="../../src/formeditor.cpp" line="366"/>
-        <location filename="../../src/formeditor.cpp" line="371"/>
+        <location filename="../../src/formeditor.cpp" line="442"/>
+        <location filename="../../src/formeditor.cpp" line="500"/>
+        <location filename="../../src/formeditor.cpp" line="505"/>
         <source>Enter comment</source>
         <translation>Entrer un commentaire</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="342"/>
+        <location filename="../../src/formeditor.cpp" line="442"/>
         <source>Comment</source>
         <translation>Commentaire</translation>
     </message>
@@ -4763,17 +4856,18 @@ solo</translation>
         <translation type="vanished">Style</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="366"/>
+        <location filename="../../src/formeditor.cpp" line="500"/>
         <source>Comment italic</source>
         <translation>Commentaire en italique</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="371"/>
+        <location filename="../../src/formeditor.cpp" line="505"/>
         <source>Comment box</source>
         <translation>Commentaire en boîte</translation>
     </message>
     <message>
-        <location filename="../../src/formeditor.cpp" line="408"/>
+        <location filename="../../src/formeditor.cpp" line="540"/>
+        <location filename="../../src/formeditor.cpp" line="545"/>
         <source>Cover title</source>
         <translation>Titre de la couverture</translation>
     </message>
