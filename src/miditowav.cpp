@@ -140,7 +140,7 @@ bool MidiToWav::Convert(const QString &songName,
 
         process.setProgram("timidity");
         process.setArguments({
-            "-Ow",
+            "-OwM",
             "-o", wavPath,
             "-s",QString("%1").arg(DialogConfiguration::getDefaultSampleRate()),
             temporaryMidi
