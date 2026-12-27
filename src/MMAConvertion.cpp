@@ -33,6 +33,7 @@
 #include <QTemporaryFile>
 #include <QSettings>
 #include <QRegularExpression>
+#include <QRandomGenerator>
 #include <algorithm>
 #include "ui_mainwindow.h"
 #include <QDir>
@@ -58,6 +59,8 @@ struct MMAConversionContext
     QString tempo = "120";
     QString Defaultgroove;
     QString groove;
+    QString activeGroove;
+    QStringList grooveVariants;
 
     bool clickbegin = false;
     bool GrooveMade = false;
@@ -71,6 +74,7 @@ struct MMAConversionContext
     QStringList chorusPattern;
     QString fullSong;
     QMap<QString, int> grooveBaseVolumes;
+    QMap<QString, QMap<QString, int>> grooveVolumeCache;
 
     int measureCounter = 1;
     int verseNumber = 0;
@@ -97,6 +101,66 @@ struct GrooveFileLess
         return ra < rb;
     }
 };
+
+QStringList findGrooveVariants(const QString &grooveName)
+{
+    QString name = grooveName.trimmed();
+
+    if (name.endsWith(".mma", Qt::CaseInsensitive))
+        name.chop(4);
+
+    const int colon = name.indexOf(':');
+    if (colon < 0 || name.isEmpty())
+        return {};
+
+    const QString library = name.left(colon);
+    QString baseName = name.mid(colon + 1);
+
+    if (baseName.isEmpty())
+        return {};
+
+    const QChar suffix = baseName.back();
+    if (suffix < QLatin1Char('1') || suffix > QLatin1Char('4'))
+        return {};
+
+    baseName.chop(1);
+
+    const QString libraryPath =
+        QDir("/usr/share/mma/lib").filePath(library);
+
+    QStringList variants;
+
+    for (int number = 1; number <= 4; ++number)
+    {
+        const QString candidate =
+            baseName + QString::number(number);
+        const QString path =
+            QDir(libraryPath).filePath(candidate + ".mma");
+
+        if (QFileInfo::exists(path))
+            variants << library + ":" + candidate;
+    }
+
+    return variants;
+}
+
+QString chooseNextGroove(MMAConversionContext &ctx)
+{
+    if (ctx.grooveVariants.size() <= 1)
+        return ctx.activeGroove;
+
+    QStringList choices = ctx.grooveVariants;
+    choices.removeAll(ctx.activeGroove);
+
+    if (choices.isEmpty())
+        return ctx.activeGroove;
+
+    const int index =
+        QRandomGenerator::global()->bounded(static_cast<int>(choices.size()));
+
+    ctx.activeGroove = choices.at(index);
+    return ctx.activeGroove;
+}
 }
 
 QString MainWindow::makeSongFileName(const QString &title)
@@ -215,51 +279,68 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
 
 void MainWindow::writeVerseMix(MMAConversionContext &ctx, int verse)
 {
-            static const int chordLevels[] = {80, 100, 90};
-            static const int drumLevels[]  = {70, 100, 85};
+    const QString grooveName = ctx.activeGroove.isEmpty()
+                             ? ctx.groove
+                             : ctx.activeGroove;
 
-            int index = (verse - 1) % 3;
+    if (!ctx.grooveVolumeCache.contains(grooveName))
+    {
+        QMap<QString, QStringList> levels =
+            getMmaMixLevels(grooveName);
 
-            for (auto it = ctx.grooveBaseVolumes.cbegin();
-                 it != ctx.grooveBaseVolumes.cend(); ++it)
-            {
-                const QString track = it.key().toUpper();
+        QMap<QString, int> baseVolumes;
 
-                int factor = 100;
+        for (auto it = levels.cbegin(); it != levels.cend(); ++it)
+        {
+            if (it.value().isEmpty())
+                continue;
 
-                if (track.startsWith("CHORD"))
-                {
-                    factor = chordLevels[index];
-                }
-                else if (track.contains("TAMBOURINE"))
-                {
-                    static const int levels[] = {0, 0, 70};
-                    factor = levels[index];
-                }
-                else if (track.contains("CABASA"))
-                {
-                    static const int levels[] = {0, 60, 100};
-                    factor = levels[index];
-                }
-                else if (track.contains("CONGA"))
-                {
-                    static const int levels[] = {0, 50, 100};
-                    factor = levels[index];
-                }
-                else if (track.startsWith("DRUM"))
-                {
-                    factor = drumLevels[index];
-                }
+            bool ok = false;
+            const int volume = it.value().first().toInt(&ok);
 
-                int volume = it.value() * factor / 100;
+            if (ok)
+                baseVolumes.insert(it.key(), volume);
+        }
 
-                ctx.fullSong += it.key()
-                            + " Volume "
-                            + QString::number(volume)
-                            + "\n";
-            }
+        ctx.grooveVolumeCache.insert(grooveName, baseVolumes);
+    }
 
-            ctx.fullSong += "\n";
+    const QMap<QString, int> baseVolumes =
+        ctx.grooveVolumeCache.value(grooveName);
+
+    static const int chordLevels[] = {80, 100, 90};
+    static const int drumLevels[]  = {70, 100, 85};
+    static const int tambourineLevels[] = {0, 0, 70};
+    static const int cabasaLevels[] = {0, 60, 100};
+    static const int congaLevels[] = {0, 50, 100};
+
+    const int index = (verse - 1) % 3;
+
+    for (auto it = baseVolumes.cbegin(); it != baseVolumes.cend(); ++it)
+    {
+        const QString track = it.key().toUpper();
+        int factor = 100;
+
+        if (track.startsWith("CHORD"))
+            factor = chordLevels[index];
+        else if (track.contains("TAMBOURINE"))
+            factor = tambourineLevels[index];
+        else if (track.contains("CABASA"))
+            factor = cabasaLevels[index];
+        else if (track.contains("CONGA"))
+            factor = congaLevels[index];
+        else if (track.startsWith("DRUM"))
+            factor = drumLevels[index];
+
+        const int volume = it.value() * factor / 100;
+
+        ctx.fullSong += it.key()
+                     + " Volume "
+                     + QString::number(volume)
+                     + "\n";
+    }
+
+    ctx.fullSong += "\n";
 }
 
 QString MainWindow::normalizeChord(QString chord)
@@ -518,6 +599,7 @@ qDebug() << "GROOVE VOICE:"
         getMmaMixLevels(grooveName);
 
     ctx.grooveBaseVolumes.clear();
+    QMap<QString, int> baseVolumes;
 
     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
     {
@@ -528,8 +610,13 @@ qDebug() << "GROOVE VOICE:"
         int volume = it.value().first().toInt(&ok);
 
         if (ok)
+        {
             ctx.grooveBaseVolumes.insert(it.key(), volume);
+            baseVolumes.insert(it.key(), volume);
+        }
     }
+
+    ctx.grooveVolumeCache.insert(grooveName, baseVolumes);
 
     // Écriture des volumes dans AllGrooves
     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
@@ -659,6 +746,14 @@ void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
         }
         else
         {
+            if (ctx.grooveVariants.size() > 1)
+            {
+                const QString nextGroove = chooseNextGroove(ctx);
+
+                if (!nextGroove.isEmpty())
+                    ctx.fullSong += "Groove " + nextGroove + "\n\n";
+            }
+
             ctx.fullSong +=
                 QString("MidiMark VERSE_%1\n").arg(ctx.verseNumber);
 
@@ -746,7 +841,9 @@ void MainWindow::flushSong(MMAConversionContext &ctx)
     // Groove de fin.
     if (!ctx.lastChordOfSong.isEmpty())
     {
-        QString endGrooveKey = grov;
+        QString endGrooveKey = ctx.activeGroove.isEmpty()
+                             ? grov
+                             : ctx.activeGroove;
         endGrooveKey.replace(':', '/');
 
         QString endGroove =
@@ -952,7 +1049,12 @@ bool MainWindow::ConvertSongToMMA(const QStringList &lines,
     }
 
     if (ctx.groove.isEmpty())
-    ctx.groove = ctx.Defaultgroove;
+        ctx.groove = ctx.Defaultgroove;
+
+    ctx.activeGroove = ctx.groove;
+    ctx.grooveVariants = findGrooveVariants(ctx.groove);
+
+    qDebug() << "GROOVE VARIANTS:" << ctx.grooveVariants;
 
     // Initialise le tempo et la signature.
     // ctx.out << "Tempo " << ctx.tempo << "\n";
