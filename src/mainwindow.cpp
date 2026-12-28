@@ -1145,159 +1145,9 @@ void MainWindow::Display(QString str)
     ui->textEditCho3File->find(str,flag);
 }
 
-
 void MainWindow::ConvertInMMAFiles()
 {
     QSettings s;
-
-    const QString libPath = "/usr/share/mma/lib";
-    QStringList mmagrooveFiles;
-
-    QDirIterator it(libPath,
-                    QStringList() << "*.mma",
-                    QDir::Files,
-                    QDirIterator::Subdirectories);
-
-    while (it.hasNext())
-        mmagrooveFiles << it.next();
-
-    // std::sort(mmagrooveFiles.begin(), mmagrooveFiles.end(),
-    //           GrooveFileLess{libPath});
-
-    static const QRegularExpression defGrooveRx(
-        R"(^\s*DefGroove\s+([^\s/]+))",
-        QRegularExpression::CaseInsensitiveOption);
-
-    static const QRegularExpression variantRx(
-        R"(^(.*?)([1-4])$)");
-
-    static const QRegularExpression endNameRx(
-        R"((?:END(?:ING)?[A-Z0-9]*|FILL[A-Z0-9]*)$)",
-        QRegularExpression::CaseInsensitiveOption);
-
-    struct GrooveInfo
-    {
-        QString name;
-        QString library;
-        QString groove;
-        QString family;
-        int variant = 0;
-        QString ending;
-    };
-
-    QMap<QString, GrooveInfo> grooves;
-    QMap<QString, QString> endings;
-
-    for (const QString &grooveFileName : mmagrooveFiles)
-    {
-        QFile grooveFile(grooveFileName);
-
-        if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text))
-            continue;
-
-        QString relativePath =
-            QDir(libPath).relativeFilePath(grooveFileName);
-
-        relativePath.chop(4);
-        relativePath.replace(QDir::separator(), '/');
-
-        const QString library = relativePath.section('/', 0, 0);
-
-        QTextStream in(&grooveFile);
-
-        while (!in.atEnd())
-        {
-            const QString line = in.readLine().trimmed();
-            const auto match = defGrooveRx.match(line);
-
-            if (!match.hasMatch())
-                continue;
-
-            const QString grooveName = match.captured(1);
-            const QString key = relativePath + ":" + grooveName;
-
-            if (endNameRx.match(grooveName).hasMatch())
-            {
-                if (!endings.contains(relativePath))
-                    endings.insert(relativePath, grooveName);
-
-                continue;
-            }
-
-            if (grooves.contains(key))
-                continue;
-
-            GrooveInfo info;
-
-            info.name = library + ":" + grooveName;
-            info.library = library;
-            info.groove = grooveName;
-
-            const auto variantMatch = variantRx.match(grooveName);
-
-            if (variantMatch.hasMatch())
-            {
-                info.family = variantMatch.captured(1);
-                info.variant = variantMatch.captured(2).toInt();
-            }
-            else
-            {
-                info.family = grooveName;
-                info.variant = 0;
-            }
-
-            grooves.insert(key, info);
-        }
-    }
-
-    // Associate les grooves de fin aux grooves principaux.
-    for (auto it = grooves.begin(); it != grooves.end(); ++it)
-    {
-        const QString key = it.key();
-        const QString relativePath = key.section(':', 0, 0);
-
-        if (endings.contains(relativePath))
-            it.value().ending = endings.value(relativePath);
-    }
-
-    QSqlQuery query;
-
-    if (!query.exec("DELETE FROM MMAGrooves"))
-    {
-        qWarning() << "Cannot clear MMAGrooves:"
-                   << query.lastError().text();
-    }
-    else
-    {
-        if (!query.prepare(
-                "INSERT INTO MMAGrooves "
-                "(Name, Library, Groove, Family, Variant, Ending) "
-                "VALUES (:name, :library, :groove, :family, "
-                ":variant, :ending)"))
-        {
-            qWarning() << "Cannot prepare MMAGrooves insert:"
-                       << query.lastError().text();
-        }
-        else
-        {
-            for (auto it = grooves.cbegin(); it != grooves.cend(); ++it)
-            {
-                query.bindValue(":name", it.value().name);
-                query.bindValue(":library", it.value().library);
-                query.bindValue(":groove", it.value().groove);
-                query.bindValue(":family", it.value().family);
-                query.bindValue(":variant", it.value().variant);
-                query.bindValue(":ending", it.value().ending);
-
-                if (!query.exec())
-                {
-                    qWarning() << "Cannot insert groove:"
-                               << it.value().name
-                               << query.lastError().text();
-                }
-            }
-        }
-    }
 
     if (QMenu *menu = ui->actionBuild_MMA_files->parent()
                      ? qobject_cast<QMenu *>(ui->actionBuild_MMA_files->parent())
@@ -1408,6 +1258,268 @@ void MainWindow::ConvertInMMAFiles()
 
     ui->stackedWidget->setCurrentIndex(menuindex);
 }
+
+// void MainWindow::ConvertInMMAFiles()
+// {
+//     QSettings s;
+
+//     const QString libPath = "/usr/share/mma/lib";
+//     QStringList mmagrooveFiles;
+
+//     QDirIterator it(libPath,
+//                     QStringList() << "*.mma",
+//                     QDir::Files,
+//                     QDirIterator::Subdirectories);
+
+//     while (it.hasNext())
+//         mmagrooveFiles << it.next();
+
+//     // std::sort(mmagrooveFiles.begin(), mmagrooveFiles.end(),
+//     //           GrooveFileLess{libPath});
+
+//     static const QRegularExpression defGrooveRx(
+//         R"(^\s*DefGroove\s+([^\s/]+))",
+//         QRegularExpression::CaseInsensitiveOption);
+
+//     static const QRegularExpression variantRx(
+//         R"(^(.*?)([1-4])$)");
+
+//     static const QRegularExpression endNameRx(
+//         R"((?:END(?:ING)?[A-Z0-9]*|FILL[A-Z0-9]*)$)",
+//         QRegularExpression::CaseInsensitiveOption);
+
+//     struct GrooveInfo
+//     {
+//         QString name;
+//         QString library;
+//         QString groove;
+//         QString family;
+//         int variant = 0;
+//         QString ending;
+//     };
+
+//     QMap<QString, GrooveInfo> grooves;
+//     QMap<QString, QString> endings;
+
+//     for (const QString &grooveFileName : mmagrooveFiles)
+//     {
+//         QFile grooveFile(grooveFileName);
+
+//         if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text))
+//             continue;
+
+//         QString relativePath =
+//             QDir(libPath).relativeFilePath(grooveFileName);
+
+//         relativePath.chop(4);
+//         relativePath.replace(QDir::separator(), '/');
+
+//         const QString library = relativePath.section('/', 0, 0);
+
+//         QTextStream in(&grooveFile);
+
+//         while (!in.atEnd())
+//         {
+//             const QString line = in.readLine().trimmed();
+//             const auto match = defGrooveRx.match(line);
+
+//             if (!match.hasMatch())
+//                 continue;
+
+//             const QString grooveName = match.captured(1);
+//             const QString key = relativePath + ":" + grooveName;
+
+//             if (endNameRx.match(grooveName).hasMatch())
+//             {
+//                 if (!endings.contains(relativePath))
+//                     endings.insert(relativePath, grooveName);
+
+//                 continue;
+//             }
+
+//             if (grooves.contains(key))
+//                 continue;
+
+//             GrooveInfo info;
+
+//             info.name = library + ":" + grooveName;
+//             info.library = library;
+//             info.groove = grooveName;
+//             const auto variantMatch = variantRx.match(grooveName);
+
+//             if (variantMatch.hasMatch())
+//             {
+//                 info.family = variantMatch.captured(1);
+//                 info.variant = variantMatch.captured(2).toInt();
+//             }
+//             else
+//             {
+//                 info.family = grooveName;
+//                 info.variant = 0;
+//             }
+
+//             grooves.insert(key, info);
+//         }
+//     }
+
+//     // Associate les grooves de fin aux grooves principaux.
+//     for (auto it = grooves.begin(); it != grooves.end(); ++it)
+//     {
+//         const QString key = it.key();
+//         const QString relativePath = key.section(':', 0, 0);
+
+//         if (endings.contains(relativePath))
+//             it.value().ending = endings.value(relativePath);
+//     }
+
+//     QSqlQuery query;
+
+//     if (!query.exec("DELETE FROM MMAGrooves"))
+//     {
+//         qWarning() << "Cannot clear MMAGrooves:"
+//                    << query.lastError().text();
+//     }
+//     else
+//     {
+//         if (!query.prepare(
+//                 "INSERT INTO MMAGrooves "
+//                 "(Name, Library, Groove, Family, Variant, Ending) "
+//                 "VALUES (:name, :library, :groove, :family, "
+//                 ":variant, :ending)"))
+//         {
+//             qWarning() << "Cannot prepare MMAGrooves insert:"
+//                        << query.lastError().text();
+//         }
+//         else
+//         {
+//             for (auto it = grooves.cbegin(); it != grooves.cend(); ++it)
+//             {
+//                 query.bindValue(":name", it.value().name);
+//                 query.bindValue(":library", it.value().library);
+//                 query.bindValue(":groove", it.value().groove);
+//                 query.bindValue(":family", it.value().family);
+//                 query.bindValue(":variant", it.value().variant);
+//                 query.bindValue(":ending", it.value().ending);
+
+//                 if (!query.exec())
+//                 {
+//                     qWarning() << "Cannot insert groove:"
+//                                << it.value().name
+//                                << query.lastError().text();
+//                 }
+//             }
+//         }
+//     }
+
+//     if (QMenu *menu = ui->actionBuild_MMA_files->parent()
+//                      ? qobject_cast<QMenu *>(ui->actionBuild_MMA_files->parent())
+//                      : nullptr)
+//         menu->hide();
+
+//     int menuindex = ui->stackedWidget->currentIndex();
+//     ui->stackedWidget->setCurrentIndex(6);
+//     ui->stackedWidget->show();
+
+//     QApplication::processEvents();
+
+//     QStringList lines =
+//         ui->textEditCho3File->document()->toPlainText().split('\n');
+
+//     static const QRegularExpression titleRe("^\\{title:(.*?) *\\}$");
+
+//     const QString directoryName =
+//         s.value("DestinationDirectoryMMAFiles").toString();
+
+//     QStringList songLines;
+
+//     for (const QString &line : lines)
+//     {
+//         const QString trimmed = line.trimmed();
+
+//         if (titleRe.match(trimmed).hasMatch())
+//         {
+//             if (!songLines.isEmpty()
+//                 && titleRe.match(songLines.first().trimmed()).hasMatch())
+//             {
+//                 const QString title =
+//                     titleRe.match(songLines.first().trimmed())
+//                         .captured(1).trimmed();
+
+//                 QString songname = makeSongFileName(title);
+
+//                 const QString fileName =
+//                     directoryName + "/" + songname + "/" + songname + ".mma";
+
+//                 QDir().mkpath(directoryName + "/" + songname);
+
+//                 if (!ConvertSongToMMA(songLines, fileName, s))
+//                     qWarning() << "Cannot convert song:" << title;
+//             }
+
+//             songLines.clear();
+//         }
+
+//         songLines << line;
+//     }
+
+//     if (!songLines.isEmpty()
+//         && titleRe.match(songLines.first().trimmed()).hasMatch())
+//     {
+//         const QString title =
+//             titleRe.match(songLines.first().trimmed())
+//                 .captured(1).trimmed();
+
+//         QString songname = makeSongFileName(title);
+
+//         const QString fileName =
+//             directoryName + "/" + songname + "/" + songname + ".mma";
+
+//         QDir().mkpath(directoryName + "/" + songname);
+
+//         if (!ConvertSongToMMA(songLines, fileName, s))
+//             qWarning() << "Cannot convert song:" << title;
+//     }
+
+//     if (s.value("ShowMMADirectory").toBool())
+//     {
+//         QMessageBox msg(this);
+
+//         msg.setText(tr("Your MMA import files are located in %1 directory")
+//                         .arg(DialogConfiguration::getDirectoryMMA()));
+
+//         msg.setStandardButtons(QMessageBox::Ok);
+
+//         QCheckBox dontask(tr("Don't ask"));
+//         msg.setCheckBox(&dontask);
+
+//         if (msg.exec() == QMessageBox::Ok)
+//         {
+//             if (dontask.isChecked())
+//                 s.setValue("ShowMMADirectory", false);
+//         }
+//     }
+
+//     if (s.value("ShowDirectory").toBool())
+//     {
+//         QMessageBox msg(this);
+
+//         msg.setText(tr("Your MMA import files are located in %1 directory")
+//                         .arg(DialogConfiguration::getDirectoryMMA()));
+
+//         msg.setStandardButtons(QMessageBox::Ok);
+
+//         QCheckBox dontask(tr("Don't ask"));
+//         msg.setCheckBox(&dontask);
+
+//         if (msg.exec() == QMessageBox::Ok)
+//         {
+//             if (dontask.isChecked())
+//                 s.setValue("ShowMMADirectory", false);
+//         }
+//     }
+
+//     ui->stackedWidget->setCurrentIndex(menuindex);
+// }
 
 
 

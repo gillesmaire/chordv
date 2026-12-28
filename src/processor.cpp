@@ -160,7 +160,9 @@ void Processor::run()
         }
         else if ( line.contains(StyleRex,&StyleREXMatch))
         {
-            setStyle(StyleREXMatch.captured(1));
+            m_explicitStyle = StyleREXMatch.captured(1).trimmed();
+            setStyle(m_explicitStyle);
+            
         }
         
         else if ( line.contains(ComposerRex,&ComposerRexMatch))
@@ -281,6 +283,7 @@ void Processor::run()
 
             PrintPageSubtitle();
             displayChordsForSong();
+            m_explicitStyle.clear();
             displayLyrics();
             m_nbrealpages++;
             displayPageTitle(TitleREXMatch.captured(1));
@@ -357,6 +360,7 @@ void Processor::run()
     }
 
 PrintPageSubtitle();
+m_explicitStyle.clear();
 doChords();
 
 displayChordsForSong();

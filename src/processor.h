@@ -445,6 +445,7 @@ protected:
     QString m_duration;
     QString m_key;
     QString m_style;
+    QString m_explicitStyle;
     int m_year=0;
     QString m_composer;
     QString m_artist;

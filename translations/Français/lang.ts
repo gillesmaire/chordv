@@ -4334,7 +4334,7 @@ Dans le répertoire %2
     <message>
         <location filename="../../src/MMAConvertion.cpp" line="1046"/>
         <source>// If you want to modify this file rename it</source>
-        <translation>// Il est sonsillé de le renommer si vous le modifiez</translation>
+        <translation>// Il est conseillé de le renommer si vous le modifiez</translation>
     </message>
     <message>
         <location filename="../../src/MMAConvertion.cpp" line="1047"/>

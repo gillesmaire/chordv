@@ -205,13 +205,50 @@ void ProcessorChord::displayBpm()
     m_line=m_uiconfig->spuPageHeight->getPdfU()-m_uiconfig->spuVerticalMargin->getPdfU()
                                                  -m_uiconfig->toolButtonTitleFont->getFont().pointSize()
                                                  -m_uiconfig->toolButtonSubtitleFont->getFont().pointSize()+4;
-    Text(m_document,tr("  Time : %1").arg(m_time),m_uiconfig->spuHorizontalMargin->getPdfU(),
+    Text(m_document,tr("Time : %1").arg(m_time),m_uiconfig->spuHorizontalMargin->getPdfU(),
          m_line,
          m_uiconfig->toolButtonSubtitleFont,left);
-    Text(m_document,tr("Tempo : %1  ").arg(m_tempo),m_uiconfig->spuPageWidth->getPdfU()-m_uiconfig->toolButtonTitleFont->getFont().pointSize()
-                                                 -m_uiconfig->toolButtonSubtitleFont->getFont().pointSize(),
-         m_line,
+    Text(m_document,tr("Tempo : %1  ").arg(m_tempo),m_uiconfig->spuPageWidth->getPdfU()
+    - m_uiconfig->spuHorizontalMargin->getPdfU()+3,
+          m_line,
          m_uiconfig->toolButtonSubtitleFont,right);
+    QString groove = m_explicitStyle.trimmed();
+
+    if (!groove.isEmpty())
+    {
+    int separator = groove.indexOf(':');
+    if (separator >= 0)
+        groove = groove.mid(separator + 1);
+
+    Text(m_document, groove,
+         m_uiconfig->spuPageWidth->getPdfU() / 2,
+         m_line,
+         m_uiconfig->toolButtonSubtitleFont,
+         center);
+    }
+         
+    //  QString groove;
+    // QRegularExpression reStyle("^Style:\\s*(.*)$");
+
+    // for (const QString &line : m_BufLyrics)
+    // {
+    //     QRegularExpressionMatch match = reStyle.match(line);
+    //     if (match.hasMatch())
+    //     {
+    //         groove = match.captured(1).trimmed();
+    //         break;
+    //     }
+    // }
+
+    // int separator = groove.indexOf(':');
+    // if (separator >= 0)
+    //     groove = groove.mid(separator + 1);
+
+    // Text(m_document, groove,
+    //      m_uiconfig->spuPageWidth->getPdfU() / 2,
+    //      m_line,
+    //      m_uiconfig->toolButtonSubtitleFont,
+    //      center);
     m_line-= 2* m_uiconfig->toolButtonTitleFont->getFont().pointSize();
     m_line-=  m_uiconfig->toolButtonSubtitleFont->getFont().pointSize();
 
