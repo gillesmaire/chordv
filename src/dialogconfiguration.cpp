@@ -16,6 +16,9 @@
 #include <QMessageBox>
 #include <QFile>
 #include <QStandardPaths>
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include <QSqlError>
 
 DialogConfiguration::DialogConfiguration(QWidget *parent) :
     QDialog(parent),
@@ -45,7 +48,6 @@ DialogConfiguration::DialogConfiguration(QWidget *parent) :
     connect (ui->toolButtonMMAGrooveDirectory,SIGNAL(clicked(bool)),this,SLOT(SetDirectoryGrooveMMA()));
     connect (ui->checkBoxGetJjazzLabShowDir,SIGNAL(clicked(bool)),this,SLOT(setJjazzLabShowDir()));
     connect (ui->checkBoxMMAExportShowDir,SIGNAL(clicked(bool)),this,SLOT(setMMAShowDir()));
-    connect (ui->pushButtonGenerateEndOfGroove,SIGNAL(clicked(bool)),this,SLOT(GenerateEndOfGroove()));
     connect (ui->checkBoxMarkDownExportShowDir,SIGNAL(clicked(bool)),this,SLOT(setDirectoryMarkDown()));
     connect (ui->pushButtonInstallNewGroove,SIGNAL(clicked(bool)),this,SLOT(PersonnalGrooveLoad()));
     connect (ui->comboBoxSampleRate,SIGNAL(currentIndexChanged(int)),this,SLOT(setSampleRate(int)));
@@ -437,123 +439,13 @@ void DialogConfiguration::InternalPDFStatus(int status)
 }
 
 
-
-
-
-
-void DialogConfiguration::GenerateEndOfGroove()
-{
-
-    
-    QDir root(ui->lineEditGrooveDirectory->text());
-
-    if (!root.exists())
-        return;
-
-    QMap<QString,QString> entries;
-
-    QDirIterator it(
-        root.absolutePath(),
-        QStringList() << "*.mma",
-        QDir::Files,
-        QDirIterator::Subdirectories
-    );
-
-    const QRegularExpression defGrooveRx(
-        R"(^\s*DefGroove\s+([^\s]+))",
-        QRegularExpression::CaseInsensitiveOption
-    );
-
-    const QRegularExpression endingNameRx(
-        R"((End[0-9]*|End[A-Z]|Ending[A-Z0-9]*|Outro[A-Z0-9]*)$)",
-        QRegularExpression::CaseInsensitiveOption
-    );
-
-    while (it.hasNext())
-    {
-        const QString fileName = it.next();
-
-        QFile file(fileName);
-
-        if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
-            continue;
-
-        QTextStream stream(&file);
-
-        QString sectionEnding;
-        QString suffixEnding;
-
-        bool inEndingSection = false;
-
-        while (!stream.atEnd())
-        {
-            const QString line = stream.readLine().trimmed();
-
-            // Repérage des sections de fin
-            if (line.startsWith("///"))
-            {
-                const QString heading = line.mid(3).trimmed();
-
-                inEndingSection =
-                    heading.startsWith("Ending", Qt::CaseInsensitive) ||
-                    heading.startsWith("Outro", Qt::CaseInsensitive);
-            }
-
-            // Recherche des définitions de grooves
-            const QRegularExpressionMatch match =
-                defGrooveRx.match(line);
-
-            if (!match.hasMatch())
-                continue;
-
-            const QString grooveName = match.captured(1);
-
-            // Priorité aux grooves déclarés dans une section Ending/Outro
-            if (inEndingSection && sectionEnding.isEmpty())
-                sectionEnding = grooveName;
-
-            // Recherche par suffixe si aucune section n'est identifiée
-            if (suffixEnding.isEmpty() &&
-                endingNameRx.match(grooveName).hasMatch())
-            {
-                suffixEnding = grooveName;
-            }
-        }
-
-        file.close();
-
-        // Une seule fin par fichier
-        const QString ending =
-            !sectionEnding.isEmpty() ? sectionEnding : suffixEnding;
-
-        if (ending.isEmpty())
-            continue;
-
-        // Chemin relatif sans extension
-        const QString relativePath = root.relativeFilePath(fileName);
-        const QFileInfo info(relativePath);
-
-        QString grooveFile = info.completeBaseName();
-
-        if (info.path() != ".")
-            grooveFile = info.path() + "/" + grooveFile;
-
-       // entries.append(grooveFile + ":" + ending);
-       qDebug()<<grooveFile<<ending;
-    }
-
-    // Enregistrement dans QSettings
-    QSettings settings;
-  //  settings.setValue("MMA/EndOfGroove", entries);
-    settings.sync();
-}
-
-
 void DialogConfiguration::PersonnalGrooveLoad()
 {
     QSettings settings;
+
     QString lastDirectory = settings.value(
-    "General/LastGrooveDirectory", QDir::homePath()).toString();
+        "General/LastGrooveDirectory", QDir::homePath()).toString();
+
     QString fileName = QFileDialog::getOpenFileName(
         this,
         tr("Select a groove"),
@@ -563,6 +455,9 @@ void DialogConfiguration::PersonnalGrooveLoad()
 
     if (fileName.isEmpty())
         return;
+
+    settings.setValue("General/LastGrooveDirectory",
+                      QFileInfo(fileName).absolutePath());
 
     QFileInfo fileInfo(fileName);
     QString grooveName = fileInfo.completeBaseName();
@@ -595,19 +490,39 @@ void DialogConfiguration::PersonnalGrooveLoad()
         return;
     }
 
-    settings.beginGroup("GrooveCategories");
+    QSqlDatabase db = QSqlDatabase::database();
 
-    QStringList grooves = settings.value("custom-groove").toStringList();
-
-    QString grooveId = "personal/" + grooveName;
-
-    if (!grooves.contains(grooveId))
+    if (!db.isOpen())
     {
-        grooves.append(grooveId);
-        settings.setValue(tr("Customs grooves"), grooves);
+        QFile::remove(destinationFile);
+
+        QMessageBox::critical(this, tr("Groove"),
+                              tr("Database is not available."));
+        return;
     }
 
-    settings.endGroup();
+    QSqlQuery query(db);
+
+    query.prepare(
+        "INSERT INTO MMAGrooves "
+        "(Name, Library, Groove, Family, Variant, Ending) "
+        "VALUES (:name, :library, :groove, :family, 0, '')"
+    );
+
+    query.bindValue(":name", "personal:" + grooveName);
+    query.bindValue(":library", "personal");
+    query.bindValue(":groove", grooveName);
+    query.bindValue(":family", grooveName);
+
+    if (!query.exec())
+    {
+        QFile::remove(destinationFile);
+
+        QMessageBox::critical(this, tr("Groove"),
+                              tr("Unable to register the groove in the database:\n%1")
+                              .arg(query.lastError().text()));
+        return;
+    }
 
     QMessageBox::information(this, tr("Groove"),
                              tr("Groove successfully installed."));

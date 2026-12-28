@@ -560,9 +560,9 @@ p, li { white-space: pre-wrap; }
         <location filename="../../src/dialogconfiguration.ui" line="182"/>
         <location filename="../../src/dialogconfiguration.ui" line="766"/>
         <location filename="../../src/dialogconfiguration.ui" line="791"/>
-        <location filename="../../src/dialogconfiguration.ui" line="967"/>
-        <location filename="../../src/dialogconfiguration.ui" line="988"/>
-        <location filename="../../src/dialogconfiguration.ui" line="1068"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1000"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1021"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1101"/>
         <source>...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -817,173 +817,196 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="825"/>
-        <source>Generate EndOfGroove File</source>
+        <location filename="../../src/dialogconfiguration.ui" line="819"/>
+        <source>Sample Rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.ui" line="827"/>
+        <source>44Khz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../src/dialogconfiguration.ui" line="832"/>
+        <source>48Khz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.ui" line="837"/>
+        <source>96khz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.ui" line="865"/>
         <source>Install new groove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="841"/>
+        <location filename="../../src/dialogconfiguration.ui" line="874"/>
         <source>Add click at begining of songs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="857"/>
+        <location filename="../../src/dialogconfiguration.ui" line="890"/>
         <source>Default Chord instrument</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="884"/>
+        <location filename="../../src/dialogconfiguration.ui" line="917"/>
         <source>Default Bass Instrument</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="940"/>
+        <location filename="../../src/dialogconfiguration.ui" line="973"/>
         <source>Markdown export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="948"/>
+        <location filename="../../src/dialogconfiguration.ui" line="981"/>
         <source>Split in separate files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="957"/>
+        <location filename="../../src/dialogconfiguration.ui" line="990"/>
         <source>Destination directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="978"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1011"/>
         <source>Directory layout/partials/sidebar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1020"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1053"/>
         <source>JJazLab Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1058"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1091"/>
         <source>Directory to export JJazzLab files :</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="848"/>
-        <location filename="../../src/dialogconfiguration.ui" line="997"/>
-        <location filename="../../src/dialogconfiguration.ui" line="1077"/>
+        <location filename="../../src/dialogconfiguration.ui" line="881"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1030"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1110"/>
         <source>Show message with location of files after generation </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1115"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1148"/>
         <source>Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1124"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1157"/>
         <source>Open last file on start </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1191"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1224"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.ui" line="1181"/>
+        <location filename="../../src/dialogconfiguration.ui" line="1214"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="83"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="90"/>
         <source>Choose the directory where JJazzLibfiles are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="102"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="109"/>
         <source>Choose the directory where MMA files are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="127"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="134"/>
         <source>Choose the directory where MMA Grooves files are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="140"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="147"/>
         <source>Choose the directory where markdownfiles are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="182"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="197"/>
         <source>Choose the directory where musicfiles are stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="260"/>
-        <location filename="../../src/dialogconfiguration.cpp" line="278"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="275"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="293"/>
         <source>Format Export Chord (*.fec)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="261"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="276"/>
         <source>Choose file to get format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="280"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="295"/>
         <source>Choose file to save format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="296"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="311"/>
         <source>Choose PDF Reader program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="544"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="451"/>
         <source>Select a groove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="546"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="453"/>
         <source>MMA grooves (*.mma)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="561"/>
-        <location filename="../../src/dialogconfiguration.cpp" line="571"/>
-        <location filename="../../src/dialogconfiguration.cpp" line="578"/>
-        <location filename="../../src/dialogconfiguration.cpp" line="597"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="471"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="481"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="488"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="499"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="521"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="527"/>
         <source>Groove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="562"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="472"/>
         <source>Unable to create the destination directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="572"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="482"/>
         <source>This groove is already installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="579"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="489"/>
         <source>Unable to copy the groove.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="592"/>
-        <source>Customs grooves</source>
+        <location filename="../../src/dialogconfiguration.cpp" line="500"/>
+        <source>Database is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/dialogconfiguration.cpp" line="598"/>
+        <location filename="../../src/dialogconfiguration.cpp" line="522"/>
+        <source>Unable to register the groove in the database:
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/dialogconfiguration.cpp" line="528"/>
         <source>Groove successfully installed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2830,7 +2853,7 @@ Box</source>
     </message>
     <message>
         <location filename="../../src/mainwindow.ui" line="353"/>
-        <location filename="../../src/mainwindow.cpp" line="980"/>
+        <location filename="../../src/mainwindow.cpp" line="985"/>
         <source>&lt; ESCAPE &gt;  to abort monitoring window
 &lt; PAUSE&gt; to pause unpause</source>
         <translation type="unfinished"></translation>
@@ -3331,117 +3354,117 @@ Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="81"/>
+        <location filename="../../src/mainwindow.cpp" line="84"/>
         <source>Last Projects</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="171"/>
+        <location filename="../../src/mainwindow.cpp" line="174"/>
         <source>Songs list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="179"/>
+        <location filename="../../src/mainwindow.cpp" line="182"/>
         <source>%1 does&apos;nt exit. Bye !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="211"/>
+        <location filename="../../src/mainwindow.cpp" line="216"/>
         <source>Buffer as changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="211"/>
+        <location filename="../../src/mainwindow.cpp" line="216"/>
         <source>Do you want to save ? </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="276"/>
+        <location filename="../../src/mainwindow.cpp" line="281"/>
         <source>Open text file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="276"/>
+        <location filename="../../src/mainwindow.cpp" line="281"/>
         <source>cho3 file(*.cho3)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="332"/>
+        <location filename="../../src/mainwindow.cpp" line="337"/>
         <source>La la song</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="364"/>
+        <location filename="../../src/mainwindow.cpp" line="369"/>
         <source>Cannot open file : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="424"/>
+        <location filename="../../src/mainwindow.cpp" line="429"/>
         <source>Open conf file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="489"/>
+        <location filename="../../src/mainwindow.cpp" line="494"/>
         <source>Save project as</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="489"/>
+        <location filename="../../src/mainwindow.cpp" line="494"/>
         <source>(*.chop)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="492"/>
+        <location filename="../../src/mainwindow.cpp" line="497"/>
         <source>File is not saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="492"/>
+        <location filename="../../src/mainwindow.cpp" line="497"/>
         <source>You have set an empty file name, the file is not saved !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="659"/>
+        <location filename="../../src/mainwindow.cpp" line="664"/>
         <source>Conversion done for : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="665"/>
+        <location filename="../../src/mainwindow.cpp" line="670"/>
         <source>Problem !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="721"/>
+        <location filename="../../src/mainwindow.cpp" line="726"/>
         <source>Cannot write file : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="727"/>
+        <location filename="../../src/mainwindow.cpp" line="732"/>
         <source>%1 file exported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="941"/>
+        <location filename="../../src/mainwindow.cpp" line="946"/>
         <source>No title selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="941"/>
+        <location filename="../../src/mainwindow.cpp" line="946"/>
         <source>You must select a title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="978"/>
+        <location filename="../../src/mainwindow.cpp" line="983"/>
         <source>&lt; ESCAPE &gt;  to abort monitoring window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1068"/>
+        <location filename="../../src/mainwindow.cpp" line="1073"/>
         <source>Selected song formated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1076"/>
+        <location filename="../../src/mainwindow.cpp" line="1081"/>
         <source>Whole song formated</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3456,63 +3479,75 @@ Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="849"/>
+        <location filename="../../src/MMAConvertion.cpp" line="953"/>
         <source>MIDI to WAV convertion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="850"/>
-        <source>The files %1 have been generated
-inside the %2.</source>
+        <location filename="../../src/MMAConvertion.cpp" line="571"/>
+        <source>// If you change this groove, the following lines will be recalculated.
+</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="937"/>
+        <location filename="../../src/MMAConvertion.cpp" line="572"/>
+        <source>// Feel free to change the instrument names here without changing </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/MMAConvertion.cpp" line="954"/>
+        <source>The files %1 have been generated
+inside the %2 directory
+ in %3 Hz .</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/MMAConvertion.cpp" line="1041"/>
         <source>// Generated by ChordV
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="938"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1042"/>
         <source>// SongName </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="939"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1043"/>
         <source>// Title </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="940"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1044"/>
         <source>// *** IMPORTANT **** </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="941"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1045"/>
         <source>// This file is generated automatically)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="942"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1046"/>
         <source>// If you want to modify this file rename it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="943"/>
+        <location filename="../../src/MMAConvertion.cpp" line="1047"/>
         <source>// On the next generation all your modifications will be lost !</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/MMAConvertion.cpp" line="1179"/>
-        <location filename="../../src/MMAConvertion.cpp" line="1191"/>
+        <location filename="../../src/mainwindow.cpp" line="1375"/>
+        <location filename="../../src/mainwindow.cpp" line="1394"/>
         <source>Your MMA import files are located in %1 directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../src/mainwindow.cpp" line="1380"/>
+        <location filename="../../src/mainwindow.cpp" line="1399"/>
         <location filename="../../src/MarkDownConvertion.cpp" line="129"/>
         <location filename="../../src/JazzLabConvertion.cpp" line="214"/>
-        <location filename="../../src/MMAConvertion.cpp" line="1182"/>
-        <location filename="../../src/MMAConvertion.cpp" line="1194"/>
         <source>Don&apos;t ask</source>
         <translation type="unfinished"></translation>
     </message>

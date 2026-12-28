@@ -44,21 +44,13 @@ private slots:
     bool getMarkDownShowDir();
     void setDefaultBassInstrument();
     void setDefaultChordInstrument();
-
-    
     void setDirectoryJjazzLib();
     bool getJjazzLabShowDir();
     void setJjazzLabShowDir();
-
-
     void setDirectoryMMA();
     bool getMMAShowDir();
     void setMMAShowDir();
-
     void SetDirectoryGrooveMMA();
-
-    void GenerateEndOfGroove();
-
     void setSampleRate(int val);
 
 private:

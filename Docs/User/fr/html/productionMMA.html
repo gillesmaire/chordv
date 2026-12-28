@@ -177,14 +177,16 @@
 <p>ChordV par est cabable de générer des accompagnements musicaux grâce
 au système MMA.</p>
 <p>MMA est un langage permettant de produire une orchestration au format
-MIDI et ce logiciel développé par le canadien Bob van der Pel. Le projet
-est disponible à l’addresse <a href="melloword.ca/mma">MMA</a> mais il
-n’est pas nécessaire de le connaître pour l’utiliser dans ChordV.</p>
+MIDI, langage développé par le Canadien Bob van der Pel. Le projet est
+disponible à l’addresse <a href="melloword.ca/mma">MMA</a> mais il n’est
+pas nécessaire de le connaître pour l’utiliser dans ChordV.</p>
 <p>Une documentation en langue française est disponible à l’adresse
 https://github.com/gillesmaire/MMAGMA/tag/LastRelease</p>
-<p>MMA utilise des Grooves et des accords. Les accords sont disponibles
-dans chordV et la balise Style vous permet d’appeler un des nombreux
-styles musicaux fournis par MMA.</p>
+<p>MMA utilise des Grooves qui sont des styles musicaux et des accords.
+Les accords sont disponibles dans chordV et la balise Style vous permet
+d’appeler un des nombreux styles musicaux fournis par MMA.</p>
+<p>Vous pouvez également créer vos propres styles musicaux mais cela
+nécessite quelques connaissance en MMA.</p>
 <p>Ceux qui étudieront MMA ou qui demanderont à certaines IA d’écrire
 leur propre groove MMA pourront les ajouter facilement au logiciel.</p>
 <p>Avant démarrer il est important d’installer MMA.</p>
@@ -261,8 +263,8 @@ sélectionné le style MMA casio/popshuffle1</li>
 styles MMA disponibles</li>
 <li>Il faut vraiment laisser une ligne blanche en chaque couplet pour
 que la répétition des couplets s’opèrent.</li>
-<li>Si vous n’avez pas de balise {style:casio/popshuffle1} un style par
-défaut sera utilisé.</li>
+<li>Si vous ne renseignez pas de balise {style:casio/popshuffle1} un
+style par défaut sera utilisé.</li>
 </ul>
 <h2 id="gestion-mma">Gestion MMA</h2>
 <p>Il est important de configurer ou de prendre connaissance de la
@@ -270,6 +272,15 @@ configuration de MMA, ceci se fait par le menu <strong>Outils</strong>
 puis <strong>Préférences</strong>. Ensuite en cliquant sur l’onglet
 <strong>Export MMA</strong>, on va pouvoir affiner la configuraiton de
 MMA</p>
+<p>À partir du fichier MMA nous allons générer automatiquement les
+fichiers suivants:</p>
+<ul>
+<li>Tchao.mma : ce fichier est généré par ChordV automatiquement à
+partir des chansons disponibles dans l’éditeur.</li>
+<li>Tchao.mid : ce fichier est le fichier MIDI généré par ChordV</li>
+<li>Bass-9.wav, Chord-6.wav, Chord-8.wav et Drum.wav : sont les fichies
+Wav convertis par ChordV.</li>
+</ul>
 <figure>
 <img src="images/ConfigGroove.png"
 alt="Configuration des paramètres MMA" />
@@ -279,36 +290,20 @@ MMA</figcaption>
 <ol type="1">
 <li>Chaque fois qu’un fichier MMA va générer un fichier Midi ou un
 fichier Wav il va les ranger dans une arborescence dont il faut donner
-le chemin ici . On choisira /home/…/Musique/MMA. Par la suite, les
-nombreux fichiers générés serons stockés par chanson dans ce répertoire.
-Par exemple si on choisit /home/gilles/Musique/MMA on trouvera dans le
-répertoire MMA l’ensemble des chansons qui contiendront les conversions
-effectuées des fichiers : Bass-9.wav Chord-6.wav Chord-8.wav Drum.wav
-Tchao.mid Tchao.mma.Tous ces fichiers MIDI seront produits par
-ChordV.</li>
-</ol>
-<ul>
-<li>Chaque fichiers wav correspond à une piste en format 44Khz 48Khz ou
-192Khz suivant le paramètrage effectué</li>
-<li>le fichier d’extension mma correpond au fichier MIDI contruit à
-partir de chord V</li>
-<li>le ficher mid correspnd au fichier MIDI généré par chordV</li>
-</ul>
-<ol start="2" type="1">
-<li>En général les grooves de MMA sont rangés dans le répertoire
+le chemin ici.On choisira /home/…/Musique/MMA. Par la suite, les
+nombreux fichiers générés seront stockés par chanson dans ce répertoire.
+Si on choisit /home/gilles/Musique/MMA on trouvera dans le répertoire
+MMA l’ensemble des chansons qui contiendront les conversions effectuées
+:</li>
+<li>Le répertoire où sont stockés les styles MMA généralement c’est
 /usr/share/mma/lib</li>
-<li>Si vous n’avez pas positionné de style musical appelé Grrove pour
-votre chanson et que vous demandez une génération de groove par défaut
-sera effetuée. La syntaxe est famille:nom et surtout pas fammille ni
-familles:nom.mma.</li>
+<li>Si aucun groove n’est donné pour un morceau ce groove arbitraire lui
+sera attribué</li>
 <li>Le taux d’échantillonnage sera à choisir en correlation avec Ardour
 ou votre outil d’enregistrement montage. Il peut être de 44 Khz, 48 khz
-ou 92 Khz.</li>
-<li>Lors de la première utilisation vous devrez générer les fins de
-groove en appuyant sur le bouton Générer un fichier EndOfGroove. Si vous
-ajouter un nouveau groove, il faudra aussi penser à demander une
-génération. Les fichiers EndOfGroove sont des fins de morceaux, prévues
-dans chaque Groove.</li>
+ou 92 Khz. Chaque fichier wav correspond à une piste en format 44Khz
+48Khz ou 192Khz suivant le paramètrage effectué.</li>
+<li>On peut ajouter un nouveau groove si on est expert en MMA.</li>
 <li>Ajouter un clic pour au début d’une des pistes afin de permettre
 l’enregistrement acoustique en parallèle.</li>
 <li>Si vous cochez cette case un message vous indiquera où vous pouvez
@@ -319,158 +314,284 @@ fait le nom MIDI mais le nom MMA. En fin de ce chapitre figure la liste
 de ces instruments.</li>
 <li>Ici vous pouvez choisir la subsitution de l’instrument de basse par
 défaut défini par le groove.</li>
-<li>La génération en une passe est longue et va bloquer le logiciel le
-temps de l’exécution. Cette génératon se déclenche par le menu
-Outils/Générer les fichiers MMA. Cette oération bloque l’interface qui
-vous demande d’attendre le temps du traiement et va générer pour chaque
-chanson un fichier d’extension mma dans le répertoire où sont exportées
-les chansons MMA.</li>
+<li>Sauvegarder les moifications apportées ici pour les prochaines
+utilisations.</li>
 </ol>
-<p>Voici un exemple de sortie d’un des chansons :</p>
+<h2 id="génération-des-chansons.">Génération des chansons.</h2>
+<p>Voici un exemple de sortie MMA d’une des chansons :</p>
 <pre class="mma"><code>// Généré par Chord V
-// Nom de la chanson TangoàJehro
-// Titre Tango à Jehro&quot;
+// Nom de la chanson Tchao
+// Titre Tchao&quot;
 
 // *** IMPORTANT **** 
-//  Ce fichier est généré automatiquement
-// Il est consillé de le renommer si vous le modifiez
+// Ce fichier est généré automatiquement
+// Il est sonsillé de le renommer si vous le modifiez
 // À la génération suivante toutes vos modifications pourraient être perdues
 
-Groove stdlib:bossanova
+Groove casio:popshuffle1
 
 // If you change this groove, the following lines will be recalculated.
-// Feel free to change the instrument names here without changing stdlib:bossanova.
+// Feel free to change the instrument names here without changing casio:popshuffle1.
 
 Begin AllGrooves
-    Bass Voice AcousticBass
-    Chord Voice NylonGuitar
-    Chord-Sus Voice ChoirAahs
-    Chord-Sus Voice Strings
-    Bass-Sus Voice Strings
-    Arpeggio Voice JazzGuitar
-    Scale Voice Strings
-    Chord-Sus Voice TremoloStrings
+    Bass-9 Voice AcousticBass
+    Chord-6 Voice NylonGuitar
+    Chord-8 Voice Piano1
     ARPEGGIO Volume 100
-    BASS Volume 110
-    BASS-SUS Volume 100
-    CHORD Volume 70
-    CHORD-SUS Volume 100
-    DRUM Volume 110
-    DRUM-CHH Volume 70
-    DRUM-CLAVE Volume 110
-    DRUM-KICK Volume 70
-    DRUM-LOWBONGO Volume 110
-    DRUM-LOWCONGA Volume 130
-    DRUM-MUTECONGA Volume 130
-    DRUM-OPENHICONGA Volume 110
-    DRUM-SIDEKICK Volume 70
-    DRUM-SNARE Volume 100
-    DRUM-SNARE1 Volume 100
-    DRUM-TRIANGLE Volume 100
+    BASS Volume 100
+    BASS-9 Volume 100
+    CHORD Volume 100
+    CHORD-6 Volume 100
+    CHORD-8 Volume 100
+    DRUM Volume 100
+    DRUM-CLOSEDHIHAT Volume 100
+    DRUM-KICKDRUM1 Volume 100
+    DRUM-SIDEKICK Volume 100
     SCALE Volume 100
     WALK Volume 100
 End
 
-Tempo 120
+Tempo 116
 Time 4/4
+// SOLO
+1 Gm
+2 Cm
+3 D
+4 Gm
+
 MidiMark INTRO
 // INTRO
-1 Em
-2 Em
+1 Gm
+2 Gm
 
 MidiMark VERSE_1
 // VERSE 1
+ARPEGGIO Volume 100
+BASS Volume 100
+BASS-9 Volume 100
+CHORD Volume 80
+CHORD-6 Volume 80
+CHORD-8 Volume 80
+DRUM Volume 70
+DRUM-CLOSEDHIHAT Volume 70
+DRUM-KICKDRUM1 Volume 70
+DRUM-SIDEKICK Volume 70
+SCALE Volume 100
+WALK Volume 100
 
-3 Em
-4 Em
-5 G
-6 G
-7 B
-8 B
-9 Em
-10 Em
-11 G
-12 G
-13 B
-14 B
-15 Em
-16 Em
+7 Gm
+8 Cm
+9 A
+10 D
+11 Gm
+12 Cm
+13 A
+14 D
+15 Gm
+16 Cm
+17 F
+18 A#
+19 Gm
+20 Cm
+21 D
+22 Gm
+Groove casio:popshuffle2
+
 MidiMark VERSE_2
 // VERSE 2
+ARPEGGIO Volume 100
+BASS Volume 100
+BASS-8 Volume 100
+BASS-9 Volume 100
+CHORD Volume 100
+CHORD-6 Volume 100
+CHORD-7 Volume 100
+DRUM Volume 100
+DRUM-CLOSEDHIHAT Volume 100
+DRUM-KICKDRUM1 Volume 100
+DRUM-OPENHIHAT Volume 100
+DRUM-SNAREDRUM1 Volume 100
+SCALE Volume 100
+WALK Volume 100
 
-17 Em
-18 Em
-19 G
-20 G
-21 B
-22 B
-23 Em
-24 Em
-25 G
-26 G
-27 B
-28 B
-29 Em
-30 Em
+23 Gm
+24 Cm
+25 A
+26 D
+27 Gm
+28 Cm
+29 A
+30 D
+31 Gm
+32 Cm
+33 F
+34 A#
+35 Gm
+36 Cm
+37 D
+38 Gm
+
+// CHORUS
+39 Gm
+40 Cm
+41 D
+42 Gm
+43 Gm
+44 Cm
+45 D
+46 Gm
+
+Groove casio:popshuffle1
 
 MidiMark VERSE_3
 // VERSE 3
+ARPEGGIO Volume 100
+BASS Volume 100
+BASS-9 Volume 100
+CHORD Volume 90
+CHORD-6 Volume 90
+CHORD-8 Volume 90
+DRUM Volume 85
+DRUM-CLOSEDHIHAT Volume 85
+DRUM-KICKDRUM1 Volume 85
+DRUM-SIDEKICK Volume 85
+SCALE Volume 100
+WALK Volume 100
 
-31 Em
-32 Em
-33 G
-34 G
-35 B
-36 B
-37 Em
-38 Em
-39 G
-40 G
-41 B
-42 B
-43 Em
-44 Em
+47 Gm
+48 Cm
+49 A
+50 D
+51 Gm
+52 Cm
+53 A
+54 D
+55 Gm
+56 Cm
+57 F
+58 A#
+59 Gm
+60 Cm
+61 D
+62 Gm
+
+// CHORUS
+63 Gm
+64 Cm
+65 D
+66 Gm
+67 Gm
+68 Cm
+69 D
+70 Gm
+
+Groove casio:popshuffle2
 
 MidiMark VERSE_4
 // VERSE 4
+ARPEGGIO Volume 100
+BASS Volume 100
+BASS-8 Volume 100
+BASS-9 Volume 100
+CHORD Volume 80
+CHORD-6 Volume 80
+CHORD-7 Volume 80
+DRUM Volume 70
+DRUM-CLOSEDHIHAT Volume 70
+DRUM-KICKDRUM1 Volume 70
+DRUM-OPENHIHAT Volume 70
+DRUM-SNAREDRUM1 Volume 70
+SCALE Volume 100
+WALK Volume 100
 
-45 Em
-46 Em
-47 G
-48 G
-49 B
-50 B
-51 Em
-52 Em
-53 G
-54 G
-55 B
-56 B
-57 Em
-58 Em
+71 Gm
+72 Cm
+73 A
+74 D
+75 Gm
+76 Cm
+77 A
+78 D
+79 Gm
+80 Cm
+81 F
+82 A#
+83 Gm
+84 Cm
+85 D
+86 Gm
+
+// CHORUS
+87 Gm
+88 Cm
+89 D
+90 Gm
+91 Gm
+92 Cm
+93 D
+94 Gm
+
+Groove casio:popshuffle1
 
 MidiMark VERSE_5
 // VERSE 5
+ARPEGGIO Volume 100
+BASS Volume 100
+BASS-9 Volume 100
+CHORD Volume 100
+CHORD-6 Volume 100
+CHORD-8 Volume 100
+DRUM Volume 100
+DRUM-CLOSEDHIHAT Volume 100
+DRUM-KICKDRUM1 Volume 100
+DRUM-SIDEKICK Volume 100
+SCALE Volume 100
+WALK Volume 100
 
-59 Em
-60 Em
-61 G
-62 G
-63 B
-64 B
-65 Em
-66 Em
-67 G
-68 G
-69 B
-70 B
-71 Em
-72 Em
+95 Gm
+96 Cm
+97 A
+98 D
+99 Gm
+100 Cm
+101 A
+102 D
+103 Gm
+104 Cm
+105 F
+106 A#
+107 Gm
+108 Cm
+109 D
+110 Gm
+
+// CHORUS
+111 Gm
+112 Cm
+113 D
+114 Gm
+115 Gm
+116 Cm
+117 D
+118 Gm
 
 
-Groove BossaNova2End
-1 Em
+Groove PopShuffle1End
+1 Gm
+
 </code></pre>
+<p>Nous remarquons plusieurs détails dans ce fichier :</p>
+<ul>
+<li>les lignes Groove casio:popshuffle1 Groove casio:popshuffle2
+indiquent que si plusieurs grooves sont disponibles avec le même nom à
+l’exception du dernier chiffre, ces différents grooves seront appelés
+afin de rompre la monotonie du fichier MIDI</li>
+<li>Après les balises MIDIMrk, les pourcentages des instruments sont
+aléatoire afin de rompre la monotonie du fichier MIDI</li>
+<li>Le dernier groove n’est présent que si vous avez cliqué sur le
+bouton Générer un fichier EndOfGroove dans l’écran de configuration de
+l’export MMA.</li>
+</ul>
 <h3 id="modification">Modification</h3>
 <ul>
 <li>Vous pouvez changer les instuments qui sont donnés ici ; Voice
@@ -484,14 +605,106 @@ AcousticBass</li>
     Scale Voice Strings
     Chord-Sus Voice TremoloStrings</code></pre>
 <p>En remplacer le nom d’un instrument qui ne vous vous convient pas par
-un instrument préféré. La encore la liste n’est pas tout à fait celle
+un instrument préféré. Là encore, la liste n’est pas tout à fait celle
 des insturments MIDI mais présente des petites variations données en fin
 de ce chapitre.</p>
 <p>Si vous modifiez des information pensez à renommmer votre fichier car
 il pourra être détruit en cas de nouvelle génération automatique.</p>
 <ul>
 <li>Par contre ne changez pas le groove à ce niveau car vous risquez de
-perdre des instruments non présents dna ls groove.</li>
+perdre des instruments non présents dans le nouveau groove.</li>
+<li>ChordV génère un fichiers MMA ainsi que des fichiers MIDI.</li>
 </ul>
+<h2 id="mode-opératoire-pour-la-génération-mma">Mode opératoire pour la
+génération MMA</h2>
+<p>Outre la configuration des différetes options de conversion MMA, il
+existe deux moyens de convertir les fichiers MMA en fichiers MIDI e
+fichiers Wav</p>
+<ul>
+<li>La méthode globale pour faire une première génération.</li>
+<li>La méthde par titre plus rapide mais ne traitant qu’un seul morceau
+à la fois.</li>
+</ul>
+<p>C’est cette deuxième méthode que l’on choisit pour affiner une
+génération MMA.</p>
+<h3 id="méthode-globale">Méthode globale</h3>
+<p>Le menu de génération global accessible par le menu
+<strong>Outils</strong> puis <strong>Génération des fichiers
+MMA</strong> permet de convertir l’ensemble des fichiers vers un format
+MIDI.</p>
+<p>Cette conversion prend un peu de temps et vous verrez la fenêtre
+principale afficher le message suivnt :</p>
+<figure>
+<img src="images/Patientez.png"
+alt="Écran d’attente sur conversion globale" />
+<figcaption aria-hidden="true">Écran d’attente sur conversion
+globale</figcaption>
+</figure>
+<p>Note cette génération produit uniquement les fichiers MMA dans le
+répertoire prévu à cet effet. Les fichiers MMA Sont rangés par chanson
+suivant une arborescence du style :</p>
+<pre><code>~/Musique/MMA/chanson1/chanson1.mma</code></pre>
+<h3 id="méthode-unitaire">Méthode unitaire</h3>
+<p>La méthode unitaire produits des fichiers beaucoup plus exploitables
+que les simples fichers MMA pour accéder aux différentes génération il
+suffit de cliquer avec le bouton droit de la souris dans la table des
+matières en regard de la chanson que vous souhaitez générer.</p>
+<p>Le clic droit provoque l’apparition du menu suivant :</p>
+<figure>
+<img src="images/ActionsElementaires.png"
+alt="Menu d’actions élémentaires" />
+<figcaption aria-hidden="true">Menu d’actions élémentaires</figcaption>
+</figure>
+<p>Chacun des item de ce menu va permettre d’effectuer des tâches plus
+précises que celle explicitée dans le paragraphe précédent.</p>
+<h3 id="construit-un-fichier-mma-pour-ce-morceau">Construit un fichier
+MMA pour ce morceau</h3>
+<p>Cette action est rigoureusement identique à la production de fichiers
+MMA de la méthode globale sauf qu’elle ne concerne que le fichier MMA
+courant.</p>
+<p>La génération va remplacer le fichier MMA précédemment généré.</p>
+<h3 id="faire-une-copie-de-cette-chanson-mma">Faire une copie de cette
+chanson MMA</h3>
+<p>Cette action va générer un fichier de sauvegarde comprenant le nom de
+la chanson suivi non plus de l’extension mma mais de l’extention sav. Ce
+fichier sav ne sera pas écrasé par une génération future qu’elle soit
+globale ou élémentaire.</p>
+<h3 id="éditer-le-fichier-mma">Éditer le fichier MMA</h3>
+<p>Cette action va afficher le fichier MMA que vous pouvez modifier sous
+certaines conditions.</p>
+<figure>
+<img src="images/EditiondeGroove.png"
+alt="Menu d’édition du fichier de groove" />
+<figcaption aria-hidden="true">Menu d’édition du fichier de
+groove</figcaption>
+</figure>
+<p>Vous pouvez changer ici le fichier MMA généré.</p>
+<p>Par exemple changer l’instrument de la ligne</p>
+<pre class="mma"><code>Chord-8 Voice Piano1 </code></pre>
+<p>Vous pouvez aussi modifier des volumes manuellement ou changer des
+noms de Groove manuellement.</p>
+<ol type="1">
+<li>Changer un instrument qui ne vous plaît pas en renseignant son nom
+MMA.</li>
+<li>Modifier des volumes.</li>
+<li>L’écran de recherche vous permet de localiser un mot clé.</li>
+<li>Sensible à la casse vous permet de différencier les majuscules des
+minuscules dans la recherche par mot clé.</li>
+<li>Chercher cherche plus loin que le curseur</li>
+<li>précédent cherche avant le curseur</li>
+<li>Vous pouvez sauvegarder le groove sous un autre nom</li>
+<li>Vous pouvezsauvegarder le groove sous son nom actuel</li>
+</ol>
+<h3 id="jouer-arrêter-la-chanson">Jouer arrêter la chanson</h3>
+<p>Cette action permet de lancer la conversion du fichier MMA en fichier
+MIDI et d’en écouter le résultat Si vous êtes en train d’écouter le
+morceau un deuxième clic provquera l’arrêt de l’écoute</p>
+<h3 id="convertion-en-wav">Convertion en Wav</h3>
+<p>Cette acction va convertir le fichier MIDI en Wav avec le taux
+d’échantillonnage défini dans les paramètres globaux. Chaque piste du
+fichier MMA provoquera un fichier Mono compatible par exemple avec
+Ardour.</p>
+<p>Sur certain DAW vous aurez plus intérêt à utiliser des fichiers au
+format Wav sur d’autres les fichiers MIDI seront plus intéressants.</p>
 </body>
 </html>

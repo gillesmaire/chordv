@@ -53,6 +53,9 @@
 #include <QFile>
 #include <QTextStream>
 #include <QMap>
+#include <QSqlQuery>
+#include <QSqlError>
+
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -83,7 +86,7 @@ MainWindow::MainWindow(QWidget *parent) :
     setMenuLastProject();
     connect(m_lastmenu,SIGNAL(triggered(QAction*)),this,SLOT(LastProjectOpen(QAction*)));
     InitProject();
-    InitGrooveCategories();
+   // InitGrooveCategories();
     // Menus
     connect(ui->actionNew_Project,SIGNAL(triggered(bool)),this,SLOT(newProject(bool)));
     connect(ui->actionNew_Project_with_sample,SIGNAL(triggered(bool)),SLOT(newProjectWithSample()));
@@ -193,6 +196,8 @@ MainWindow::MainWindow(QWidget *parent) :
     }
   //  Chord A("La7b","fr");
     ui->widgetMemory->SynchroMode(s.value("Memory/JackSynchro",false).toBool());
+    
+    //ConvertInMMAFiles();
 
 }
 
@@ -1140,182 +1145,272 @@ void MainWindow::Display(QString str)
     ui->textEditCho3File->find(str,flag);
 }
 
-void MainWindow::InitGrooveCategories()
+
+void MainWindow::ConvertInMMAFiles()
 {
     QSettings s;
-    if (s.childGroups().contains("GrooveCategories"))
-        return;
-    s.beginGroup("GrooveCategories");
 
-    // Déjà initialisé
-    if (!s.childKeys().isEmpty()) {
-        s.endGroup();
-        return;
+    const QString libPath = "/usr/share/mma/lib";
+    QStringList mmagrooveFiles;
+
+    QDirIterator it(libPath,
+                    QStringList() << "*.mma",
+                    QDir::Files,
+                    QDirIterator::Subdirectories);
+
+    while (it.hasNext())
+        mmagrooveFiles << it.next();
+
+    // std::sort(mmagrooveFiles.begin(), mmagrooveFiles.end(),
+    //           GrooveFileLess{libPath});
+
+    static const QRegularExpression defGrooveRx(
+        R"(^\s*DefGroove\s+([^\s/]+))",
+        QRegularExpression::CaseInsensitiveOption);
+
+    static const QRegularExpression variantRx(
+        R"(^(.*?)([1-4])$)");
+
+    static const QRegularExpression endNameRx(
+        R"((?:END(?:ING)?[A-Z0-9]*|FILL[A-Z0-9]*)$)",
+        QRegularExpression::CaseInsensitiveOption);
+
+    struct GrooveInfo
+    {
+        QString name;
+        QString library;
+        QString groove;
+        QString family;
+        int variant = 0;
+        QString ending;
+    };
+
+    QMap<QString, GrooveInfo> grooves;
+    QMap<QString, QString> endings;
+
+    for (const QString &grooveFileName : mmagrooveFiles)
+    {
+        QFile grooveFile(grooveFileName);
+
+        if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text))
+            continue;
+
+        QString relativePath =
+            QDir(libPath).relativeFilePath(grooveFileName);
+
+        relativePath.chop(4);
+        relativePath.replace(QDir::separator(), '/');
+
+        const QString library = relativePath.section('/', 0, 0);
+
+        QTextStream in(&grooveFile);
+
+        while (!in.atEnd())
+        {
+            const QString line = in.readLine().trimmed();
+            const auto match = defGrooveRx.match(line);
+
+            if (!match.hasMatch())
+                continue;
+
+            const QString grooveName = match.captured(1);
+            const QString key = relativePath + ":" + grooveName;
+
+            if (endNameRx.match(grooveName).hasMatch())
+            {
+                if (!endings.contains(relativePath))
+                    endings.insert(relativePath, grooveName);
+
+                continue;
+            }
+
+            if (grooves.contains(key))
+                continue;
+
+            GrooveInfo info;
+
+            info.name = library + ":" + grooveName;
+            info.library = library;
+            info.groove = grooveName;
+
+            const auto variantMatch = variantRx.match(grooveName);
+
+            if (variantMatch.hasMatch())
+            {
+                info.family = variantMatch.captured(1);
+                info.variant = variantMatch.captured(2).toInt();
+            }
+            else
+            {
+                info.family = grooveName;
+                info.variant = 0;
+            }
+
+            grooves.insert(key, info);
+        }
     }
 
-    s.setValue("Pop - Variete", QStringList{
-        "casio/8beat1", "casio/8beat2", "casio/8beat3",
-        "casio/16beat1", "casio/16beat2", "casio/16beat3",
-        "casio/8beatpop1", "casio/8beatpop2", "casio/8beatpop3",
-        "casio/60spop", "casio/80spop", "casio/electricpop",
-        "casio/worldpop", "casio/pop", "casio/poprock1",
-        "casio/poprock2", "casio/popshuffle1", "casio/popshuffle2",
-        "casio/soulpop", "casio/twist", "kara/twi",
-        "kara/2beatp", "kara/8beatmotown", "stdlib/8beat",
-        "stdlib/twist", "stdlib/boneym", "zoom/pop",
-        "zoom/beat8", "zoom/beat16"
-    });
+    // Associate les grooves de fin aux grooves principaux.
+    for (auto it = grooves.begin(); it != grooves.end(); ++it)
+    {
+        const QString key = it.key();
+        const QString relativePath = key.section(':', 0, 0);
 
-    s.setValue("Ballades", QStringList{
-        "casio/8beatballad1", "casio/8beatballad2",
-        "casio/8beatballad3", "casio/16beatballad1",
-        "casio/16beatballad2", "casio/16beatballad3",
-        "casio/68ballad", "casio/popballad", "casio/oldieballad",
-        "casio/slow16beat", "casio/slowrock", "casio/serenade",
-        "stdlib/rockballad", "stdlib/guitarballad",
-        "stdlib/ballad68", "stdlib/ballad128", "stdlib/ballad",
-        "stdlib/popballad", "stdlib/stringballad",
-        "stdlib/lullaby", "stdlib/pianoballad",
-        "stdlib/folkballad", "stdlib/rb-ballad",
-        "zoom/bald", "zoom/bald34"
-    });
+        if (endings.contains(relativePath))
+            it.value().ending = endings.value(relativePath);
+    }
 
-    s.setValue("Rock - Metal", QStringList{
-        "casio/60srock", "casio/rock1", "casio/rock2",
-        "casio/heavymetal", "casio/digitalrock",
-        "pflib/rock1", "pflib/metal1", "pflib/metal2",
-        "stdlib/basicrock", "stdlib/60srock",
-        "stdlib/50srock", "stdlib/rock-128",
-        "stdlib/softrock", "stdlib/bubblerock",
-        "zoom/rock", "zoom/punk", "zoom/hrk", "zoom/thr"
-    });
+    QSqlQuery query;
 
-    s.setValue("Jazz", QStringList{
-        "casio/modernjazz", "casio/jazzcombo", "casio/fusion",
-        "stdlib/mellowjazz", "stdlib/folkyjazz",
-        "stdlib/bebop", "stdlib/descendingjazz",
-        "stdlib/modernjazz", "stdlib/jazzguitar",
-        "stdlib/nitejazz", "stdlib/slowjazz",
-        "stdlib/lfusion", "stdlib/jazzrock",
-        "stdlib/gypsyjazz", "stdlib/evansish",
-        "stdlib/jazzcombo", "yamaha/jazztrio",
-        "yamaha/jazzGrtrio", "yamaha/jazzbouncy",
-        "yamaha/jazzbasie", "zoom/jazz", "zoom/jazz04",
-        "zoom/fusion", "zoom/fus16"
-    });
+    if (!query.exec("DELETE FROM MMAGrooves"))
+    {
+        qWarning() << "Cannot clear MMAGrooves:"
+                   << query.lastError().text();
+    }
+    else
+    {
+        if (!query.prepare(
+                "INSERT INTO MMAGrooves "
+                "(Name, Library, Groove, Family, Variant, Ending) "
+                "VALUES (:name, :library, :groove, :family, "
+                ":variant, :ending)"))
+        {
+            qWarning() << "Cannot prepare MMAGrooves insert:"
+                       << query.lastError().text();
+        }
+        else
+        {
+            for (auto it = grooves.cbegin(); it != grooves.cend(); ++it)
+            {
+                query.bindValue(":name", it.value().name);
+                query.bindValue(":library", it.value().library);
+                query.bindValue(":groove", it.value().groove);
+                query.bindValue(":family", it.value().family);
+                query.bindValue(":variant", it.value().variant);
+                query.bindValue(":ending", it.value().ending);
 
-    s.setValue("Swing - Big Band", QStringList{
-        "casio/swing", "casio/slowswing",
-        "casio/middlebigband", "casio/fastbigband",
-        "casio/slowbigband", "stdlib/swing",
-        "stdlib/68swing", "stdlib/fastswing",
-        "stdlib/easyswing", "stdlib/dixie",
-        "stdlib/ragtime", "stdlib/charleston",
-        "stdlib/jive", "stdlib/bigband",
-        "yamaha/jazzswing"
-    });
+                if (!query.exec())
+                {
+                    qWarning() << "Cannot insert groove:"
+                               << it.value().name
+                               << query.lastError().text();
+                }
+            }
+        }
+    }
 
-    s.setValue("Blues - Shuffle", QStringList{
-        "casio/blues", "casio/shufflerock",
-        "casio/shuffleboogie", "casio/16shuffle1",
-        "casio/16shuffle2", "stdlib/blues",
-        "stdlib/slowblues", "stdlib/fastblues",
-        "stdlib/blues68", "stdlib/blues128",
-        "stdlib/shuffleboggie", "stdlib/boggiewoggie",
-        "stdlib/countryblues", "stdlib/hillcountry",
-        "zoom/blues", "zoom/blues68", "zoom/blues34",
-        "zoom/shuffle"
-    });
+    if (QMenu *menu = ui->actionBuild_MMA_files->parent()
+                     ? qobject_cast<QMenu *>(ui->actionBuild_MMA_files->parent())
+                     : nullptr)
+        menu->hide();
 
-    s.setValue("Soul - Funk - R&B", QStringList{
-        "casio/soul", "casio/funk1", "casio/funk2",
-        "casio/modernrb", "casio/r+b",
-        "casio/discosoul", "casio/60ssoul",
-        "kara/Kfunk1", "stdlib/rb", "stdlib/dsoul",
-        "stdlib/bvfunk", "zoom/funk", "zoom/rnb"
-    });
+    int menuindex = ui->stackedWidget->currentIndex();
+    ui->stackedWidget->setCurrentIndex(6);
+    ui->stackedWidget->show();
 
-    s.setValue("Hip-hop - Urban", QStringList{
-        "alexis/hiphop", "casio/hip-hop", "casio/triphop",
-        "zoom/hiphop", "zoom/trip", "zoom/dnb"
-    });
+    QApplication::processEvents();
 
-    s.setValue("Latin - Salsa", QStringList{
-        "casio/latinfusion", "stdlib/salsa",
-        "stdlib/jazzrhumba", "stdlib/afro-cuban",
-        "stdlib/beguine", "stdlib/son", "stdlib/chacha",
-        "stdlib/mambo", "stdlib/merengue", "stdlib/rhumba",
-        "stdlib/calypso", "stdlib/cubanguitar",
-        "zoom/latin", "zoom/afro",
-        "yamaha/salsa1", "yamaha/salsa2", "yamaha/mambo"
-    });
+    QStringList lines =
+        ui->textEditCho3File->document()->toPlainText().split('\n');
 
-    s.setValue("Bresil", QStringList{
-        "kara/kbossa", "stdlib/bossanova",
-        "stdlib/samba", "yamaha/jazzbossa",
-        "zoom/bossa", "zoom/samba"
-    });
+    static const QRegularExpression titleRe("^\\{title:(.*?) *\\}$");
 
-    s.setValue("Country - Folk", QStringList{
-        "stdlib/slowcountry", "stdlib/bluefolk",
-        "stdlib/bluegrass", "stdlib/folk",
-        "stdlib/folkrock", "stdlib/countryswing",
-        "stdlib/strut", "yamaha/jazzcountry",
-        "yamaha/western", "zoom/country", "zoom/cntry"
-    });
+    const QString directoryName =
+        s.value("DestinationDirectoryMMAFiles").toString();
 
-    s.setValue("Dance - Electro", QStringList{
-        "alexis/teamtechno", "casio/rave",
-        "casio/trance1", "casio/trance2",
-        "casio/techno", "casio/house",
-        "casio/latinhouse", "casio/dance1",
-        "casio/dance2", "casio/8beatdance",
-        "casio/dancepop1", "casio/dancepop2",
-        "casio/dancepop3", "stdlib/trance",
-        "zoom/house", "zoom/techno", "zoom/dance"
-    });
+    QStringList songLines;
 
-    s.setValue("Reggae - Ska", QStringList{
-        "stdlib/ska", "zoom/reggae",
-        "zoom/ska", "stdlib/zydeco"
-    });
+    for (const QString &line : lines)
+    {
+        const QString trimmed = line.trimmed();
 
-    s.setValue("Danses de salon", QStringList{
-        "casio/polka", "casio/poppolka",
-        "casio/quickstep", "casio/popwaltz",
-        "casio/jazzwaltz", "casio/foxtrot",
-        "casio/germanmarch", "casio/march1",
-        "casio/polkafox", "stdlib/waltz",
-        "stdlib/tango", "stdlib/lighttango",
-        "stdlib/slowbolero", "stdlib/bolero",
-        "stdlib/quickstep", "stdlib/softshoe",
-        "stdlib/fastwaltz", "stdlib/jazzwaltz",
-        "stdlib/frenchwaltz", "stdlib/latinwaltz",
-        "stdlib/vienesewaltz", "stdlib/arpeggiowaltz",
-        "stdlib/rockwaltz", "stdlib/broadwaywaltz",
-        "stdlib/foxtrot", "stdlib/march",
-        "stdlib/bwmarch", "stdlib/68march",
-        "zoom/mide"
-    });
+        if (titleRe.match(trimmed).hasMatch())
+        {
+            if (!songLines.isEmpty()
+                && titleRe.match(songLines.first().trimmed()).hasMatch())
+            {
+                const QString title =
+                    titleRe.match(songLines.first().trimmed())
+                        .captured(1).trimmed();
 
-    s.setValue("Traditionnel - Divers", QStringList{
-        "stdlib/hymn", "stdlib/spiritual",
-        "stdlib/popspiritual", "stdlib/showtune",
-        "stdlib/broadway", "stdlib/desert",
-        "stdlib/arpeggio44", "stdlib/arpeggio68"
-    });
+                QString songname = makeSongFileName(title);
 
-    s.setValue("Ambiance", QStringList{
-        "casio/ambient1", "casio/ambient2",
-        "casio/ambient3", "zoom/ambient"
-    });
+                const QString fileName =
+                    directoryName + "/" + songname + "/" + songname + ".mma";
 
-    s.endGroup();
+                QDir().mkpath(directoryName + "/" + songname);
 
-    s.sync();
+                if (!ConvertSongToMMA(songLines, fileName, s))
+                    qWarning() << "Cannot convert song:" << title;
+            }
+
+            songLines.clear();
+        }
+
+        songLines << line;
+    }
+
+    if (!songLines.isEmpty()
+        && titleRe.match(songLines.first().trimmed()).hasMatch())
+    {
+        const QString title =
+            titleRe.match(songLines.first().trimmed())
+                .captured(1).trimmed();
+
+        QString songname = makeSongFileName(title);
+
+        const QString fileName =
+            directoryName + "/" + songname + "/" + songname + ".mma";
+
+        QDir().mkpath(directoryName + "/" + songname);
+
+        if (!ConvertSongToMMA(songLines, fileName, s))
+            qWarning() << "Cannot convert song:" << title;
+    }
+
+    if (s.value("ShowMMADirectory").toBool())
+    {
+        QMessageBox msg(this);
+
+        msg.setText(tr("Your MMA import files are located in %1 directory")
+                        .arg(DialogConfiguration::getDirectoryMMA()));
+
+        msg.setStandardButtons(QMessageBox::Ok);
+
+        QCheckBox dontask(tr("Don't ask"));
+        msg.setCheckBox(&dontask);
+
+        if (msg.exec() == QMessageBox::Ok)
+        {
+            if (dontask.isChecked())
+                s.setValue("ShowMMADirectory", false);
+        }
+    }
+
+    if (s.value("ShowDirectory").toBool())
+    {
+        QMessageBox msg(this);
+
+        msg.setText(tr("Your MMA import files are located in %1 directory")
+                        .arg(DialogConfiguration::getDirectoryMMA()));
+
+        msg.setStandardButtons(QMessageBox::Ok);
+
+        QCheckBox dontask(tr("Don't ask"));
+        msg.setCheckBox(&dontask);
+
+        if (msg.exec() == QMessageBox::Ok)
+        {
+            if (dontask.isChecked())
+                s.setValue("ShowMMADirectory", false);
+        }
+    }
+
+    ui->stackedWidget->setCurrentIndex(menuindex);
 }
+
+
 
 #include "MarkDownConvertion.cpp"
 #include "JazzLabConvertion.cpp"
-
 #include "MMAConvertion.cpp"

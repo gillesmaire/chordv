@@ -1,6 +1,6 @@
 # L'édition d'une chanson 
 
-![Éditer les chansons](images/EcranEdition.png )
+![Éditer les chansons](images/EcranEdition.png)
 
 1. Le menu édition permet d'accéder aux fonctions Fichier (ouvrir, fermer,...), à l'Édition (copier, coller,.. ), aux différentes fenêtres ou vues, aux Outils et à l'Aide.
 2. Les icones permettent d'insérer les Titres de couverture, les mesures

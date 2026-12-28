@@ -108,7 +108,7 @@ private:
     bool ConvertSongToMMA(const QStringList &lines, const QString &fileName, QSettings &settings);
     QStringList ExtractSongLines(const QStringList &allLines, const QString &songTitle);
 
-    void InitGrooveCategories();
+    //void InitGrooveCategories();
 public slots:
     void ChangeLanguage(QString);
 
