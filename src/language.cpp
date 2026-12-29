@@ -1,7 +1,6 @@
 #include "language.h"
 #include "chord.h"
 #include "constants.h"
-#include <QSettings>
 #include <QFileInfo>
 #include <QDir>
 #include <QComboBox>

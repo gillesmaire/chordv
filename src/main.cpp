@@ -9,6 +9,7 @@
 #include <QDir>
 #include <version.h>
 #include <language.h>
+#include "dialoggrooveselection.h"
 #include <QMap>
 #include <QFontDatabase>
 #include <QStandardPaths>
@@ -92,6 +93,13 @@ int main(int argc, char *argv[])
            //  qDebug()<<"error"<<db.lastError().text();
         }
     }
+    QSqlQuery query;
+        if (query.exec("SELECT COUNT(*) FROM GrooveCategoryMap")
+            && query.next()
+            && query.value(0).toInt() == 0)
+        {
+            DialogGrooveSelection::PopulateGrooveCategoryMap();
+        }
     QFontDatabase::addApplicationFont(":/Font/ELEKTRA_.ttf");
     MainWindow w;
     bool hide=false;

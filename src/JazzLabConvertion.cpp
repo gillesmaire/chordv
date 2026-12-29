@@ -25,7 +25,7 @@
 //
 // Source: %GITLOCATION%
 //
-
+#include <QStringList>
 
 QString MainWindow::MakeChordsList(const QStringList &chords)
 {

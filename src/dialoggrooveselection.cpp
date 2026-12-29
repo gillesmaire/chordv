@@ -30,6 +30,13 @@
 #include "ui_dialoggrooveselection.h"
 #include <QSettings>
 #include <QStringListModel>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QDir>
+#include <QDirIterator>
+#include <QFile>
+#include <QTextStream>
+#include <QRegularExpression>
 #include "grooveratingdelegate.h"
 
 
@@ -131,27 +138,239 @@ void DialogGrooveSelection::DisplayGrooves( QModelIndex index)
     ui->listViewGrooveInType->setModel(model);
 }
 
+
 QStringList DialogGrooveSelection::GetGrooveCategories()
 {
-    QSettings s;
+    QStringList categories;
 
-    s.beginGroup("GrooveCategories");
-    QStringList categories = s.childKeys();
-    s.endGroup();
+    QSqlQuery query;
+    query.prepare(
+        "SELECT Name "
+        "FROM GrooveCategories "
+        "ORDER BY SortOrder, Name"
+    );
 
-    categories.sort(Qt::CaseInsensitive);
+    if (!query.exec())
+    {
+        qWarning() << "GetGrooveCategories:" << query.lastError().text();
+        return categories;
+    }
+
+    while (query.next())
+        categories << query.value(0).toString();
 
     return categories;
 }
 
+
 QStringList DialogGrooveSelection::GetCategoryGrooves(const QString &category)
 {
-    QSettings s;
-    s.beginGroup("GrooveCategories");
-    QStringList grooves = s.value(category).toStringList();
-    s.endGroup();
+    QStringList grooves;
+
+    QSqlQuery query;
+    query.prepare(
+        "SELECT M.GrooveName "
+        "FROM GrooveCategoryMap M "
+        "JOIN GrooveCategories C ON C.ID = M.CategoryID "
+        "WHERE C.Name = :category "
+        "ORDER BY M.GrooveName COLLATE NOCASE"
+    );
+
+    query.bindValue(":category", category);
+
+    if (!query.exec())
+    {
+        qWarning() << "GetCategoryGrooves:"
+                   << query.lastError().text();
+        return grooves;
+    }
+
+    while (query.next())
+        grooves << query.value(0).toString();
 
     return grooves;
 }
 
 
+QStringList DialogGrooveSelection::GetAvailableMMAStyles()
+{
+  QStringList styles;
+
+    const QString libPath = "/usr/share/mma/lib";
+
+    QDirIterator it(
+        libPath,
+        QStringList() << "*.mma",
+        QDir::Files,
+        QDirIterator::Subdirectories
+    );
+
+    static const QRegularExpression defGrooveRx(
+        R"(^\s*DefGroove\s+([^\s/]+))",
+        QRegularExpression::CaseInsensitiveOption
+    );
+
+    static const QRegularExpression variantRx(
+        R"((?:End(?:ing)?|Intro|Fill|Plus|Sus)(?:[A-Z0-9]*)$)",
+        QRegularExpression::CaseInsensitiveOption
+    );
+
+    while (it.hasNext())
+    {
+        const QString fileName = it.next();
+        QFile file(fileName);
+
+        if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+            continue;
+
+        QString relativePath =
+            QDir(libPath).relativeFilePath(fileName);
+
+        relativePath.chop(4);
+        relativePath.replace(QDir::separator(), '/');
+
+        const QString library = relativePath.section('/', 0, 0);
+
+        QTextStream in(&file);
+
+        while (!in.atEnd())
+        {
+            const QString line = in.readLine();
+            const auto match = defGrooveRx.match(line);
+
+            if (!match.hasMatch())
+                continue;
+
+            const QString grooveName = match.captured(1);
+
+            if (variantRx.match(grooveName).hasMatch())
+                continue;
+
+            const QString style = library + "/" + grooveName;
+
+            if (!styles.contains(style))
+                styles << style;
+        }
+    }
+
+    styles.sort(Qt::CaseInsensitive);
+
+    return styles;
+}
+
+
+void DialogGrooveSelection::PopulateGrooveCategoryMap()
+{
+    QMap<QString, int> categoryIds;
+
+    QSqlQuery categoryQuery;
+    categoryQuery.exec(
+        "SELECT ID, Name FROM GrooveCategories"
+    );
+
+    while (categoryQuery.next())
+        categoryIds[categoryQuery.value(1).toString()] =
+            categoryQuery.value(0).toInt();
+
+    QMap<QString, QStringList> rules;
+
+    rules["French Chanson"] = {
+        "chanson", "musette", "guinguette", "java",
+        "frenchwaltz", "balmusette"
+    };
+
+    rules["Jazz"] = {
+        "jazz", "swing", "bebop", "bigband", "dixie",
+        "ragtime", "foxtrot", "charleston"
+    };
+
+    rules["Blues"] = {
+        "blues", "boogie", "hillcountry"
+    };
+
+    rules["Rock"] = {
+        "rock", "metal", "punk", "hardrock", "grunge"
+    };
+
+    rules["Pop"] = {
+        "pop", "ballad", "rb", "r&b", "soul",
+        "motown", "bubble"
+    };
+
+    rules["Folk / Country"] = {
+        "folk", "country", "bluegrass", "western",
+        "americana", "celtic"
+    };
+
+    rules["Latin"] = {
+        "latin", "bossa", "samba", "salsa", "mambo",
+        "rumba", "rhumba", "cha", "bolero",
+        "merengue", "calypso", "coladeira", "morna",
+        "cuban", "son"
+    };
+
+    rules["World Music"] = {
+        "afro", "reggae", "ska", "zydeco", "desert",
+        "world", "oriental", "middleeast"
+    };
+
+    rules["Dance"] = {
+        "dance", "disco", "techno", "trance", "house",
+        "rave", "twist", "jive", "quickstep"
+    };
+
+    rules["Classical"] = {
+        "classical", "serenade", "hymn", "waltz",
+        "march"
+    };
+
+    rules["Ambient"] = {
+        "ambient", "atmosphere", "soundscape"
+    };
+
+    const QStringList styles = GetAvailableMMAStyles();
+
+    QSqlQuery insertQuery;
+    insertQuery.prepare(
+        "INSERT OR IGNORE INTO GrooveCategoryMap "
+        "(CategoryID, GrooveName) "
+        "VALUES (:categoryId, :grooveName)"
+    );
+
+    for (const QString &style : styles)
+    {
+        const QString library = style.section('/', 0, 0).toLower();
+        const QString grooveName = style.section('/', 1);
+        const QString searchText = grooveName.toLower();
+
+        QStringList categories;
+
+        if (library == "perso" || library == "personal")
+            categories << "Personal";
+
+        for (auto it = rules.cbegin(); it != rules.cend(); ++it)
+        {
+            for (const QString &keyword : it.value())
+            {
+                if (searchText.contains(keyword))
+                {
+                    categories << it.key();
+                    break;
+                }
+            }
+        }
+
+        for (const QString &category : categories)
+        {
+            if (!categoryIds.contains(category))
+                continue;
+
+            insertQuery.bindValue(":categoryId", categoryIds[category]);
+            insertQuery.bindValue(":grooveName", style);
+
+            if (!insertQuery.exec())
+                qWarning() << "PopulateGrooveCategoryMap:"
+                           << insertQuery.lastError().text();
+        }
+    }
+}

@@ -46,6 +46,7 @@ public:
     QString getGrooveName();
 
     void SetGroove(const QString &groove, const QString &grooveType);
+    static void PopulateGrooveCategoryMap();
 private slots:
     void DisplayGrooves(QModelIndex index);
     void SavePreferedType();
@@ -57,6 +58,8 @@ private:
     Ui::DialogGrooveSelection *ui;
     QStringList GetGrooveCategories();
     QStringList GetCategoryGrooves(const QString &category);
+    static QStringList GetAvailableMMAStyles();
+
 
 signals:
     void GrooveName(QString name );

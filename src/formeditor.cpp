@@ -444,24 +444,29 @@ void FormEditor::InsertComment()
 
 QString FormEditor::FindGrooveCategory(const QString &groove)
 {
-    QSettings settings;
+    QSqlQuery query;
 
-    settings.beginGroup("GrooveCategories");
+    query.prepare(
+        "SELECT Library "
+        "FROM MMAGrooves "
+        "WHERE Groove = :groove "
+        "LIMIT 1");
 
-    for (const QString &category : settings.childKeys())
+    query.bindValue(":groove", groove);
+
+    if (!query.exec())
     {
-        QStringList grooves = settings.value(category).toStringList();
-
-        if (grooves.contains(groove))
-        {
-            settings.endGroup();
-            return category;
-        }
+        qWarning() << "FindGrooveCategory:"
+                   << query.lastError().text();
+        return QString();
     }
 
-    settings.endGroup();
+    if (query.next())
+        return query.value(0).toString();
+
     return QString();
 }
+
 void FormEditor::InsertStyle(QString style)
 {
     InsertStyle();

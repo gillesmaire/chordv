@@ -12,7 +12,7 @@ ImageButton::ImageButton(QWidget *parent):QToolButton(parent)
 
 void ImageButton::SetImage(bool)
 {
-    QSettings s;
+    
     QString filename=QFileDialog::getOpenFileName(this,tr("Choose an Image file"),ChordUtil::getLastDirectory(),tr("Image(*.jpg *.png)"));
     QDir dir(m_projectpath);
     m_image=dir.relativeFilePath(filename);
@@ -21,7 +21,6 @@ void ImageButton::SetImage(bool)
 
 QString ImageButton::getImage()
 {
-    QSettings s;
     if ( m_image.isEmpty()) return "";
     else return m_image;
 }

@@ -324,6 +324,72 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
 
 
 
+// void MainWindow::writeVerseMix(MMAConversionContext &ctx, int verse)
+// {
+//     const QString grooveName = ctx.activeGroove.isEmpty()
+//                              ? ctx.groove
+//                              : ctx.activeGroove;
+
+//     if (!ctx.grooveVolumeCache.contains(grooveName))
+//     {
+//         QMap<QString, QStringList> levels =
+//             getMmaMixLevels(grooveName);
+
+//         QMap<QString, int> baseVolumes;
+
+//         for (auto it = levels.cbegin(); it != levels.cend(); ++it)
+//         {
+//             if (it.value().isEmpty())
+//                 continue;
+
+//             bool ok = false;
+//             const int volume = it.value().first().toInt(&ok);
+
+//             if (ok)
+//                 baseVolumes.insert(it.key(), volume);
+//         }
+
+//         ctx.grooveVolumeCache.insert(grooveName, baseVolumes);
+//     }
+
+//     const QMap<QString, int> baseVolumes =
+//         ctx.grooveVolumeCache.value(grooveName);
+
+//     static const int chordLevels[] = {80, 100, 90};
+//     static const int drumLevels[]  = {70, 100, 85};
+//     static const int tambourineLevels[] = {0, 0, 70};
+//     static const int cabasaLevels[] = {0, 60, 100};
+//     static const int congaLevels[] = {0, 50, 100};
+
+//     const int index = (verse - 1) % 3;
+
+//     for (auto it = baseVolumes.cbegin(); it != baseVolumes.cend(); ++it)
+//     {
+//         const QString track = it.key().toUpper();
+//         int factor = 100;
+
+//         if (track.startsWith("CHORD"))
+//             factor = chordLevels[index];
+//         else if (track.contains("TAMBOURINE"))
+//             factor = tambourineLevels[index];
+//         else if (track.contains("CABASA"))
+//             factor = cabasaLevels[index];
+//         else if (track.contains("CONGA"))
+//             factor = congaLevels[index];
+//         else if (track.startsWith("DRUM"))
+//             factor = drumLevels[index];
+
+//         const int volume = it.value() * factor / 100;
+
+//         ctx.fullSong += it.key()
+//                      + " Volume "
+//                      + QString::number(volume)
+//                      + "\n";
+//     }
+
+//     ctx.fullSong += "\n";
+// }
+
 void MainWindow::writeVerseMix(MMAConversionContext &ctx, int verse)
 {
     const QString grooveName = ctx.activeGroove.isEmpty()
@@ -355,27 +421,46 @@ void MainWindow::writeVerseMix(MMAConversionContext &ctx, int verse)
     const QMap<QString, int> baseVolumes =
         ctx.grooveVolumeCache.value(grooveName);
 
-    static const int chordLevels[] = {80, 100, 90};
-    static const int drumLevels[]  = {70, 100, 85};
-    static const int tambourineLevels[] = {0, 0, 70};
-    static const int cabasaLevels[] = {0, 60, 100};
-    static const int congaLevels[] = {0, 50, 100};
+    // Trois ambiances alternées.
+    static const int bassLevels[]   = {100, 35, 65};
+    static const int chordLevels[]  = {35, 100, 45};
+    static const int drumLevels[]   = {100, 40, 80};
+    static const int percLevels[]   = {10, 65, 100};
+    static const int otherLevels[]  = {100, 25, 60};
 
     const int index = (verse - 1) % 3;
+
+    // Volumes initiaux.
+    ctx.fullSong += "// Original groove volumes\n";
+
+    for (auto it = baseVolumes.cbegin(); it != baseVolumes.cend(); ++it)
+    {
+        ctx.fullSong += "// "
+                     + it.key()
+                     + " Volume "
+                     + QString::number(it.value())
+                     + "\n";
+    }
+
+    ctx.fullSong += "\n// Automatic volumes - verse "
+                 + QString::number(verse)
+                 + "\n";
 
     for (auto it = baseVolumes.cbegin(); it != baseVolumes.cend(); ++it)
     {
         const QString track = it.key().toUpper();
-        int factor = 100;
 
-        if (track.startsWith("CHORD"))
+        int factor = otherLevels[index];
+
+        if (track.startsWith("BASS"))
+            factor = bassLevels[index];
+        else if (track.startsWith("CHORD")
+                 || track.startsWith("ARPEGGIO"))
             factor = chordLevels[index];
-        else if (track.contains("TAMBOURINE"))
-            factor = tambourineLevels[index];
-        else if (track.contains("CABASA"))
-            factor = cabasaLevels[index];
-        else if (track.contains("CONGA"))
-            factor = congaLevels[index];
+        else if (track.contains("TAMBOURINE")
+                 || track.contains("CABASA")
+                 || track.contains("CONGA"))
+            factor = percLevels[index];
         else if (track.startsWith("DRUM"))
             factor = drumLevels[index];
 
@@ -389,6 +474,7 @@ void MainWindow::writeVerseMix(MMAConversionContext &ctx, int verse)
 
     ctx.fullSong += "\n";
 }
+
 
 QString MainWindow::normalizeChord(QString chord)
 {

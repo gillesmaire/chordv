@@ -17,7 +17,6 @@
 #include <QRegularExpression>
 #include <QSqlError>
 #include <QLabel>
-#include <QSettings>
 #include <QMessageBox>
 
 
@@ -127,7 +126,6 @@ void DialogChordDefinition::ActiveInsertButton()
 
 void DialogChordDefinition::ShowChord(QString name)
 {
-    QSettings s;
     Chord chord("A");
     QString Englishname=chord.ToEnglish(name);
     setWindowTitle(m_initialname+ QString(" : %1").arg(Englishname));
