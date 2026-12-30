@@ -5,7 +5,7 @@
 
 ChordV est un logiciel qui permet de générer un certain nombre de fichiers de sortie à partir d'un fichier  contenant les paroles et les accords des chansons.
 
-![ChordV et ses formats de sortie](images/SchemaMMA.png )
+![ChordV et ses formats de sortie](images/chordv.png )
 
 
 ## Les grandes fonctionalités 

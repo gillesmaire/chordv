@@ -223,41 +223,117 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
 {
     QMap<QString, QStringList> result;
 
-    QTemporaryFile trackFile;
+    const QString libPath = "/usr/share/mma/lib";
 
-    if (!trackFile.open())
-        return result;
+    QString name = groove.trimmed();
 
-    QTextStream out(&trackFile);
+    if (name.endsWith(".mma", Qt::CaseInsensitive))
+        name.chop(4);
 
-    out << "Time 4/4\n";
-    out << "Groove " << groove << "\n";
-    out << "Print PISTES : $_Tracklist\n";
+    QString groovePath;
 
-    out.flush();
-    trackFile.flush();
+    const int colon = name.indexOf(':');
 
-    QProcess process;
-    process.start("mma", QStringList() << trackFile.fileName());
-
-    if (!process.waitForFinished(5000))
+    if (colon >= 0)
     {
-        process.kill();
+        const QString library = name.left(colon);
+        const QString grooveFile = name.mid(colon + 1);
+
+        QDir dir(QDir(libPath).filePath(library));
+
+        const QStringList files =
+            dir.entryList(QStringList() << "*.mma", QDir::Files);
+
+        for (const QString &file : files)
+        {
+            if (QFileInfo(file).completeBaseName().compare(
+                    grooveFile, Qt::CaseInsensitive) == 0)
+            {
+                groovePath = dir.filePath(file);
+                break;
+            }
+        }
+    }
+    else
+    {
+        QDirIterator it(libPath,
+                        QStringList() << "*.mma",
+                        QDir::Files,
+                        QDirIterator::Subdirectories);
+
+        while (it.hasNext())
+        {
+            const QString path = it.next();
+
+            if (QFileInfo(path).completeBaseName().compare(
+                    name, Qt::CaseInsensitive) == 0)
+            {
+                groovePath = path;
+                break;
+            }
+        }
+    }
+
+    if (groovePath.isEmpty())
+    {
+        qWarning() << "Groove file not found:" << groove;
         return result;
     }
 
-    QString output =
-        QString::fromLocal8Bit(process.readAllStandardOutput());
+    QFile grooveFile(groovePath);
 
+    if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text))
+        return result;
+
+    QTextStream in(&grooveFile);
+
+    QString currentTrack;
     QStringList tracks;
 
-    for (const QString &line : output.split('\n'))
+    static const QRegularExpression beginRx(
+        R"(^\s*Begin\s+(\S+))",
+        QRegularExpression::CaseInsensitiveOption);
+
+    static const QRegularExpression voiceRx(
+        R"(^\s*Voice\s+)",
+        QRegularExpression::CaseInsensitiveOption);
+
+    static const QRegularExpression toneRx(
+        R"(^\s*Tone\s+)",
+        QRegularExpression::CaseInsensitiveOption);
+
+    static const QRegularExpression endRx(
+        R"(^\s*End\s*$)",
+        QRegularExpression::CaseInsensitiveOption);
+
+    while (!in.atEnd())
     {
-        if (line.startsWith("PISTES :"))
+        const QString line = in.readLine().trimmed();
+
+        const auto beginMatch = beginRx.match(line);
+
+        if (beginMatch.hasMatch())
         {
-            tracks = line.mid(8).trimmed()
-                         .split(' ', Qt::SkipEmptyParts);
-            break;
+            currentTrack = beginMatch.captured(1);
+            continue;
+        }
+
+        if (endRx.match(line).hasMatch())
+        {
+            currentTrack.clear();
+            continue;
+        }
+
+        if (currentTrack.isEmpty())
+            continue;
+
+        if (voiceRx.match(line).hasMatch()
+            || toneRx.match(line).hasMatch())
+        {
+            const QString track = currentTrack.toUpper();
+
+            if (!tracks.contains(track))
+                tracks << track;
         }
     }
 
@@ -269,20 +345,22 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
     if (!volumeFile.open())
         return result;
 
-    QTextStream volumeOut(&volumeFile);
+    QTextStream out(&volumeFile);
 
-    volumeOut << "Time 4/4\n";
-    volumeOut << "Groove " << groove << "\n";
+    out << "Time 4/4\n";
+    out << "Groove " << groove << "\n";
 
     for (const QString &track : tracks)
     {
-        volumeOut << "Print VOLUME:" << track
-                  << " : $_" << track << "_Volume\n";
+        out << "Print VOLUME:" << track
+            << " : $_" << track << "_Volume\n";
     }
 
+    out.flush();
     volumeFile.flush();
-    volumeOut.flush();
-    
+
+    QProcess process;
+
     process.start("mma", QStringList() << volumeFile.fileName());
 
     if (!process.waitForFinished(5000))
@@ -291,7 +369,7 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
         return result;
     }
 
-    output =
+    const QString output =
         QString::fromLocal8Bit(process.readAllStandardOutput());
 
     for (const QString &line : output.split('\n'))
@@ -299,16 +377,16 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
         if (!line.startsWith("VOLUME:"))
             continue;
 
-        int separator = line.indexOf(" :");
+        const int separator = line.indexOf(" :");
 
         if (separator < 0)
             continue;
 
-        QString track = line.mid(
+        const QString track = line.mid(
             QString("VOLUME:").length(),
             separator - QString("VOLUME:").length()).trimmed();
 
-        QString values =
+        const QString values =
             line.mid(separator + 2).trimmed();
 
         if (!track.isEmpty() && !values.isEmpty())
@@ -319,8 +397,113 @@ QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
         }
     }
 
+    qDebug() << "MMA MIX LEVELS:" << result;
+
     return result;
 }
+
+// QMap<QString, QStringList> MainWindow::getMmaMixLevels(const QString &groove)
+// {
+//     QMap<QString, QStringList> result;
+
+//     QTemporaryFile trackFile;
+
+//     if (!trackFile.open())
+//         return result;
+
+//     QTextStream out(&trackFile);
+
+//     out << "Time 4/4\n";
+//     out << "Groove " << groove << "\n";
+//     out << "Print PISTES : $_Tracklist\n";
+
+//     out.flush();
+//     trackFile.flush();
+
+//     QProcess process;
+//     process.start("mma", QStringList() << trackFile.fileName());
+
+//     if (!process.waitForFinished(5000))
+//     {
+//         process.kill();
+//         return result;
+//     }
+
+//     QString output =
+//         QString::fromLocal8Bit(process.readAllStandardOutput());
+
+//     QStringList tracks;
+
+//     for (const QString &line : output.split('\n'))
+//     {
+//         if (line.startsWith("PISTES :"))
+//         {
+//             tracks = line.mid(8).trimmed()
+//                          .split(' ', Qt::SkipEmptyParts);
+//             break;
+//         }
+//     }
+
+//     if (tracks.isEmpty())
+//         return result;
+
+//     QTemporaryFile volumeFile;
+
+//     if (!volumeFile.open())
+//         return result;
+
+//     QTextStream volumeOut(&volumeFile);
+
+//     volumeOut << "Time 4/4\n";
+//     volumeOut << "Groove " << groove << "\n";
+
+//     for (const QString &track : tracks)
+//     {
+//         volumeOut << "Print VOLUME:" << track
+//                   << " : $_" << track << "_Volume\n";
+//     }
+
+//     volumeFile.flush();
+//     volumeOut.flush();
+    
+//     process.start("mma", QStringList() << volumeFile.fileName());
+
+//     if (!process.waitForFinished(5000))
+//     {
+//         process.kill();
+//         return result;
+//     }
+
+//     output =
+//         QString::fromLocal8Bit(process.readAllStandardOutput());
+
+//     for (const QString &line : output.split('\n'))
+//     {
+//         if (!line.startsWith("VOLUME:"))
+//             continue;
+
+//         int separator = line.indexOf(" :");
+
+//         if (separator < 0)
+//             continue;
+
+//         QString track = line.mid(
+//             QString("VOLUME:").length(),
+//             separator - QString("VOLUME:").length()).trimmed();
+
+//         QString values =
+//             line.mid(separator + 2).trimmed();
+
+//         if (!track.isEmpty() && !values.isEmpty())
+//         {
+//             result.insert(
+//                 track,
+//                 values.split(' ', Qt::SkipEmptyParts));
+//         }
+//     }
+
+//     return result;
+// }
 
 
 
@@ -593,7 +776,178 @@ QString MainWindow::convertVerseToMMA(
 }
 
 
-void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &grooveName)
+// void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &grooveName)
+// {
+//     QString name = grooveName.trimmed();
+
+//     if (name.endsWith(".mma", Qt::CaseInsensitive))
+//         name.chop(4);
+
+//     const QString libPath = "/usr/share/mma/lib";
+//     QString groovePath;
+
+//     // Respecte explicitement le sous-répertoire MMA :
+//     // stdlib:swing -> /usr/share/mma/lib/stdlib/swing.mma
+//     const int colon = name.indexOf(':');
+
+//     if (colon >= 0) {
+//         const QString library = name.left(colon);
+//         const QString groove = name.mid(colon + 1);
+
+//         groovePath = QDir(libPath).filePath(
+//             library + "/" + groove + ".mma");
+//     }
+//     else {
+//         QDirIterator it(libPath,
+//                         QStringList() << "*.mma",
+//                         QDir::Files,
+//                         QDirIterator::Subdirectories);
+
+//         while (it.hasNext()) {
+//             const QString path = it.next();
+
+//             if (QFileInfo(path).completeBaseName().compare(
+//                     name, Qt::CaseInsensitive) == 0) {
+//                 groovePath = path;
+//                 break;
+//             }
+//         }
+//     }
+
+//     if (groovePath.isEmpty() || !QFile::exists(groovePath)) {
+//         qWarning() << "Groove not found:" << grooveName
+//                    << groovePath;
+//         return;
+//     }
+
+//     QFile grooveFile(groovePath);
+
+//     if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+//         qWarning() << "Cannot open groove:" << groovePath;
+//         return;
+//     }
+
+//     QTextStream in(&grooveFile);
+
+//     QString currentTrack;
+//     QList<QPair<QString, QString>> voices;
+//     QMap<QString, QString> instruments;
+
+//     static const QRegularExpression beginRx(
+//         R"(^\s*Begin\s+(\S+)\s*$)",
+//         QRegularExpression::CaseInsensitiveOption);
+
+//     static const QRegularExpression voiceRx(
+//         R"(^\s*Voice\s+(\S+))",
+//         QRegularExpression::CaseInsensitiveOption);
+
+//     static const QRegularExpression endRx(
+//         R"(^\s*End\s*$)",
+//         QRegularExpression::CaseInsensitiveOption);
+
+//     while (!in.atEnd()) {
+//         const QString line = in.readLine().trimmed();
+
+//         const auto beginMatch = beginRx.match(line);
+
+//         if (beginMatch.hasMatch()) {
+//             currentTrack = beginMatch.captured(1);
+//             continue;
+//         }
+
+//         if (endRx.match(line).hasMatch()) {
+//             currentTrack.clear();
+//             continue;
+//         }
+
+//         const auto voiceMatch = voiceRx.match(line);
+
+//         if (voiceMatch.hasMatch() && !currentTrack.isEmpty())
+//             voices.append(qMakePair(currentTrack, voiceMatch.captured(1)));
+//     }
+
+//     if (voices.isEmpty()) {
+//         qWarning() << "No Voice found in:" << groovePath;
+//         return;
+//     }
+
+//     QSettings s;
+//     QString defaultBass = s.value("DefaultBass").toString().trimmed();
+//     QString defaultChord = s.value("DefaultChord").toString().trimmed();
+//     ctx.out << tr("// If you change this groove, the following lines will be recalculated.\n");
+//     ctx.out << tr("// Feel free to change the instrument names here without changing ");
+//     ctx.out << grooveName << ".\n\n";
+
+//     ctx.out << "Begin AllGrooves\n";
+
+//     bool bassReplaced = false;
+//     bool chordReplaced = false;
+
+//     for (const auto &item : voices)
+//     {
+//         QString track = item.first;
+//         QString voice = item.second;
+
+//         if (track.startsWith("Bass", Qt::CaseInsensitive)
+//             && !bassReplaced)
+//         {
+//             voice = defaultBass;
+//             bassReplaced = true;
+//         }
+//         else if (track.startsWith("Chord", Qt::CaseInsensitive)
+//                  && !chordReplaced)
+//         {
+//             voice = defaultChord;
+//             chordReplaced = true;
+//         }
+
+// qDebug() << "GROOVE VOICE:"
+//          << "track =" << track
+//          << "voice =" << voice;
+
+
+//         ctx.out << "    " << track
+//                 << " Voice " << voice << "\n";
+//     }
+
+//     // Récupération des volumes définis dans le groove
+//     QMap<QString, QStringList> levels =
+//         getMmaMixLevels(grooveName);
+
+//     ctx.grooveBaseVolumes.clear();
+//     QMap<QString, int> baseVolumes;
+
+//     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
+//     {
+//         if (it.value().isEmpty())
+//             continue;
+
+//         bool ok = false;
+//         int volume = it.value().first().toInt(&ok);
+
+//         if (ok)
+//         {
+//             ctx.grooveBaseVolumes.insert(it.key(), volume);
+//             baseVolumes.insert(it.key(), volume);
+//         }
+//     }
+
+//     ctx.grooveVolumeCache.insert(grooveName, baseVolumes);
+
+//     // Écriture des volumes dans AllGrooves
+//     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
+//     {
+//         if (it.value().isEmpty())
+//             continue;
+
+//         ctx.out << "    " << it.key()
+//                 << " Volume " << it.value().first() << "\n";
+//     }
+
+//     ctx.out << "End\n\n";
+// }
+void MainWindow::writeGrooveVoices(MMAConversionContext &ctx,
+                                   const QString &grooveName)
 {
     QString name = grooveName.trimmed();
 
@@ -603,43 +957,62 @@ void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &gro
     const QString libPath = "/usr/share/mma/lib";
     QString groovePath;
 
-    // Respecte explicitement le sous-répertoire MMA :
-    // stdlib:swing -> /usr/share/mma/lib/stdlib/swing.mma
     const int colon = name.indexOf(':');
 
-    if (colon >= 0) {
+    if (colon >= 0)
+    {
         const QString library = name.left(colon);
         const QString groove = name.mid(colon + 1);
 
-        groovePath = QDir(libPath).filePath(
-            library + "/" + groove + ".mma");
+        const QString libraryPath =
+            QDir(libPath).filePath(library);
+
+        // Recherche insensible à la casse.
+        QDir dir(libraryPath);
+
+        const QStringList files =
+            dir.entryList(QStringList() << "*.mma", QDir::Files);
+
+        for (const QString &file : files)
+        {
+            if (QFileInfo(file).completeBaseName().compare(
+                    groove, Qt::CaseInsensitive) == 0)
+            {
+                groovePath = dir.filePath(file);
+                break;
+            }
+        }
     }
-    else {
+    else
+    {
         QDirIterator it(libPath,
                         QStringList() << "*.mma",
                         QDir::Files,
                         QDirIterator::Subdirectories);
 
-        while (it.hasNext()) {
+        while (it.hasNext())
+        {
             const QString path = it.next();
 
             if (QFileInfo(path).completeBaseName().compare(
-                    name, Qt::CaseInsensitive) == 0) {
+                    name, Qt::CaseInsensitive) == 0)
+            {
                 groovePath = path;
                 break;
             }
         }
     }
 
-    if (groovePath.isEmpty() || !QFile::exists(groovePath)) {
-        qWarning() << "Groove not found:" << grooveName
-                   << groovePath;
+    if (groovePath.isEmpty())
+    {
+        qWarning() << "Groove not found:" << grooveName;
         return;
     }
 
     QFile grooveFile(groovePath);
 
-    if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    if (!grooveFile.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
         qWarning() << "Cannot open groove:" << groovePath;
         return;
     }
@@ -647,8 +1020,7 @@ void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &gro
     QTextStream in(&grooveFile);
 
     QString currentTrack;
-    QList<QPair<QString, QString>> voices;
-    QMap<QString, QString> instruments;
+    QStringList instruments;
 
     static const QRegularExpression beginRx(
         R"(^\s*Begin\s+(\S+)\s*$)",
@@ -658,80 +1030,107 @@ void MainWindow::writeGrooveVoices(MMAConversionContext &ctx, const QString &gro
         R"(^\s*Voice\s+(\S+))",
         QRegularExpression::CaseInsensitiveOption);
 
+    static const QRegularExpression toneRx(
+        R"(^\s*Tone\s+(\S+))",
+        QRegularExpression::CaseInsensitiveOption);
+
     static const QRegularExpression endRx(
         R"(^\s*End\s*$)",
         QRegularExpression::CaseInsensitiveOption);
 
-    while (!in.atEnd()) {
+    while (!in.atEnd())
+    {
         const QString line = in.readLine().trimmed();
 
         const auto beginMatch = beginRx.match(line);
 
-        if (beginMatch.hasMatch()) {
+        if (beginMatch.hasMatch())
+        {
             currentTrack = beginMatch.captured(1);
             continue;
         }
 
-        if (endRx.match(line).hasMatch()) {
+        if (endRx.match(line).hasMatch())
+        {
             currentTrack.clear();
             continue;
         }
 
-        const auto voiceMatch = voiceRx.match(line);
+        if (currentTrack.isEmpty())
+            continue;
 
-        if (voiceMatch.hasMatch() && !currentTrack.isEmpty())
-            voices.append(qMakePair(currentTrack, voiceMatch.captured(1)));
+        auto match = voiceRx.match(line);
+
+        if (match.hasMatch())
+        {
+            instruments << currentTrack
+                         + " Voice "
+                         + match.captured(1);
+            continue;
+        }
+
+        match = toneRx.match(line);
+
+        if (match.hasMatch())
+        {
+            instruments << currentTrack
+                         + " Tone "
+                         + match.captured(1);
+        }
     }
 
-    if (voices.isEmpty()) {
-        qWarning() << "No Voice found in:" << groovePath;
+    if (instruments.isEmpty())
+    {
+        qWarning() << "No instruments found in:" << groovePath;
         return;
     }
 
     QSettings s;
-    QString defaultBass = s.value("DefaultBass").toString().trimmed();
-    QString defaultChord = s.value("DefaultChord").toString().trimmed();
-    ctx.out << tr("// If you change this groove, the following lines will be recalculated.\n");
-    ctx.out << tr("// Feel free to change the instrument names here without changing ");
-    ctx.out << grooveName << ".\n\n";
 
+    const QString defaultBass =
+        s.value("DefaultBass").toString().trimmed();
+
+    const QString defaultChord =
+        s.value("DefaultChord").toString().trimmed();
+
+    ctx.out << tr("// Instruments can be modified below.\n\n");
     ctx.out << "Begin AllGrooves\n";
 
     bool bassReplaced = false;
     bool chordReplaced = false;
 
-    for (const auto &item : voices)
+    for (QString instrument : instruments)
     {
-        QString track = item.first;
-        QString voice = item.second;
+        const int voicePos = instrument.indexOf(" Voice ");
 
-        if (track.startsWith("Bass", Qt::CaseInsensitive)
-            && !bassReplaced)
+        if (voicePos >= 0)
         {
-            voice = defaultBass;
-            bassReplaced = true;
+            const QString track = instrument.left(voicePos);
+
+            if (track.startsWith("Bass", Qt::CaseInsensitive)
+                && !bassReplaced
+                && !defaultBass.isEmpty())
+            {
+                instrument = track + " Voice " + defaultBass;
+                bassReplaced = true;
+            }
+            else if (track.startsWith("Chord", Qt::CaseInsensitive)
+                     && !chordReplaced
+                     && !defaultChord.isEmpty())
+            {
+                instrument = track + " Voice " + defaultChord;
+                chordReplaced = true;
+            }
         }
-        else if (track.startsWith("Chord", Qt::CaseInsensitive)
-                 && !chordReplaced)
-        {
-            voice = defaultChord;
-            chordReplaced = true;
-        }
 
-qDebug() << "GROOVE VOICE:"
-         << "track =" << track
-         << "voice =" << voice;
-
-
-        ctx.out << "    " << track
-                << " Voice " << voice << "\n";
+        ctx.out << "    " << instrument << "\n";
     }
 
-    // Récupération des volumes définis dans le groove
     QMap<QString, QStringList> levels =
         getMmaMixLevels(grooveName);
 
     ctx.grooveBaseVolumes.clear();
+
     QMap<QString, int> baseVolumes;
 
     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
@@ -740,7 +1139,7 @@ qDebug() << "GROOVE VOICE:"
             continue;
 
         bool ok = false;
-        int volume = it.value().first().toInt(&ok);
+        const int volume = it.value().first().toInt(&ok);
 
         if (ok)
         {
@@ -751,7 +1150,6 @@ qDebug() << "GROOVE VOICE:"
 
     ctx.grooveVolumeCache.insert(grooveName, baseVolumes);
 
-    // Écriture des volumes dans AllGrooves
     for (auto it = levels.cbegin(); it != levels.cend(); ++it)
     {
         if (it.value().isEmpty())
@@ -763,7 +1161,6 @@ qDebug() << "GROOVE VOICE:"
 
     ctx.out << "End\n\n";
 }
-
 
 void MainWindow::flushCurrentVerse(MMAConversionContext &ctx)
 {

@@ -344,11 +344,17 @@ La table des matières permet de se déplacer dans l'éditeur de la chanson  en 
 ![Liste des chansons](images/tabledesmatières.png)
 
 
-## Les actions sur les chansons
+## Les Conversions
+
+Le Menu Outils Conversion propose trois items de conerstion :
+
+1. Les accords avec la ligne d'accord au dessus du texte
+2. Changer la langue des accords du projet courant 
+3. Transposer les accords
+4. Remplacer Espace Accord Espace par [Accord]
 
 
-### Conversion d'accords 
-
+### Les accords avec la ligne d'accord au dessus du texte
 
 Certaines chansons disponibles sur le net sont fournies avec une ligne d'accords au dessus des paroles. Cette option
 permet d'inclure les accords  dans la ligne de parole.
@@ -370,17 +376,80 @@ Le mode opératoire est le suivant :
 9. Appuyer sur le bouton effacer pour recommencer. 
 
 
+### Changer la langue des accords du projet courant
+
+Certains préfèrent voir les accords sous la forme [Rém], d'autres sous la forme [Ré-] d'autres sous la forme [Dm] d'autres sous la forme [D-].
+Cette option permet de passer sur tous le document les accords d'un des mode vers l'autre. Seuls sont concernés les accords Orgine qui seront
+gransformés en accords destination et ce sur l'ensemble du document en cours.
 
 
-### Transposion d'accords 
+![Conversion de la langue des accords](images/ChangerLangueAccords.png)
 
 
-Il est possible de tansposer les accords, c'est à dire de changer la tonalité du morceaux en montant descendant les accords d'une chanson.
+1. Permet de définir la lanque des accords concerné par la conversion
+2. Permet de définir quel est le caractère mineur concerné par la conversion
+3. Permet de définir la langue des accords à l'arrivée
+4. Permet de définir le caractère mineur à l'arrivée
+5. Une fois les paramètre 1,2,3 et 4 sélectionner la conversion s'effectuer
+6. Permet de fermer la fenêtre
+
+
+Il se peut que votre document contiennne certains accords sous la forme Lam, d'autres sous la forme A- et d'autres sous la forme Am, 
+dans ce cas il faudra lancer plusieurs fois la conversion avec des réglaces successifs.
+
+
+### Transposer les accords 
+
+
+Il est possible de tansposer les accords, c'est à dire de changer la tonalité du morceaux en montant  ou en descendant les accords d'une chanson.
+La transposition d'accord se fait par le menu Outils/Conversion/Transposition d'accords qui affiche la la boite de dialogue suivante : 
+
+![Transposition d'accords](images/TranspositionDAccords.png)
 
 
 
-### Ajouter des crochets autour d'un accord
+1. On peut sélectionner  dans le nombre de demis-ton à transposer 
+   - soit en modifiant la boule dans le fer à cheval 
+   - soit en actionnant les flèches haut ou bas dans la ligne d'édition 
+   - soit en renseignant le nombre de demi ton en nombre positifs ou négatifs
+2. Par défaut la transposition se fait sur la chanson sous laquelle est positionné le curseur d'édition, mais
+est possible de définir la plage de transposition :
+   - seulement sur la chanson courante qui est le choix affiché par défaut
+   - seulement sur l'accord courant
+   - seulement sur la ligne courante 
+   - sur tout le document, c'est à dire sur toutes les chansons.
+3. Le bouton fermer permet de quitter la boite de dialogue sans effectuer d'opération
+4. Le bouton Appliquer effectuer la transposition d'accords sur la zone sélectionnée
 
+
+### Remplacer Remplacer Espace Accord Espace par [Accord]
+
+Cette option permet de remplacer les lignes du style ;
+
+~~~
+Lam Bonjour bonjour Mi les amis 
+~~~
+
+Par
+
+~~~
+[Lam] Bonjour bonjour [Mi] les amis
+~~~
+
+
+Cela permet de dégrossir le travail de mise en forme d'un chansons, mais la ligne 
+
+~~~
+La chance aux chansons
+~~~
+
+Sera traduite par 
+
+~~~
+[La] chance aux chansons
+~~~
+
+C'est donc un outil approximatif qui demande une relecture attentive.
 
 
 ## La barre des status 

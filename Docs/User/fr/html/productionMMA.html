@@ -586,8 +586,12 @@ Groove PopShuffle1End
 indiquent que si plusieurs grooves sont disponibles avec le même nom à
 l’exception du dernier chiffre, ces différents grooves seront appelés
 afin de rompre la monotonie du fichier MIDI</li>
-<li>Après les balises MIDIMrk, les pourcentages des instruments sont
-aléatoire afin de rompre la monotonie du fichier MIDI</li>
+<li>Après les balises MidMark, les pourcentages des instruments sont
+aléatoire afin de rompre la monotonie du fichier MIDI. On peut aténuer
+ces pourcentages manuellement.</li>
+<li>Il est également possible de modifier de changer un ou plusieurs
+instruments dans un des couplets par exemple changer un ‘Chord-8 Voice
+Piano1’ pour un instrument à cuivre.</li>
 <li>Le dernier groove n’est présent que si vous avez cliqué sur le
 bouton Générer un fichier EndOfGroove dans l’écran de configuration de
 l’export MMA.</li>
@@ -706,5 +710,784 @@ fichier MMA provoquera un fichier Mono compatible par exemple avec
 Ardour.</p>
 <p>Sur certain DAW vous aurez plus intérêt à utiliser des fichiers au
 format Wav sur d’autres les fichiers MIDI seront plus intéressants.</p>
+<h2 id="rappel-sur-la-liste-des-instruments">Rappel sur la liste des
+instruments</h2>
+<p>Les instruments ne sont pas exactement les instruments MIDI en MMA
+voici la table des instruments MIDI et MMA. Il convient de prendre
+l’orthographe MMA.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Catégorie</th>
+<th style="text-align: left;">N°</th>
+<th style="text-align: right;">Nom anglais</th>
+<th style="text-align: left;">Nom MMA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">AcousticGrandPiano</td>
+<td style="text-align: left;">Piano1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">BrightAcousticPiano</td>
+<td style="text-align: left;">Piano2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">Electric Grand Piano</td>
+<td style="text-align: left;">Piano3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: right;">Honky-tonkPiano</td>
+<td style="text-align: left;">Honky-TonkPiano</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">ElectricPiano1</td>
+<td style="text-align: left;">RhodesPiano</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">ElectricPiano2</td>
+<td style="text-align: left;">EPiano</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: right;">Harpsichord</td>
+<td style="text-align: left;">HarpsiChord</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pianos</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">Clavinet</td>
+<td style="text-align: left;">Clavinet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: right;">Celesta</td>
+<td style="text-align: left;">Celesta</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">Glockenspiel</td>
+<td style="text-align: left;">Glockenspiel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: right;">MusicBox</td>
+<td style="text-align: left;">MusicBox</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: right;">Vibraphone</td>
+<td style="text-align: left;">Vibraphone</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: right;">Marimba</td>
+<td style="text-align: left;">Marimba</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: right;">Xylophone</td>
+<td style="text-align: left;">Xylophone</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: right;">TubularBells</td>
+<td style="text-align: left;">TubularBells</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percussions</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: right;">Dulcimer</td>
+<td style="text-align: left;">Santur</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">17</td>
+<td style="text-align: right;">DrawbarOrgan</td>
+<td style="text-align: left;">Organ1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">18</td>
+<td style="text-align: right;">PercussiveOrgan</td>
+<td style="text-align: left;">Organ2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">19</td>
+<td style="text-align: right;">RockOrgan</td>
+<td style="text-align: left;">Organ3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: right;">ChurchOrgan</td>
+<td style="text-align: left;">ChurchOrgan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">21</td>
+<td style="text-align: right;">ReedOrgan</td>
+<td style="text-align: left;">ReedOrgan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">22</td>
+<td style="text-align: right;">Accordion</td>
+<td style="text-align: left;">Accordion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">23</td>
+<td style="text-align: right;">Harmonica</td>
+<td style="text-align: left;">Harmonica</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Orgues</td>
+<td style="text-align: left;">24</td>
+<td style="text-align: right;">TangoAccordion</td>
+<td style="text-align: left;">Bandoneon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: right;">AcousticGuitar(nylon)</td>
+<td style="text-align: left;">NylonGuitar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">26</td>
+<td style="text-align: right;">AcousticGuitar(steel)</td>
+<td style="text-align: left;">SteelGuitar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">27</td>
+<td style="text-align: right;">ElectricGuitar(jazz)</td>
+<td style="text-align: left;">JazzGuitar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: right;">ElectricGuitar(clean</td>
+<td style="text-align: left;">CleanGuitar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">29</td>
+<td style="text-align: right;">ElectricGuitar(muted)</td>
+<td style="text-align: left;">MutedGuitar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: right;">OverdrivenGuitar</td>
+<td style="text-align: left;">OverDriveGuitar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">31</td>
+<td style="text-align: right;">DistortionGuitar</td>
+<td style="text-align: left;">DistortionGuitar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Guitares</td>
+<td style="text-align: left;">32</td>
+<td style="text-align: right;">GuitarHarmonics</td>
+<td style="text-align: left;">GuitarHarmonics</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">33</td>
+<td style="text-align: right;">AcousticBass</td>
+<td style="text-align: left;">AcousticBass</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">34</td>
+<td style="text-align: right;">ElectricBass(finger)</td>
+<td style="text-align: left;">FingeredBass</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">35</td>
+<td style="text-align: right;">ElectricBass(pick)</td>
+<td style="text-align: left;">PickedBass</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">36</td>
+<td style="text-align: right;">Fretless(Bass)</td>
+<td style="text-align: left;">FretlessBass</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">37</td>
+<td style="text-align: right;">SlapBbass1</td>
+<td style="text-align: left;">SlapBass1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">38</td>
+<td style="text-align: right;">SlapBass2</td>
+<td style="text-align: left;">SlapBass2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">39</td>
+<td style="text-align: right;">SynthBass1</td>
+<td style="text-align: left;">SynthBass1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Basses</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: right;">SynthBass2</td>
+<td style="text-align: left;">SynthBass2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cordes</td>
+<td style="text-align: left;">41</td>
+<td style="text-align: right;">Violin</td>
+<td style="text-align: left;">Violin</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cordes</td>
+<td style="text-align: left;">42</td>
+<td style="text-align: right;">Viola</td>
+<td style="text-align: left;">Viola</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cordes</td>
+<td style="text-align: left;">44</td>
+<td style="text-align: right;">Contrabass</td>
+<td style="text-align: left;">ContraBass</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cordes</td>
+<td style="text-align: left;">45</td>
+<td style="text-align: right;">TremoloStrings</td>
+<td style="text-align: left;">TremoloStrings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cordes</td>
+<td style="text-align: left;">46</td>
+<td style="text-align: right;">PizzicatoStrings</td>
+<td style="text-align: left;">PizzicatoStrings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cordes</td>
+<td style="text-align: left;">47</td>
+<td style="text-align: right;">OrchestralHarp</td>
+<td style="text-align: left;">OrchestralHarp</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cordes</td>
+<td style="text-align: left;">48</td>
+<td style="text-align: right;">Timpani</td>
+<td style="text-align: left;">Timpani</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">49</td>
+<td style="text-align: right;">StringEnsemble1</td>
+<td style="text-align: left;">Strings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">50</td>
+<td style="text-align: right;">StringEnsemble2</td>
+<td style="text-align: left;">SlowStrings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">51</td>
+<td style="text-align: right;">SynthStrings1</td>
+<td style="text-align: left;">SynthStrings1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">52</td>
+<td style="text-align: right;">SynthStrings2</td>
+<td style="text-align: left;">SynthStrings2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">53</td>
+<td style="text-align: right;">ChoirAahs</td>
+<td style="text-align: left;">ChoirAahs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">54</td>
+<td style="text-align: right;">VoiceOohs</td>
+<td style="text-align: left;">VoiceOohs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">55</td>
+<td style="text-align: right;">SynthVoice</td>
+<td style="text-align: left;">SynthVox</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ensembles</td>
+<td style="text-align: left;">56</td>
+<td style="text-align: right;">OrchestraHit</td>
+<td style="text-align: left;">OrchestraHit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: right;">Trumpet</td>
+<td style="text-align: left;">Trumpet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">58</td>
+<td style="text-align: right;">Trombone</td>
+<td style="text-align: left;">Trombone</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">59</td>
+<td style="text-align: right;">Tuba</td>
+<td style="text-align: left;">Tuba</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">60</td>
+<td style="text-align: right;">MutedTrumpet</td>
+<td style="text-align: left;">MutedTrumpet</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">61</td>
+<td style="text-align: right;">FrenchHorn</td>
+<td style="text-align: left;">FrenchHorn</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">62</td>
+<td style="text-align: right;">BrassSection</td>
+<td style="text-align: left;">BrassSection</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">63</td>
+<td style="text-align: right;">SynthBrass 1</td>
+<td style="text-align: left;">SynthBrass1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuivres</td>
+<td style="text-align: left;">64</td>
+<td style="text-align: right;">SynthBrass 2</td>
+<td style="text-align: left;">SynthBrass2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">65</td>
+<td style="text-align: right;">SopranoSax</td>
+<td style="text-align: left;">SopranoSax</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: right;">AltoSax</td>
+<td style="text-align: left;">AltoSax</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">67</td>
+<td style="text-align: right;">TenorSax</td>
+<td style="text-align: left;">TenorSax</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">68</td>
+<td style="text-align: right;">BaritoneSax</td>
+<td style="text-align: left;">BaritoneSax</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">69</td>
+<td style="text-align: right;">Oboe</td>
+<td style="text-align: left;">Oboe</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">70</td>
+<td style="text-align: right;">EnglishHorn</td>
+<td style="text-align: left;">EnglishHorn</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">71</td>
+<td style="text-align: right;">Bassoon</td>
+<td style="text-align: left;">Bassoon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bois / anches</td>
+<td style="text-align: left;">72</td>
+<td style="text-align: right;">Clarinet</td>
+<td style="text-align: left;">Clarinet</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">73</td>
+<td style="text-align: right;">Piccolo</td>
+<td style="text-align: left;">Piccolo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">74</td>
+<td style="text-align: right;">Flute</td>
+<td style="text-align: left;">Flute</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">75</td>
+<td style="text-align: right;">Recorder</td>
+<td style="text-align: left;">Recorder</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">76</td>
+<td style="text-align: right;">PanFlute</td>
+<td style="text-align: left;">PanFlute</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">77</td>
+<td style="text-align: right;">BlownBottle</td>
+<td style="text-align: left;">BottleBlow</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">78</td>
+<td style="text-align: right;">Shakuhachi</td>
+<td style="text-align: left;">Shakuhachi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: right;">Whistle</td>
+<td style="text-align: left;">Whistle</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flûtes</td>
+<td style="text-align: left;">80</td>
+<td style="text-align: right;">Ocarina</td>
+<td style="text-align: left;">Ocarina</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">81</td>
+<td style="text-align: right;">Lead1(Square)</td>
+<td style="text-align: left;">SquareWave</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">82</td>
+<td style="text-align: right;">Lead2(Sawtooth</td>
+<td style="text-align: left;">SawWave</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">83</td>
+<td style="text-align: right;">Lead3(Calliope)</td>
+<td style="text-align: left;">SynCalliope</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">84</td>
+<td style="text-align: right;">Lead4(Chiff)</td>
+<td style="text-align: left;">ChifferLead</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">85</td>
+<td style="text-align: right;">Lead5(Charang)</td>
+<td style="text-align: left;">Charang</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">86</td>
+<td style="text-align: right;">Lead6(Voice)</td>
+<td style="text-align: left;">SoloVoice</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">87</td>
+<td style="text-align: right;">Lead7(Fifths)</td>
+<td style="text-align: left;">5thSawWave</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leads synthé</td>
+<td style="text-align: left;">88</td>
+<td style="text-align: right;">Lead8(Bass+Lead)</td>
+<td style="text-align: left;">Bass&amp;Lead</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">89</td>
+<td style="text-align: right;">Pad1(neage)</td>
+<td style="text-align: left;">Fantasia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">90</td>
+<td style="text-align: right;">Pad2(warm)</td>
+<td style="text-align: left;">WwarmPad</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">91</td>
+<td style="text-align: right;">Pad3(polysynth)</td>
+<td style="text-align: left;">PolySynth</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">92</td>
+<td style="text-align: right;">Pad4(choir)</td>
+<td style="text-align: left;">SpaceVoice</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">93</td>
+<td style="text-align: right;">Pad5(bowed)</td>
+<td style="text-align: left;">BowedGlass</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">94</td>
+<td style="text-align: right;">Pad6(metallic)</td>
+<td style="text-align: left;">MetalPad</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">95</td>
+<td style="text-align: right;">Pad7(halo)</td>
+<td style="text-align: left;">HaloPad</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pads</td>
+<td style="text-align: left;">96</td>
+<td style="text-align: right;">Pad8(sweep)</td>
+<td style="text-align: left;">SweepPad</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">97</td>
+<td style="text-align: right;">FX1(rain)</td>
+<td style="text-align: left;">IceRain</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">98</td>
+<td style="text-align: right;">FX2(soundtrack)</td>
+<td style="text-align: left;">SoundTrack</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">99</td>
+<td style="text-align: right;">FX3(crystal)</td>
+<td style="text-align: left;">Crystal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: right;">FX4(atmosphere)</td>
+<td style="text-align: left;">Atmosphere</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: right;">FX5(brightness)</td>
+<td style="text-align: left;">Brightness</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">102</td>
+<td style="text-align: right;">FX6(goblins)</td>
+<td style="text-align: left;">Goblins</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">103</td>
+<td style="text-align: right;">FX7(echoes)</td>
+<td style="text-align: left;">EchoDrops</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FX</td>
+<td style="text-align: left;">104</td>
+<td style="text-align: right;">FX8(sci-fi)</td>
+<td style="text-align: left;">StarTheme</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">105</td>
+<td style="text-align: right;">Sitar</td>
+<td style="text-align: left;">Sitar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">106</td>
+<td style="text-align: right;">Banjo</td>
+<td style="text-align: left;">Banjo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">107</td>
+<td style="text-align: right;">Shamisen</td>
+<td style="text-align: left;">Shamisen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">108</td>
+<td style="text-align: right;">Koto</td>
+<td style="text-align: left;">Koto</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">109</td>
+<td style="text-align: right;">Kalimba</td>
+<td style="text-align: left;">Kalimba</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">110</td>
+<td style="text-align: right;">Bagpipe</td>
+<td style="text-align: left;">BagPipe</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">111</td>
+<td style="text-align: right;">Fiddle</td>
+<td style="text-align: left;">Fiddle</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ethniques</td>
+<td style="text-align: left;">112</td>
+<td style="text-align: right;">Shanai</td>
+<td style="text-align: left;">Shanai</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">113</td>
+<td style="text-align: right;">TinkleBell</td>
+<td style="text-align: left;">TinkleBell</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">114</td>
+<td style="text-align: right;">Agogo</td>
+<td style="text-align: left;">AgogoBells</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">115</td>
+<td style="text-align: right;">SteelDrums</td>
+<td style="text-align: left;">SteelDrums</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">116</td>
+<td style="text-align: right;">Woodblock</td>
+<td style="text-align: left;">WoodBlock</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">117</td>
+<td style="text-align: right;">TaikoDrum</td>
+<td style="text-align: left;">TaikoDrum</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">118</td>
+<td style="text-align: right;">MelodicTom</td>
+<td style="text-align: left;">MelodicTom1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">119</td>
+<td style="text-align: right;">SynthDrum</td>
+<td style="text-align: left;">SynthDrum</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percu./FX</td>
+<td style="text-align: left;">120</td>
+<td style="text-align: right;">ReverseCymbal</td>
+<td style="text-align: left;">ReverseCymbal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">121</td>
+<td style="text-align: right;">GuitarFretNoise</td>
+<td style="text-align: left;">GuitarFretNoise</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">122</td>
+<td style="text-align: right;">BreathNoise</td>
+<td style="text-align: left;">BreathNoise</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">123</td>
+<td style="text-align: right;">Seashore</td>
+<td style="text-align: left;">SeaShore</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">124</td>
+<td style="text-align: right;">BirdTweet</td>
+<td style="text-align: left;">BirdTweet</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">125</td>
+<td style="text-align: right;">TelephoneRing</td>
+<td style="text-align: left;">TelephoneRing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">126</td>
+<td style="text-align: right;">Helicopter</td>
+<td style="text-align: left;">HelicopterBlade</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">127</td>
+<td style="text-align: right;">Applause</td>
+<td style="text-align: left;">AApplause/Noise</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bruitages</td>
+<td style="text-align: left;">128</td>
+<td style="text-align: right;">Gunshot</td>
+<td style="text-align: left;">GunShot</td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>

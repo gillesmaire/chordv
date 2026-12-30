@@ -1,0 +1,94 @@
+
+digraph ChordV {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        nodesep=0.35,
+        ranksep=0.55,
+        pad=0.3,
+        fontname="DejaVu Sans"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#EAF2F8",
+        color="#346A8A",
+        penwidth=1.5,
+        fontname="DejaVu Sans",
+        fontsize=11,
+        margin="0.18,0.12"
+    ];
+
+    edge [
+        color="#526777",
+        penwidth=1.3,
+        arrowsize=0.8
+    ];
+
+    ChordV [
+        label="ChordV",
+        fillcolor="#24577A",
+        fontcolor="white",
+        color="#24577A",
+        fontsize=16,
+        penwidth=2
+    ];
+
+    Chanson [
+        label="Ma chanson\n[Ré] Voici une chan[La]son",
+        fillcolor="#FFF2CC",
+        color="#C69C32",
+        fontsize=13,
+        penwidth=2
+    ];
+
+    PDFTexte [
+        label="PDF\nTexte chanson"
+    ];
+
+    PDFTexteAccords [
+        label="PDF\nTexte et accords chanson"
+    ];
+
+    PDFAccords [
+        label="PDF\nAccords chanson"
+    ];
+
+    Hugo [
+        label="Markdown\nFormat publication Hugo"
+    ];
+
+    JJazzLab [
+        label="Génération rudimentaire\nMIDI JJazzLab",
+        fillcolor="#E2F0D9",
+        color="#548235"
+    ];
+
+    MMA [
+        label="Génération avancée\nMIDI MMA",
+        fillcolor="#E2F0D9",
+        color="#548235"
+    ];
+
+    ChordV -> Chanson;
+
+    Chanson -> PDFTexte;
+    Chanson -> PDFTexteAccords;
+    Chanson -> PDFAccords;
+    Chanson -> Hugo;
+    Chanson -> JJazzLab;
+    Chanson -> MMA;
+
+    { rank=same;
+        PDFTexte;
+        PDFTexteAccords;
+        PDFAccords;
+        Hugo;
+        JJazzLab;
+        MMA;
+    }
+
+    PDFTexte -> PDFTexteAccords -> PDFAccords -> Hugo -> JJazzLab -> MMA
+        [style=invis, weight=10];
+}

@@ -591,8 +591,16 @@ fenêtre.</p>
 <img src="images/tabledesmatières.png" alt="Liste des chansons" />
 <figcaption aria-hidden="true">Liste des chansons</figcaption>
 </figure>
-<h2 id="les-actions-sur-les-chansons">Les actions sur les chansons</h2>
-<h3 id="conversion-daccords">Conversion d’accords</h3>
+<h2 id="les-conversions">Les Conversions</h2>
+<p>Le Menu Outils Conversion propose trois items de conerstion :</p>
+<ol type="1">
+<li>Les accords avec la ligne d’accord au dessus du texte</li>
+<li>Changer la langue des accords du projet courant</li>
+<li>Transposer les accords</li>
+<li>Remplacer Espace Accord Espace par [Accord]</li>
+</ol>
+<h3 id="les-accords-avec-la-ligne-daccord-au-dessus-du-texte">Les
+accords avec la ligne d’accord au dessus du texte</h3>
 <p>Certaines chansons disponibles sur le net sont fournies avec une
 ligne d’accords au dessus des paroles. Cette option permet d’inclure les
 accords dans la ligne de parole.</p>
@@ -624,12 +632,83 @@ dans le presse papier et peut être inséré comme un chansons dans votre
 éditeur par un simple CONTROL V.</li>
 <li>Appuyer sur le bouton effacer pour recommencer.</li>
 </ol>
-<h3 id="transposion-daccords">Transposion d’accords</h3>
+<h3 id="changer-la-langue-des-accords-du-projet-courant">Changer la
+langue des accords du projet courant</h3>
+<p>Certains préfèrent voir les accords sous la forme [Rém], d’autres
+sous la forme [Ré-] d’autres sous la forme [Dm] d’autres sous la forme
+[D-]. Cette option permet de passer sur tous le document les accords
+d’un des mode vers l’autre. Seuls sont concernés les accords Orgine qui
+seront gransformés en accords destination et ce sur l’ensemble du
+document en cours.</p>
+<figure>
+<img src="images/ChangerLangueAccords.png"
+alt="Conversion de la langue des accords" />
+<figcaption aria-hidden="true">Conversion de la langue des
+accords</figcaption>
+</figure>
+<ol type="1">
+<li>Permet de définir la lanque des accords concerné par la
+conversion</li>
+<li>Permet de définir quel est le caractère mineur concerné par la
+conversion</li>
+<li>Permet de définir la langue des accords à l’arrivée</li>
+<li>Permet de définir le caractère mineur à l’arrivée</li>
+<li>Une fois les paramètre 1,2,3 et 4 sélectionner la conversion
+s’effectuer</li>
+<li>Permet de fermer la fenêtre</li>
+</ol>
+<p>Il se peut que votre document contiennne certains accords sous la
+forme Lam, d’autres sous la forme A- et d’autres sous la forme Am, dans
+ce cas il faudra lancer plusieurs fois la conversion avec des réglaces
+successifs.</p>
+<h3 id="transposer-les-accords">Transposer les accords</h3>
 <p>Il est possible de tansposer les accords, c’est à dire de changer la
-tonalité du morceaux en montant descendant les accords d’une
-chanson.</p>
-<h3 id="ajouter-des-crochets-autour-dun-accord">Ajouter des crochets
-autour d’un accord</h3>
+tonalité du morceaux en montant ou en descendant les accords d’une
+chanson. La transposition d’accord se fait par le menu
+Outils/Conversion/Transposition d’accords qui affiche la la boite de
+dialogue suivante :</p>
+<figure>
+<img src="images/TranspositionDAccords.png"
+alt="Transposition d’accords" />
+<figcaption aria-hidden="true">Transposition d’accords</figcaption>
+</figure>
+<ol type="1">
+<li>On peut sélectionner dans le nombre de demis-ton à transposer
+<ul>
+<li>soit en modifiant la boule dans le fer à cheval</li>
+<li>soit en actionnant les flèches haut ou bas dans la ligne
+d’édition</li>
+<li>soit en renseignant le nombre de demi ton en nombre positifs ou
+négatifs</li>
+</ul></li>
+<li>Par défaut la transposition se fait sur la chanson sous laquelle est
+positionné le curseur d’édition, mais est possible de définir la plage
+de transposition :
+<ul>
+<li>seulement sur la chanson courante qui est le choix affiché par
+défaut</li>
+<li>seulement sur l’accord courant</li>
+<li>seulement sur la ligne courante</li>
+<li>sur tout le document, c’est à dire sur toutes les chansons.</li>
+</ul></li>
+<li>Le bouton fermer permet de quitter la boite de dialogue sans
+effectuer d’opération</li>
+<li>Le bouton Appliquer effectuer la transposition d’accords sur la zone
+sélectionnée</li>
+</ol>
+<h3 id="remplacer-remplacer-espace-accord-espace-par-accord">Remplacer
+Remplacer Espace Accord Espace par [Accord]</h3>
+<p>Cette option permet de remplacer les lignes du style ;</p>
+<pre><code>Lam Bonjour bonjour Mi les amis </code></pre>
+<p>Par</p>
+<pre><code>[Lam] Bonjour bonjour [Mi] les amis</code></pre>
+<p>Cela permet de dégrossir le travail de mise en forme d’un chansons,
+mais la ligne</p>
+<pre><code>La chance aux chansons</code></pre>
+<p>Sera traduite par</p>
+<pre><code>[La] chance aux chansons</code></pre>
+<p>C’est donc un outil approximatif qui demande une relecture
+attentive.</p>
 <h2 id="la-barre-des-status">La barre des status</h2>
 <figure>
 <img src="images/Barrestatus.png" alt="La barre de status" />

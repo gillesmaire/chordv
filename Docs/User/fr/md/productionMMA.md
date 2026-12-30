@@ -401,8 +401,9 @@ Nous remarquons plusieurs détails dans ce fichier :
 - les lignes  Groove casio:popshuffle1 Groove casio:popshuffle2 indiquent que si plusieurs grooves
 sont disponibles avec le même nom à l'exception du dernier chiffre, ces différents grooves seront 
 appelés afin de rompre la monotonie du fichier MIDI
-- Après les balises MIDIMrk, les pourcentages des instruments sont aléatoire afin de rompre la monotonie 
-du fichier MIDI
+- Après les balises MidMark, les pourcentages des instruments sont aléatoire afin de rompre la monotonie 
+du fichier MIDI. On peut aténuer ces pourcentages manuellement.
+- Il est également possible de modifier de changer un ou plusieurs instruments dans un des couplets par exemple  changer un   'Chord-8 Voice Piano1' pour un instrument à cuivre.
 - Le dernier groove n'est présent que si vous avez cliqué sur le bouton Générer un fichier EndOfGroove dans l'écran
 de configuration de l'export MMA.
 
@@ -527,6 +528,141 @@ Sur certain DAW vous aurez plus intérêt à utiliser des fichiers au format Wav
 plus intéressants.
 
 
+## Rappel sur la liste des instruments 
+
+
+Les instruments ne sont pas exactement les instruments MIDI en MMA voici la table des instruments MIDI et MMA. 
+Il convient de prendre l'orthographe MMA.
+
+| Catégorie    | N° | Nom anglais         |    Nom MMA        |
+|:-------------|:---|--------------------:|:------------------|
+| Pianos       |  1	| AcousticGrandPiano  | Piano1            |
+| Pianos       |  2	| BrightAcousticPiano | Piano2            |
+| Pianos       |  3	|Electric Grand Piano | Piano3            |
+| Pianos       |  4	| Honky-tonkPiano     | Honky-TonkPiano   |
+| Pianos       |  5	| ElectricPiano1      | RhodesPiano       |
+| Pianos       |  6	| ElectricPiano2      | EPiano            |
+| Pianos       |  7 | Harpsichord	      | HarpsiChord       |
+| Pianos       |  8 | Clavinet	          | Clavinet          |
+| Percussions  |  9 | Celesta             | Celesta           |
+| Percussions  | 10 | Glockenspiel        | Glockenspiel      |
+| Percussions  | 11 | MusicBox            | MusicBox          |
+| Percussions  | 12 | Vibraphone          | Vibraphone        |
+| Percussions  | 13 | Marimba             | Marimba           |
+| Percussions  | 14 | Xylophone           | Xylophone         |
+| Percussions  | 15 | TubularBells        | TubularBells      |
+| Percussions  | 16 | Dulcimer            | Santur            |
+| Orgues       | 17 | DrawbarOrgan        | Organ1            |
+| Orgues       | 18 | PercussiveOrgan     | Organ2            |
+| Orgues       | 19 | RockOrgan           | Organ3            |
+| Orgues       | 20 | ChurchOrgan         | ChurchOrgan       |
+| Orgues       | 21 | ReedOrgan           | ReedOrgan         |
+| Orgues       | 22 | Accordion           | Accordion         |
+| Orgues       | 23 | Harmonica           | Harmonica         |
+| Orgues       | 24 | TangoAccordion      | Bandoneon         |
+| Guitares     | 25 |AcousticGuitar(nylon)| NylonGuitar       |
+| Guitares     | 26 |AcousticGuitar(steel)| SteelGuitar       |
+| Guitares     | 27 |ElectricGuitar(jazz) | JazzGuitar        |
+| Guitares     | 28 |ElectricGuitar(clean | CleanGuitar       |
+| Guitares     | 29 |ElectricGuitar(muted)| MutedGuitar       |
+| Guitares     | 30 | OverdrivenGuitar    | OverDriveGuitar   |
+| Guitares     | 31 | DistortionGuitar    | DistortionGuitar  |
+| Guitares     | 32 | GuitarHarmonics     | GuitarHarmonics   |
+| Basses       | 33 | AcousticBass        | AcousticBass      |
+| Basses       | 34 | ElectricBass(finger)| FingeredBass      |
+| Basses       | 35 | ElectricBass(pick)  | PickedBass        |
+| Basses       | 36 | Fretless(Bass)      | FretlessBass      |
+| Basses       | 37 | SlapBbass1          | SlapBass1         |
+| Basses       | 38 | SlapBass2           | SlapBass2         |
+| Basses       | 39 | SynthBass1          | SynthBass1        |
+| Basses       | 40 | SynthBass2          | SynthBass2        |
+| Cordes       | 41 | Violin              | Violin            |
+| Cordes       | 42 | Viola               | Viola             |
+| Cordes       | 44 | Contrabass          | ContraBass        |
+| Cordes       | 45 | TremoloStrings      | TremoloStrings    |
+| Cordes       | 46 | PizzicatoStrings    | PizzicatoStrings  |
+| Cordes       | 47 | OrchestralHarp      | OrchestralHarp    |
+| Cordes       | 48 | Timpani             | Timpani           |
+| Ensembles    | 49 | StringEnsemble1     | Strings           |
+| Ensembles    | 50 | StringEnsemble2     | SlowStrings       |
+| Ensembles    | 51 | SynthStrings1       | SynthStrings1     |
+| Ensembles    | 52 | SynthStrings2       | SynthStrings2     |
+| Ensembles    | 53 | ChoirAahs           | ChoirAahs         |
+| Ensembles    | 54 | VoiceOohs           | VoiceOohs         |
+| Ensembles    | 55 | SynthVoice          | SynthVox          |
+| Ensembles    | 56 | OrchestraHit        | OrchestraHit      |
+| Cuivres      | 57 | Trumpet             | Trumpet           |
+| Cuivres      | 58 | Trombone            | Trombone          |
+| Cuivres      | 59 | Tuba                | Tuba              |
+| Cuivres      | 60 | MutedTrumpet        | MutedTrumpet      |
+| Cuivres      | 61 | FrenchHorn          | FrenchHorn        |
+| Cuivres      | 62 | BrassSection        | BrassSection      |
+| Cuivres      | 63 | SynthBrass 1        | SynthBrass1       |
+| Cuivres      | 64 | SynthBrass 2        | SynthBrass2       |
+| Bois / anches| 65 | SopranoSax          | SopranoSax        |
+| Bois / anches| 66 | AltoSax             | AltoSax           |
+| Bois / anches| 67 | TenorSax            | TenorSax          |
+| Bois / anches| 68 | BaritoneSax         | BaritoneSax       |
+| Bois / anches| 69 | Oboe                | Oboe              |
+| Bois / anches| 70 | EnglishHorn         | EnglishHorn       |
+| Bois / anches| 71 | Bassoon             | Bassoon           |
+| Bois / anches| 72 | Clarinet            | Clarinet          |
+| Flûtes       | 73 | Piccolo             | Piccolo           |
+| Flûtes       | 74 | Flute               | Flute             |
+| Flûtes       | 75 | Recorder            | Recorder          |
+| Flûtes       | 76 | PanFlute            | PanFlute          |
+| Flûtes       | 77 | BlownBottle         | BottleBlow        |
+| Flûtes       | 78 | Shakuhachi          | Shakuhachi        |
+| Flûtes       | 79 | Whistle             | Whistle           |
+| Flûtes       | 80 | Ocarina             | Ocarina           |
+| Leads synthé | 81 | Lead1(Square)       | SquareWave        |
+| Leads synthé | 82 | Lead2(Sawtooth      | SawWave           |
+| Leads synthé | 83 | Lead3(Calliope)     | SynCalliope       |
+| Leads synthé | 84 | Lead4(Chiff)        | ChifferLead       |
+| Leads synthé | 85 | Lead5(Charang)      | Charang           |
+| Leads synthé | 86 | Lead6(Voice)        | SoloVoice         |
+| Leads synthé | 87 | Lead7(Fifths)       | 5thSawWave        |
+| Leads synthé | 88 | Lead8(Bass+Lead)    | Bass&Lead         |
+| Pads         | 89 | Pad1(neage)         | Fantasia          |
+| Pads         | 90 | Pad2(warm)          | WwarmPad          |
+| Pads         | 91 | Pad3(polysynth)     | PolySynth         |
+| Pads         | 92 | Pad4(choir)         | SpaceVoice        |
+| Pads         | 93 | Pad5(bowed)         | BowedGlass        |
+| Pads         | 94 | Pad6(metallic)      | MetalPad          |
+| Pads         | 95 | Pad7(halo)          | HaloPad           |
+| Pads         | 96 | Pad8(sweep)         | SweepPad          |
+| FX           | 97 | FX1(rain)           | IceRain           |
+| FX           | 98 | FX2(soundtrack)     | SoundTrack        |
+| FX           | 99 | FX3(crystal)        | Crystal           |
+| FX           |100 | FX4(atmosphere)     | Atmosphere        |
+| FX           |101 | FX5(brightness)     | Brightness        |
+| FX           |102 | FX6(goblins)        | Goblins           |
+| FX           |103 | FX7(echoes)         | EchoDrops         |
+| FX           |104 | FX8(sci-fi)         | StarTheme         |
+| Ethniques    |105 | Sitar               | Sitar             |
+| Ethniques    |106 | Banjo               | Banjo             |
+| Ethniques    |107 | Shamisen            | Shamisen          |
+| Ethniques    |108 | Koto                | Koto              |
+| Ethniques    |109 | Kalimba             | Kalimba           |
+| Ethniques    |110 | Bagpipe             | BagPipe           |
+| Ethniques    |111 | Fiddle              | Fiddle            |
+| Ethniques    |112 | Shanai              | Shanai            |
+| Percu./FX    |113 | TinkleBell          | TinkleBell        |
+| Percu./FX    |114 | Agogo               | AgogoBells        |
+| Percu./FX    |115 | SteelDrums          | SteelDrums        |
+| Percu./FX    |116 | Woodblock           | WoodBlock         |
+| Percu./FX    |117 | TaikoDrum           | TaikoDrum         |
+| Percu./FX    |118 | MelodicTom          | MelodicTom1       |
+| Percu./FX    |119 | SynthDrum           | SynthDrum         |
+| Percu./FX    |120 | ReverseCymbal       | ReverseCymbal     |
+| Bruitages    |121 | GuitarFretNoise     | GuitarFretNoise   |
+| Bruitages    |122 | BreathNoise         | BreathNoise       |
+| Bruitages    |123 | Seashore            | SeaShore          |
+| Bruitages    |124 | BirdTweet           | BirdTweet         |
+| Bruitages    |125 | TelephoneRing       | TelephoneRing     |
+| Bruitages    |126 | Helicopter          | HelicopterBlade   |
+| Bruitages    |127 | Applause            | AApplause/Noise   |
+| Bruitages    |128 | Gunshot             | GunShot           |
 
 
 

@@ -477,13 +477,6 @@
      <addaction name="actionAll_chord_used_are_defined"/>
      <addaction name="actionDataBaseCheck"/>
     </widget>
-    <widget class="QMenu" name="menuSort_the_book">
-     <property name="title">
-      <string>So&amp;rt the book</string>
-     </property>
-     <addaction name="actionSortBy_song_name"/>
-     <addaction name="actionSortBy_Author_and_song_name"/>
-    </widget>
     <addaction name="separator"/>
     <addaction name="actionPreferences"/>
     <addaction name="menuPreferences_hints"/>
@@ -492,7 +485,6 @@
     <addaction name="separator"/>
     <addaction name="menuImport_other_format"/>
     <addaction name="actionSuppress_chord_on_selection"/>
-    <addaction name="menuSort_the_book"/>
     <addaction name="menuCheck"/>
     <addaction name="separator"/>
     <addaction name="menuLaunch_PDF_Viewer"/>
