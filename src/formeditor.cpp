@@ -986,6 +986,7 @@ void FormEditor::EditSong( int  )
 {
     DialogEditMMA  dial(this);
     QString song=ui->tableWidgetToc->currentItem()->data(0).toString();
+    song.remove(" ").remove("'");
     dial.setFileName(song);
     dial.exec();
     
@@ -1014,8 +1015,9 @@ void FormEditor::MakeOneSong (int row)
 {
   QSettings s;
   QString song=ui->tableWidgetToc->item(row,0)->text();
-   song=MainWindow::makeSongFileName(song);
+  song=MainWindow::makeSongFileName(song);
   QString fileSong=QDir(s.value("DestinationDirectoryMMAFiles").toString()).filePath(song+"/"+song+".mma");
+  qDebug()<<fileSong;
   emit ConvertOneMMASong(fileSong);
 }
 

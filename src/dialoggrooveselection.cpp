@@ -68,41 +68,77 @@ DialogGrooveSelection::DialogGrooveSelection(QWidget *parent)
     DisplayGrooves(index);
     
 }  
-
 void DialogGrooveSelection::SetGroove(const QString &groove,
                                       const QString &grooveType)
 {
-    QAbstractItemModel *typeModel = ui->listViewGroovesTypes->model();
+    Q_UNUSED(grooveType);
 
-    QModelIndex typeIndex;
+    QString target = groove.trimmed();
 
-    for (int row = 0; row < typeModel->rowCount(); ++row) {
-        QModelIndex index = typeModel->index(row, 0);
-        if (index.data().toString() == grooveType) {
-            typeIndex = index;
-            break;
-        }
-    }
+    if (target.startsWith('{'))
+        target.remove(0, 1);
 
-    if (!typeIndex.isValid())
+    if (target.endsWith('}'))
+        target.chop(1);
+
+    target = target.trimmed();
+
+    if (target.startsWith("style:", Qt::CaseInsensitive))
+        target.remove(0, 6);
+
+    QStringList targetParts =
+        target.split(QRegularExpression("[/:]"), Qt::SkipEmptyParts);
+
+    if (targetParts.size() != 2)
         return;
 
-    ui->listViewGroovesTypes->setCurrentIndex(typeIndex);
-    DisplayGrooves(typeIndex);
+    const QString targetFamily = targetParts[0].trimmed();
+    const QString targetName = targetParts[1].trimmed();
 
-    QAbstractItemModel *grooveModel = ui->listViewGrooveInType->model();
+    QAbstractItemModel *typeModel =
+        ui->listViewGroovesTypes->model();
 
-    for (int row = 0; row < grooveModel->rowCount(); ++row) {
-        QModelIndex index = grooveModel->index(row, 0);
-        if (index.data().toString() == groove) {
-            ui->listViewGrooveInType->setCurrentIndex(index);
-            ui->listViewGrooveInType->scrollTo(index);
-            return;
+    for (int row = 0; row < typeModel->rowCount(); ++row)
+    {
+        QModelIndex typeIndex = typeModel->index(row, 0);
+
+        ui->listViewGroovesTypes->setCurrentIndex(typeIndex);
+        DisplayGrooves(typeIndex);
+
+        QAbstractItemModel *grooveModel =
+            ui->listViewGrooveInType->model();
+
+        for (int grooveRow = 0;
+             grooveRow < grooveModel->rowCount();
+             ++grooveRow)
+        {
+            QModelIndex grooveIndex =
+                grooveModel->index(grooveRow, 0);
+
+            QString candidate =
+                grooveIndex.data().toString().trimmed();
+
+            QStringList candidateParts =
+                candidate.split(
+                    QRegularExpression("[/:]"),
+                    Qt::SkipEmptyParts);
+
+            if (candidateParts.size() != 2)
+                continue;
+
+            if (candidateParts[0].trimmed().compare(
+                    targetFamily, Qt::CaseInsensitive) == 0
+                && candidateParts[1].trimmed().compare(
+                    targetName, Qt::CaseInsensitive) == 0)
+            {
+                ui->listViewGroovesTypes->scrollTo(typeIndex);
+                ui->listViewGrooveInType->setCurrentIndex(grooveIndex);
+                ui->listViewGrooveInType->scrollTo(grooveIndex);
+                return;
+            }
         }
     }
 }
-
-
 
 void DialogGrooveSelection::Accepted()
 {
@@ -192,9 +228,75 @@ QStringList DialogGrooveSelection::GetCategoryGrooves(const QString &category)
 }
 
 
+// QStringList DialogGrooveSelection::GetAvailableMMAStyles()
+// {
+//   QStringList styles;
+
+//     const QString libPath = "/usr/share/mma/lib";
+
+//     QDirIterator it(
+//         libPath,
+//         QStringList() << "*.mma",
+//         QDir::Files,
+//         QDirIterator::Subdirectories
+//     );
+
+//     static const QRegularExpression defGrooveRx(
+//         R"(^\s*DefGroove\s+([^\s/]+))",
+//         QRegularExpression::CaseInsensitiveOption
+//     );
+
+//     static const QRegularExpression variantRx(
+//         R"((?:End(?:ing)?|Intro|Fill|Plus|Sus)(?:[A-Z0-9]*)$)",
+//         QRegularExpression::CaseInsensitiveOption
+//     );
+
+//     while (it.hasNext())
+//     {
+//         const QString fileName = it.next();
+//         QFile file(fileName);
+
+//         if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+//             continue;
+
+//         QString relativePath =
+//             QDir(libPath).relativeFilePath(fileName);
+
+//         relativePath.chop(4);
+//         relativePath.replace(QDir::separator(), '/');
+
+//         const QString library = relativePath.section('/', 0, 0);
+
+//         QTextStream in(&file);
+
+//         while (!in.atEnd())
+//         {
+//             const QString line = in.readLine();
+//             const auto match = defGrooveRx.match(line);
+
+//             if (!match.hasMatch())
+//                 continue;
+
+//             const QString grooveName = match.captured(1);
+
+//             if (variantRx.match(grooveName).hasMatch())
+//                 continue;
+
+//             const QString style = library + "/" + grooveName;
+
+//             if (!styles.contains(style))
+//                 styles << style;
+//         }
+//     }
+
+//     styles.sort(Qt::CaseInsensitive);
+
+//     return styles;
+// }
+
 QStringList DialogGrooveSelection::GetAvailableMMAStyles()
 {
-  QStringList styles;
+    QStringList styles;
 
     const QString libPath = "/usr/share/mma/lib";
 
@@ -211,7 +313,7 @@ QStringList DialogGrooveSelection::GetAvailableMMAStyles()
     );
 
     static const QRegularExpression variantRx(
-        R"((?:End(?:ing)?|Intro|Fill|Plus|Sus)(?:[A-Z0-9]*)$)",
+        R"((?:End(?:ing)?|Intro|Fill|Plus|Sus)(?:[A-Z0-9]*)$|[0-9]+$)",
         QRegularExpression::CaseInsensitiveOption
     );
 
@@ -257,7 +359,6 @@ QStringList DialogGrooveSelection::GetAvailableMMAStyles()
 
     return styles;
 }
-
 
 void DialogGrooveSelection::PopulateGrooveCategoryMap()
 {
@@ -339,9 +440,17 @@ void DialogGrooveSelection::PopulateGrooveCategoryMap()
 
     for (const QString &style : styles)
     {
-        const QString library = style.section('/', 0, 0).toLower();
-        const QString grooveName = style.section('/', 1);
-        const QString searchText = grooveName.toLower();
+        const QString library =
+            style.section('/', 0, 0).toLower();
+
+        const QString grooveName =
+            style.section('/', 1);
+
+        const QString dbGrooveName =
+            library + ":" + grooveName;
+
+        const QString searchText =
+            grooveName.toLower();
 
         QStringList categories;
 
@@ -365,8 +474,11 @@ void DialogGrooveSelection::PopulateGrooveCategoryMap()
             if (!categoryIds.contains(category))
                 continue;
 
-            insertQuery.bindValue(":categoryId", categoryIds[category]);
-            insertQuery.bindValue(":grooveName", style);
+            insertQuery.bindValue(
+                ":categoryId", categoryIds[category]);
+
+            insertQuery.bindValue(
+                ":grooveName", dbGrooveName);
 
             if (!insertQuery.exec())
                 qWarning() << "PopulateGrooveCategoryMap:"

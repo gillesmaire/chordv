@@ -252,21 +252,20 @@ static bool rebuildDatabase(QSqlDatabase &db,
 {
     QVector<GrooveInfo> preserved;
 
-    // Conserve les entrées qui ne proviennent pas des bibliothèques système
-    // parcourues (par exemple les grooves personnels ajoutés par ChordV).
     QSqlQuery oldRows(db);
+
     if (!oldRows.exec(
             "SELECT Name, Library, Groove, Family, Variant, Ending "
             "FROM MMAGrooves"))
     {
-        qCritical().noquote()
-            << "Cannot read existing MMAGrooves:" << oldRows.lastError().text();
+        qCritical() << oldRows.lastError().text();
         return false;
     }
 
     while (oldRows.next())
     {
         const QString library = oldRows.value(1).toString();
+
         if (systemLibraries.contains(library.toCaseFolded()))
             continue;
 
@@ -277,39 +276,162 @@ static bool rebuildDatabase(QSqlDatabase &db,
         info.family = oldRows.value(3).toString();
         info.variant = oldRows.value(4).toInt();
         info.ending = oldRows.value(5).toString();
+
         preserved << info;
     }
+
     oldRows.finish();
+
+    QSet<QString> mapColumns;
+    QSqlQuery mapInfo(db);
+
+    if (!mapInfo.exec("PRAGMA table_info(GrooveCategoryMap)"))
+    {
+        qCritical() << mapInfo.lastError().text();
+        return false;
+    }
+
+    while (mapInfo.next())
+        mapColumns.insert(mapInfo.value(1).toString().toLower());
+
+    if (!mapColumns.contains("categoryid")
+        || !mapColumns.contains("groovename"))
+    {
+        qCritical() << "Invalid GrooveCategoryMap table.";
+        return false;
+    }
+
+    QMap<QString, int> categoryIds;
+    QSqlQuery categoryQuery(db);
+
+    if (!categoryQuery.exec(
+            "SELECT ID, Name FROM GrooveCategories"))
+    {
+        qCritical() << categoryQuery.lastError().text();
+        return false;
+    }
+
+    while (categoryQuery.next())
+    {
+        categoryIds[categoryQuery.value(1).toString()] =
+            categoryQuery.value(0).toInt();
+    }
+
+    if (categoryIds.isEmpty())
+    {
+        qCritical() << "No groove categories found.";
+        return false;
+    }
+
+    categoryQuery.finish();
+
+    static const QRegularExpression subGrooveRx(
+        R"((?:END(?:ING)?[A-Z0-9]*|INTRO[A-Z0-9]*|FILL[A-Z0-9]*|PLUS[A-Z0-9]*|SUS[A-Z0-9]*)$)",
+        QRegularExpression::CaseInsensitiveOption
+    );
+
+    QMap<QString, QString> genericGrooves;
+
+    auto addGenericGroove = [&](const GrooveInfo &info)
+    {
+        if (subGrooveRx.match(info.groove).hasMatch())
+            return;
+
+        QString family = info.family.trimmed();
+
+        if (family.isEmpty())
+            family = info.groove;
+
+        const QString name = info.library + ":" + family;
+
+        genericGrooves.insert(name.toCaseFolded(), name);
+    };
+
+    for (const GrooveInfo &info : preserved)
+        addGenericGroove(info);
+
+    for (auto it = grooves.cbegin(); it != grooves.cend(); ++it)
+        addGenericGroove(it.value());
+
+    if (genericGrooves.isEmpty())
+    {
+        qCritical() << "No generic grooves found.";
+        return false;
+    }
+
+    QMap<QString, QStringList> rules;
+
+    rules.insert("French Chanson", QStringList()
+        << "chanson" << "musette" << "guinguette" << "java"
+        << "frenchwaltz" << "balmusette");
+
+    rules.insert("Jazz", QStringList()
+        << "jazz" << "swing" << "bebop" << "bigband"
+        << "dixie" << "ragtime" << "foxtrot" << "charleston");
+
+    rules.insert("Blues", QStringList()
+        << "blues" << "boogie" << "hillcountry");
+
+    rules.insert("Rock", QStringList()
+        << "rock" << "metal" << "punk" << "hardrock" << "grunge");
+
+    rules.insert("Pop", QStringList()
+        << "pop" << "ballad" << "rb" << "r&b"
+        << "soul" << "motown" << "bubble");
+
+    rules.insert("Folk / Country", QStringList()
+        << "folk" << "country" << "bluegrass"
+        << "western" << "americana" << "celtic");
+
+    rules.insert("Latin", QStringList()
+        << "latin" << "bossa" << "samba" << "salsa"
+        << "mambo" << "rumba" << "rhumba" << "cha"
+        << "bolero" << "merengue" << "calypso"
+        << "coladeira" << "morna" << "cuban" << "son");
+
+    rules.insert("World Music", QStringList()
+        << "afro" << "reggae" << "ska" << "zydeco"
+        << "desert" << "world" << "oriental" << "middleeast");
+
+    rules.insert("Dance", QStringList()
+        << "dance" << "disco" << "techno" << "trance"
+        << "house" << "rave" << "twist" << "jive" << "quickstep");
+
+    rules.insert("Classical", QStringList()
+        << "classical" << "serenade" << "hymn" << "waltz" << "march");
+
+    rules.insert("Ambient", QStringList()
+        << "ambient" << "atmosphere" << "soundscape");
 
     if (!db.transaction())
     {
-        qCritical().noquote()
-            << "Cannot start SQLite transaction:" << db.lastError().text();
+        qCritical() << db.lastError().text();
         return false;
     }
 
     QSqlQuery remove(db);
+
     if (!remove.exec("DELETE FROM MMAGrooves"))
     {
-        qCritical().noquote()
-            << "Cannot clear MMAGrooves:" << remove.lastError().text();
+        qCritical() << remove.lastError().text();
         db.rollback();
         return false;
     }
 
     QSqlQuery insert(db);
+
     if (!insert.prepare(
             "INSERT INTO MMAGrooves "
             "(Id, Name, Library, Groove, Family, Variant, Ending) "
             "VALUES (:id, :name, :library, :groove, :family, :variant, :ending)"))
     {
-        qCritical().noquote()
-            << "Cannot prepare MMAGrooves insert:" << insert.lastError().text();
+        qCritical() << insert.lastError().text();
         db.rollback();
         return false;
     }
 
     int id = 1;
+
     auto insertGroove = [&](const GrooveInfo &info) -> bool
     {
         insert.bindValue(":id", id++);
@@ -319,6 +441,7 @@ static bool rebuildDatabase(QSqlDatabase &db,
         insert.bindValue(":family", info.family);
         insert.bindValue(":variant", info.variant);
         insert.bindValue(":ending", info.ending);
+
         return insert.exec();
     };
 
@@ -326,9 +449,7 @@ static bool rebuildDatabase(QSqlDatabase &db,
     {
         if (!insertGroove(info))
         {
-            qCritical().noquote()
-                << "Cannot restore existing groove:" << info.name
-                << insert.lastError().text();
+            qCritical() << insert.lastError().text();
             db.rollback();
             return false;
         }
@@ -338,25 +459,106 @@ static bool rebuildDatabase(QSqlDatabase &db,
     {
         if (!insertGroove(it.value()))
         {
-            qCritical().noquote()
-                << "Cannot insert groove:" << it.value().name
-                << insert.lastError().text();
+            qCritical() << insert.lastError().text();
             db.rollback();
             return false;
         }
     }
 
+    QSqlQuery removeMap(db);
+
+    if (!removeMap.prepare(
+            "DELETE FROM GrooveCategoryMap "
+            "WHERE lower(substr(GrooveName, 1, "
+            "instr(GrooveName, ':') - 1)) = :library"))
+    {
+        qCritical() << removeMap.lastError().text();
+        db.rollback();
+        return false;
+    }
+
+    for (const QString &library : systemLibraries)
+    {
+        removeMap.bindValue(":library", library.toLower());
+
+        if (!removeMap.exec())
+        {
+            qCritical() << removeMap.lastError().text();
+            db.rollback();
+            return false;
+        }
+    }
+
+    QSqlQuery insertMap(db);
+
+    if (!insertMap.prepare(
+            "INSERT OR IGNORE INTO GrooveCategoryMap "
+            "(CategoryID, GrooveName) "
+            "VALUES (:categoryId, :grooveName)"))
+    {
+        qCritical() << insertMap.lastError().text();
+        db.rollback();
+        return false;
+    }
+
+    int categoryLinks = 0;
+
+    for (auto it = genericGrooves.cbegin();
+         it != genericGrooves.cend(); ++it)
+    {
+        const QString style = it.value();
+        const QString library = style.section(':', 0, 0).toLower();
+        const QString grooveName = style.section(':', 1);
+        const QString searchText = grooveName.toLower();
+
+        QStringList categories;
+
+        if (library == "perso" || library == "personal")
+            categories << "Personal";
+
+        for (auto rule = rules.cbegin(); rule != rules.cend(); ++rule)
+        {
+            for (const QString &keyword : rule.value())
+            {
+                if (searchText.contains(keyword))
+                {
+                    categories << rule.key();
+                    break;
+                }
+            }
+        }
+
+        for (const QString &category : categories)
+        {
+            if (!categoryIds.contains(category))
+                continue;
+
+            insertMap.bindValue(":categoryId", categoryIds[category]);
+            insertMap.bindValue(":grooveName", style);
+
+            if (!insertMap.exec())
+            {
+                qCritical() << insertMap.lastError().text();
+                db.rollback();
+                return false;
+            }
+
+            ++categoryLinks;
+        }
+    }
+
     if (!db.commit())
     {
-        qCritical().noquote()
-            << "Cannot commit SQLite transaction:" << db.lastError().text();
+        qCritical() << db.lastError().text();
         db.rollback();
         return false;
     }
 
     qInfo() << "Preserved personal/other entries:" << preserved.size();
-    qInfo() << "New system grooves:" << grooves.size();
-    qInfo() << "Total rows written:" << (preserved.size() + grooves.size());
+    qInfo() << "Actual MMA definitions:" << grooves.size();
+    qInfo() << "Generic selectable grooves:" << genericGrooves.size();
+    qInfo() << "Category associations:" << categoryLinks;
+
     return true;
 }
 
