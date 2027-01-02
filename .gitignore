@@ -19,6 +19,5 @@ qrc_resources.cpp
 .qtc_clangd/
 debian/chordv/usr/
 debian/.debhelper/
-
-
 chordV.pro.user
+Docs/User/fr/pdf/

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>&quot;productionPDF&quot;</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">"productionPDF"</h1>
+</header>
+<h1 id="production-des-livrets-au-format-pdf">Production des livrets au
+format PDF</h1>
+<h2 id="présentation">Présentation</h2>
+<p>ChordV permet à partir des chansons préparées dans l’éditeur de
+générer des documents au format PDF. Trois types de documents sont
+disponibles :</p>
+<ul>
+<li>Les textes des chansons pour ceux qui n’ont pas besoin
+d’informations musicales</li>
+<li>Les textes des chansons agrémentés des accords de guitare pour ceux
+qui souhaitent apprendre les chansons</li>
+<li>Les accords de guitare pour les accompagnateurs.</li>
+</ul>
+<p>L’éditeur de texte comprend des informations qui seront utiles pour
+chacun des livrets et également pour la production musicale, cela
+signifie qu’il n’est pas obligatoire de remplir toutes les informations
+si l’on souhaitent juste éditer des carnets de chant mais qu’il est
+important de remplir le maximum de chanmps pour ceux qui souhaitent
+produire des accompagnements sonores.</p>
+<p>Pour l’édition des carnets de chant, avec ou sans les accords ou même
+sans les paroles pour les grilles d’accord, la solution retenue est
+:</p>
+<ul>
+<li>de permettre une configuration de base commune dans la présentation
+comprenant la tailles, le type et la couleur des polices de caractères
+pour chaque type de livrets</li>
+<li>de pouvoir modifier la configuration pour changer certains
+paramètres.</li>
+</ul>
+<p>Ainsi on permet d’établir une charte graphique commune pour
+l’ensemble des carnets de textes seuls ou de carnets avec accords et
+pour chaque carnet, par exemple par auteur, de pouvoir faire varier
+unniquement la couleur de couverture et la photo de l’auteur des
+chansons par exemple.</p>
+<p>Ce double niveau de paramétrage permet de gérer des collections
+homogènes.</p>
+<h2 id="paramétrages-et-édition-de-livrets-sans-accords">Paramétrages et
+édition de livrets sans accords</h2>
+<h3 id="la-définition-des-livrets-de-parole">La définition des livrets
+de parole</h3>
+<p>Via le menu Outils/Préférences on peut sélectionner l’onglet Carnets
+de chant pour voir apparaître l’écran de définition des paramètres par
+défaut du mode carnet de chant on dispose de la fenêtre suivante :</p>
+<figure>
+<img src="images/ParametrageLivretsParoles.png"
+alt="Éditer les chansons" />
+<figcaption aria-hidden="true">Éditer les chansons</figcaption>
+</figure>
+<h4 id="champ-taille-de-la-page">Champ taille de la page</h4>
+<ol type="1">
+<li>Largeur de la page permet de définir la largeur de la page et
+l’unité métrique de cette dimension qui est ici 210 mm.</li>
+<li>Hauteur de la page permet de définir la hauteur de la page et
+l’unité métrique de cette dimension qui est ici 297 mm.</li>
+<li>Permet de choisir la taille de la page en dimension A4 A5 A3 etc. Ce
+choix modifie automatiquement les valeurs des deux champs
+précédents.</li>
+<li>Le champs à l’italienne permet de positionner l’écriture sur la page
+en mode portrait ou à l’italienne si le bouton est coché.</li>
+</ol>
+<h4 id="les-marges">Les marges</h4>
+<ol start="5" type="1">
+<li>permet de choisir la taille des marges horizontales gauche dans
+l’unité métrique voulue</li>
+<li>permet de choisir la taile de la marge verticale haut dans l’unité
+métrique voulue</li>
+</ol>
+<h4 id="les-polices">Les polices</h4>
+<ol start="7" type="1">
+<li>police de caractères utilisée pour les paroles des chansons</li>
+<li>police de caractères utilisée pour les titres des chansons</li>
+<li>police de caractères utilisée pour les sous-titres des chansons</li>
+<li>police de caractères utilisée pour les commentaires</li>
+<li>police de caractères utilisée pour les commentaires en italique</li>
+<li>police de caractères utilisée pour les commentaires en boîte</li>
+</ol>
+<p>Chaque bouton <img src="images/BoutonPolice.png" /> en regard d’une
+police permet de définir précisément les divers attributs propres à
+chaque police :</p>
+<ol type="1">
+<li>La famille de polices</li>
+<li>La graisse de la police</li>
+<li>La taille de la police</li>
+<li>Utilisation de caractères soulignés ou barrés</li>
+<li>Couleur de la police de caractères</li>
+<li>Couleur du fond</li>
+<li>Validation</li>
+</ol>
+<figure>
+<img src="images/ChoixDesPolices.png" alt="Choix d’une police" />
+<figcaption aria-hidden="true">Choix d’une police</figcaption>
+</figure>
+<h4 id="la-numérotation-des-pages">La numérotation des pages</h4>
+<ol start="13" type="1">
+<li>La numérotation des pages pa défaut est au centre mais peut être à
+droite ou à gauche</li>
+<li>Le style de numérotation peut être
+<ul>
+<li>1</li>
+<li>-1-</li>
+<li>1/50</li>
+<li>&lt;&lt;1&gt;&gt;</li>
+</ul></li>
+<li>La distance du numéro par rapport au pied de page est par défaut à
+10 mm mais peut être modifiée</li>
+<li>Police des numéro de page est la police choisie pour les numéros de
+page.</li>
+</ol>
+<h4 id="topologie-de-la-page">Topologie de la page</h4>
+<ol start="17" type="1">
+<li>Le mode recto verso peut être :
+<ul>
+<li>Recto</li>
+<li>Recto-verso</li>
+<li>Recto-verso avec début de chanson toujours sur la page de droite des
+livrets</li>
+</ul></li>
+<li>La couleur du papier permet de définir la couleur de fond des
+pages</li>
+<li>Force le nombre de colonnes permet de laisser les choix faits dans
+les chansons où en fonction de la longueur des vers on peut caser ou pas
+plusieurs colonnes par page. On peut également forcer le nombre de
+colonne par page de façon arbitraire</li>
+</ol>
+<h3 id="la-zone-contenu">La zone contenu</h3>
+<p>La zone contenu désigne principalement le mode de fabrication est
+obtenue en cliquant sur le deuxième onglet appelé
+<strong>Contenu</strong> à côté de l’onglet <strong>Document</strong> Il
+permet de gérer :</p>
+<ul>
+<li>la couverture du livret</li>
+<li>la table des matière</li>
+<li>divers autres réglages globaux</li>
+</ul>
+<figure>
+<img src="images/SelectionTocCouv.png" alt="Zone de contenu" />
+<figcaption aria-hidden="true">Zone de contenu</figcaption>
+</figure>
+<h4 id="couverture">Couverture</h4>
+<ol type="1">
+<li>On peut activer ou désactiver la couverture pour en choisir une sur
+mesure</li>
+<li>On peut choisir la police de caractères de la couverture qui
+permettra de choisir tous les paramètres inhérants aux polices de
+caractères mais également la couleur de la police de titre ainsi que la
+couleur de la page, ce qui permet une page de couleur</li>
+<li>Le titre peut être positionné à 1/4, 1/2 ou 1/8 de la page de
+couverture. Ce titre est le titre qui a été donné par la balise
+{cover_title:xxxx}</li>
+<li>Image permet de sélectionner une image à positionner sur la
+couverture, le premier bouton contenant le caractère - permet de
+supprimer l’image</li>
+<li>Le deuxième bouton avec trois points permet de sélectionner une
+image sur le disque de votre ordinateur</li>
+</ol>
+<h4 id="table-des-matières">Table des matières</h4>
+<ol start="6" type="1">
+<li>L’espacement interligne peut être déterminé entre les différentes
+valeurs données dans la liste correspondante</li>
+<li>La marge de la table des matière peut être définie</li>
+<li>Le nombre de colonnes permettent de positionner la table des
+matières sur une ou plusieurs colonnes</li>
+<li>Police de la table des matière permet de positionner la police de la
+table des matières</li>
+<li>Caractères epsace permet de selectionner les caractères entre le
+titre et le numéro de page il peut être
+<ul>
+<li>des points</li>
+<li>des traits</li>
+<li>des caractères blancs</li>
+</ul></li>
+<li>La table des matière peut être placée avant les pages de chanson ou
+à la fin du livret ou être omise.</li>
+</ol>
+<h4 id="divers">Divers</h4>
+<ol start="12" type="1">
+<li>Nom du fichier de sortie permet de différencier les sortie texte
+pur, texte et accords ou uniquement accord. Par défaut le nom text est
+donné au mode texte.</li>
+<li>Espacement vertical du texte permet de comprimer la table des
+matières</li>
+<li>On peut limite le nombre de sous titre afin d’éviter la
+multiplication des informations en début de chaque chanson</li>
+<li>Année, compositeur, Arriste et paroler peuvent être supprimés ou
+gardés</li>
+<li>L’ouverture en plein écran permet un affichage maximal</li>
+<li>Titre en majuscule la police des titre est forcée en majuscule</li>
+</ol>
+</body>
+</html>
